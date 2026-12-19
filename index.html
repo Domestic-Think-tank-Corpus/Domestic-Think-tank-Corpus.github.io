@@ -238,7 +238,13 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--band);color:#fff;font-weight:600;margin-bottom:10px}
 .mail{font-size:clamp(18px,2vw,22px);font-weight:600;word-break:break-all}
 .tpl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 10px}
-#copied,#citecopied{font-size:14px;color:var(--soft);min-height:1.4em}
+#copied,#citecopied,#addrcopied{font-size:14px;color:var(--soft);min-height:1.4em}
+.primary{background:var(--band);color:#fff;border-color:var(--band);font-weight:600}
+#applybtn{min-height:48px;padding:0 26px;margin:6px 0 4px}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--band);text-decoration:none}
+dialog{border:0;border-radius:16px;padding:24px;max-width:min(92vw,520px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,10,30,.55)}
+.dlgbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
 <section id="apply" class="band alt">
   <div class="wrap">
@@ -249,9 +255,20 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
       <li><span class="en">Approved applicants sign a data use and confidentiality agreement with the rights holder.</span><span class="zh">获批者与权利方签署数据使用与保密协议。</span></li>
       <li><span class="en">Files are sent by secure transfer after sensitive information, such as names, is removed, as the families' consent requires.</span><span class="zh">按家庭同意书的要求去除姓名等敏感信息后，通过安全方式传输文件。</span></li>
     </ol>
-    <p><span class="en">Send applications to</span><span class="zh">申请请发送至</span></p>
-    <p class="mail"><a href="mailto:menglq24@mails.tsinghua.edu.cn?subject=DoTC%20data%20access%20application">menglq24@mails.tsinghua.edu.cn</a></p>
-    <p class="note"><span class="en">If the link does not open your mail program, copy the address above. Please use your institutional email address.</span><span class="zh">若链接无法打开邮件程序，请复制上方地址。请使用所在机构的邮箱发送。</span></p>
+    <button id="applybtn" class="primary" type="button"><span class="en">Apply by email</span><span class="zh">通过邮件申请</span></button>
+    <p class="note"><span class="en">The address appears when you click the button. Please write from your institutional email address.</span><span class="zh">点击按钮后显示申请邮箱。请使用所在机构的邮箱发送。</span></p>
+    <dialog id="applydlg" aria-labelledby="dlgtitle">
+      <h3 id="dlgtitle"><span class="en">Apply for DoTC access</span><span class="zh">申请使用 DoTC 数据</span></h3>
+      <p><span class="en">Send the completed application template to:</span><span class="zh">请把填好的申请模板发送至：</span></p>
+      <p class="mail" id="addr"></p>
+      <p class="note"><span class="en">Subject: DoTC data access application</span><span class="zh">邮件主题：DoTC 数据访问申请</span></p>
+      <div class="dlgbtns">
+        <button id="copyaddr" type="button"><span class="en">Copy address</span><span class="zh">复制邮箱</span></button>
+        <a id="mailto" class="primary btnlink" href="#"><span class="en">Open email app</span><span class="zh">打开邮件程序</span></a>
+        <button id="closedlg" type="button"><span class="en">Close</span><span class="zh">关闭</span></button>
+      </div>
+      <div id="addrcopied" aria-live="polite"></div>
+    </dialog>
     <div class="tpl">
       <h3 style="margin:0"><span class="en">Application template</span><span class="zh">申请模板</span></h3>
       <button id="copytpl" type="button"><span class="en">Copy template</span><span class="zh">复制模板</span></button>
@@ -304,7 +321,7 @@ footer p{margin:0}
 
 <footer class="band">
   <div class="wrap">
-    <p><span class="en">Maintained by the research team at the Department of Psychological and Cognitive Sciences, Tsinghua University.</span><span class="zh">由清华大学心理与认知科学系研究团队维护。</span></p>
+    <p><span class="en">Maintained by the <a href="https://www.tsinghuakidlab.com/en/">Child Cognition Center, Tsinghua University</a>.</span><span class="zh">由<a href="https://www.tsinghuakidlab.com/en/">清华大学儿童认知研究中心</a>维护。</span></p>
     <p><span class="en">Rights holder: Beijing DoDoBird Culture Media Co., Ltd.</span><span class="zh">权利方：Beijing DoDoBird Culture Media Co., Ltd.（渡渡鸟）</span></p>
     <p><span class="en">Last updated 19 December 2026.</span><span class="zh">最近更新：2026 年 12 月 19 日</span></p>
   </div>
@@ -329,6 +346,16 @@ footer p{margin:0}
     const id = root.dataset.lang === 'zh' ? 'tpltextzh' : 'tpltext';
     copy(document.getElementById(id).textContent, 'copied');
   });
+  const dlg = document.getElementById('applydlg');
+  const a = String.fromCharCode(...[112,104,113,106,111,116,53,55,67,112,100,108,111,118,49,119,118,108,113,106,107,120,100,49,104,103,120,49,102,113].map(c => c - 3));
+  document.getElementById('applybtn').addEventListener('click', () => {
+    document.getElementById('addr').textContent = a;
+    document.getElementById('mailto').href = 'mailto:' + a + '?subject=' + encodeURIComponent('DoTC data access application');
+    document.getElementById('addrcopied').textContent = '';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  });
+  document.getElementById('closedlg').addEventListener('click', () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+  document.getElementById('copyaddr').addEventListener('click', () => copy(a, 'addrcopied'));
   document.getElementById('copycite').addEventListener('click', () => copy(document.getElementById('citetext').textContent, 'citecopied'));
 }
 </script>

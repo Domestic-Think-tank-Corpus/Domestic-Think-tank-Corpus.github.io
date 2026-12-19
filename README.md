@@ -7,4 +7,4 @@ It shows summary figures and a schematic record structure only. It contains no c
 
 The transcripts are not stored here. Access is granted per project under a data use and confidentiality agreement with the rights holder, Beijing DoDoBird Culture Media Co., Ltd.
 
-Contact: menglq24@mails.tsinghua.edu.cn
+To apply, use the application button on the page.
