@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DoTC: Domestic Think-tank Corpus</title>
 <meta name="description" content="The Domestic Think-tank Corpus (DoTC): Mandarin caregiver–child conversations anchored to shared news. Controlled access for non-commercial research.">
-<meta name="theme-color" content="#2b0733">
+<meta name="theme-color" content="#660874">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DoTC: Domestic Think-tank Corpus">
+<meta property="og:description" content="Mandarin caregiver–child conversations anchored to shared news. Controlled access for non-commercial research.">
+<meta property="og:url" content="https://domestic-think-tank-corpus.github.io/">
+<meta property="og:image" content="https://domestic-think-tank-corpus.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/literata-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/literata-latin-400-normal.woff2") format("woff2"); }
@@ -218,6 +227,100 @@ a.partner:hover .v { text-decoration: underline; text-underline-offset: 3px; }
   .top .btn { display: none; }
   .hero { padding-top: 52px; }
 }
+
+/* refinements v2 */
+.navlinks a[aria-current="true"] { border-bottom-color: var(--tsinghua); color: var(--tsinghua); }
+.fields.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.fields.grid2 li { border-left: 0; border-top: 2px solid var(--ink); padding: 18px 0 30px; margin: 0; }
+.fields.grid2 li:hover { border-left-color: transparent; }
+.contents { display: block; }
+/* timeline */
+.tl { margin-top: 64px; }
+.tl h3 { font-size: 19px; margin-bottom: 30px; }
+.tlwrap { display: grid; grid-template-columns: repeat(43, minmax(0, 1fr)); }
+.tlbar, .tlticks, .tllabels { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(43, minmax(0, 1fr)); }
+.tlbar { height: 30px; }
+.tlbar span { grid-row: 1; }
+.tlbar .p1 { grid-column: 1 / span 18; background: var(--tsinghua); border-radius: 3px 0 0 3px; }
+.tlbar .miss { grid-column: 16 / span 1; background: repeating-linear-gradient(135deg, #fff 0 3px, #c9abd2 3px 6px); z-index: 1; }
+.tlbar .gap { grid-column: 19 / span 6; background: repeating-linear-gradient(135deg, transparent 0 5px, var(--line) 5px 7px); border-top: 1px dashed var(--lilac-soft); border-bottom: 1px dashed var(--lilac-soft); }
+.tlbar .p2 { grid-column: 25 / span 19; background: #9b5ca9; border-radius: 0 3px 3px 0; }
+.tlmiss { grid-row: 1; font-size: 12.5px; color: var(--muted); white-space: nowrap; justify-self: center; padding-bottom: 6px; position: relative; }
+.tlmiss::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 5px; background: var(--muted); }
+.tlticks { margin-top: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tlticks span { position: relative; padding-top: 6px; justify-self: start; transform: translateX(-50%); }
+.tlticks span::before { content: ""; position: absolute; left: 50%; top: -8px; width: 1px; height: 12px; background: var(--muted); }
+.tllabels { margin-top: 18px; gap: 0 16px; }
+.tllabels p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.tllabels b { display: block; font-family: var(--serif); font-weight: 600; font-size: 16px; color: var(--ink); margin-bottom: 2px; }
+.tllabels .l1 { grid-column: 1 / span 16; border-left: 3px solid var(--tsinghua); padding-left: 12px; }
+.tllabels .lg { grid-column: 18 / span 8; border-left: 3px dashed var(--lilac-soft); padding-left: 12px; }
+.tllabels .l2 { grid-column: 27 / span 17; border-left: 3px solid #9b5ca9; padding-left: 12px; }
+/* outline */
+.outline { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr); gap: 48px; align-items: start; }
+.layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 26px; }
+.layers button { font: 500 14px/1.2 var(--sans); padding: 11px 6px; text-align: center; background: var(--white); color: var(--ink); border: 0; border-right: 1px solid var(--line); cursor: pointer; }
+.layers button:last-child { border-right: 0; }
+.layers button:hover { background: var(--haze); }
+.layers button[aria-checked="true"] { background: var(--tsinghua); color: var(--white); }
+.ldesc h3 { font-size: 20px; margin-bottom: 8px; }
+.ldesc p { color: var(--muted); margin-bottom: 14px; }
+.ramp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; height: 12px; margin-top: 6px; }
+.ramp i { border-radius: 2px; }
+.rampl { display: flex; justify-content: space-between; gap: 16px; margin-top: 6px; }
+.olnote { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.olcard { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(43,7,51,.35); overflow: hidden; }
+.olhead { background: var(--haze); border-bottom: 1px solid var(--line); padding: 18px 22px 16px; }
+.olhead .item { display: flex; align-items: center; gap: 12px; }
+.olhead .lab { font: 600 13px/1 var(--sans); color: var(--tsinghua); white-space: nowrap; }
+.olhead .tbar { height: 11px; border-radius: 2px; background: #cdb6d4; }
+.olhead .chip, .spk { font: 500 12px/1 var(--sans); border-radius: 2px; padding: 5px 7px; white-space: nowrap; }
+.olhead .chip { color: var(--muted); border: 1px solid var(--line); background: var(--white); }
+.q { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.q li { font-size: 12.5px; color: var(--muted); background: var(--white); border: 1px solid var(--line); border-radius: 2px; padding: 4px 8px; }
+.q li::after { content: " …"; color: #b9a9be; }
+.turns { padding: 14px 22px 6px; }
+.trow { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1eaf3; }
+.trow:last-child { border-bottom: 0; }
+.spk { justify-self: start; }
+.spk.cg { color: var(--tsinghua); border: 1px solid #d6c2dc; background: var(--white); }
+.spk.ch { color: var(--white); background: #8d4f99; }
+.spk.ch2 { color: var(--ink); background: #e3d3e8; }
+.track { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; min-height: 12px; position: relative; }
+.useg { height: 11px; background: #ddd1e2; margin-right: 0; border-radius: 0; position: relative; }
+.useg:first-child { border-radius: 2px 0 0 2px; } .useg:last-child { border-radius: 0 2px 2px 0; } .useg:only-child { border-radius: 2px; }
+.olcard:not([data-layer="turns"]) .useg { margin-right: 7px; border-radius: 2px; }
+.olcard[data-layer="abs"] .useg[data-lv="1"] { background: #ecdff0; }
+.olcard[data-layer="abs"] .useg[data-lv="2"] { background: #cba8d4; }
+.olcard[data-layer="abs"] .useg[data-lv="3"] { background: #9b5ca9; }
+.olcard[data-layer="abs"] .useg[data-lv="4"] { background: #660874; }
+.olcard[data-layer="ana"] .useg { background: #ece4ee; }
+.olcard[data-layer="ana"] .useg.an { background: var(--tsinghua); }
+.useg .antag { display: none; position: absolute; left: 0; bottom: 15px; font: 600 11.5px/1 var(--sans); color: var(--tsinghua); white-space: nowrap; }
+.olcard[data-layer="ana"] .useg.an .antag { display: block; }
+.olcard[data-layer="utts"] .useg { background: #c7b2ce; }
+.olcard figcaption { padding: 12px 22px 16px; border-top: 1px solid #f1eaf3; }
+@media (prefers-reduced-motion: no-preference) { .useg { transition: background-color .25s ease, margin .25s ease; } }
+details.json { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 18px; }
+details.json summary { cursor: pointer; font: 600 16px/1.4 var(--serif); color: var(--ink); }
+details.json summary::marker { color: var(--tsinghua); }
+details.json pre { margin: 16px 0 10px; background: var(--deep); color: #efe6f1; border-radius: 4px; padding: 22px 24px; font: 13.5px/1.6 var(--mono); overflow-x: auto; }
+details.json pre .k { color: var(--lilac); }
+.panel figure a img { box-shadow: 0 0 0 1px #f1eaf3; }
+.flinks { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 36px; }
+.flinks a { color: #f1e8f3; text-decoration: none; font-size: 15px; border-bottom: 1px solid rgba(201,171,210,.45); }
+.flinks a:hover { border-bottom-color: #fff; }
+@media (max-width: 900px) {
+  .fields.grid2 { grid-template-columns: minmax(0, 1fr); }
+  .outline { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .tllabels { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .tllabels .l1, .tllabels .lg, .tllabels .l2 { grid-column: 1 / -1; }
+  .tlmiss { font-size: 11.5px; }
+}
+@media (max-width: 560px) {
+  .trow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .turns, .olhead, .olcard figcaption { padding-left: 16px; padding-right: 16px; }
+}
 </style>
 </head>
 <body>
@@ -230,6 +333,7 @@ a.partner:hover .v { text-decoration: underline; text-underline-offset: 3px; }
     </a>
     <nav class="navlinks" aria-label="Sections">
       <a href="#corpus"><span class="en">Corpus</span><span class="zh">语料库</span></a>
+      <a href="#outline"><span class="en">Record</span><span class="zh">对话结构</span></a>
       <a href="#findings"><span class="en">Findings</span><span class="zh">分析示例</span></a>
       <a href="#policy"><span class="en">Use policy</span><span class="zh">使用政策</span></a>
       <a href="#apply"><span class="en">Apply</span><span class="zh">申请</span></a>
@@ -867,6 +971,21 @@ a.partner:hover .v { text-decoration: underline; text-underline-offset: 3px; }
       <div><dt><span class="en">Form</span><span class="zh">形式</span></dt><dd><span class="d"><span class="en">Transcripts from speech recognition, checked by caregivers. No audio.</span><span class="zh">语音识别转写文本，经照护者校对。不含录音。</span></span></dd></div>
     </dl>
   </div>
+  <div class="wrap tl" aria-labelledby="tl-h">
+    <h3 id="tl-h"><span class="en">When the conversations were collected</span><span class="zh">对话的收集时间</span></h3>
+    <div class="tlwrap">
+      <div class="tlmiss" style="grid-column:16 / span 1"><span class="en">No export for December 2023</span><span class="zh">2023 年 12 月一期无导出</span></div>
+      <div class="tlbar" role="img" aria-label="Timeline: phase 1 from September 2022 to February 2024, a gap in the exports, and phase 2 from September 2024 to March 2026.">
+        <span class="p1"></span><span class="miss"></span><span class="gap"></span><span class="p2"></span>
+      </div>
+      <div class="tlticks" aria-hidden="true"><span style="grid-column:5">2023</span><span style="grid-column:17">2024</span><span style="grid-column:29">2025</span><span style="grid-column:41">2026</span></div>
+      <div class="tllabels">
+        <p class="l1"><b><span class="en">Phase 1</span><span class="zh">第一阶段</span></b><span class="en">21,221 conversations from 518 families, September 2022 to February 2024, each with a caregiver questionnaire</span><span class="zh">518 个家庭的 21,221 段对话，2022 年 9 月至 2024 年 2 月，每段附照护者问卷</span></p>
+        <p class="lg"><b><span class="en">No exports</span><span class="zh">无导出</span></b><span class="en">12 February to 26 September 2024</span><span class="zh">2024 年 2 月 12 日至 9 月 26 日</span></p>
+        <p class="l2"><b><span class="en">Phase 2</span><span class="zh">第二阶段</span></b><span class="en">1,803 conversations from 196 families, September 2024 to March 2026, with reader counts</span><span class="zh">196 个家庭的 1,803 段对话，2024 年 9 月至 2026 年 3 月，附阅读人数</span></p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="corpus" class="band" aria-labelledby="corpus-h">
@@ -875,15 +994,52 @@ a.partner:hover .v { text-decoration: underline; text-underline-offset: 3px; }
       <h2 id="corpus-h"><span class="en">What the corpus contains</span><span class="zh">语料库包含什么</span></h2>
     </div>
     <div class="contents">
-      <ul class="fields">
+      <ul class="fields grid2">
         <li><h3><span class="en">Phase 1</span><span class="zh">第一阶段</span><span class="tag"><span class="en">21,221 conversations</span><span class="zh">21,221 段对话</span></span></h3><p><span class="en">Transcript in turns, each labeled with the speaker's name or role; the news item, by identifier and title; and a caregiver questionnaire: family members present, their ages and gender, date, session duration, setting, the caregiver's and child's moods, whether the topic followed the child's interest, and a rating from 1 to 5.</span><span class="zh">按话轮切分的转写文本，每个话轮标有说话人的名字或角色；所讨论的新闻条目（编号与标题）；以及照护者问卷：在场家庭成员及其年龄、性别，日期，时长，场景，照护者与孩子的心情，话题是否顺着孩子的兴趣，以及 1 至 5 分的评分。</span></p></li>
         <li><h3><span class="en">Phase 2</span><span class="zh">第二阶段</span><span class="tag"><span class="en">1,803 conversations</span><span class="zh">1,803 段对话</span></span></h3><p><span class="en">Transcript in turns, the family account, the posting date and the number of readers.</span><span class="zh">按话轮切分的转写文本、家庭账号、发布日期与阅读人数。</span></p></li>
         <li><h3><span class="en">Annotations</span><span class="zh">标注</span></h3><p><span class="en">Utterances: turns segmented into utterances, following the Language Development Project conventions. Abstraction levels: each caregiver or child utterance coded on four levels, from matching what is perceptually present to reasoning about it. Analogy tags: utterances that map relational structure from a source to a target.</span><span class="zh">话语切分：按 Language Development Project 的规范把话轮切分为话语。抽象层级：照护者与孩子的每个话语按四个层级编码，从对应感知到的事物到对其进行推理。类比标注：把关系结构从源域映射到目标域的话语。</span></p></li>
         <li><h3><span class="en">Transcripts, not audio</span><span class="zh">只有转写，没有录音</span></h3><p><span class="en">Transcripts are speech recognition output checked by caregivers. Audio is not part of the corpus.</span><span class="zh">转写文本为语音识别结果，经照护者校对。语料库不含录音。</span></p></li>
       </ul>
-      <div class="record">
-        <h3 style="margin-bottom:12px"><span class="en">Record structure</span><span class="zh">记录结构</span></h3>
-<pre><code>{
+    </div>
+  </div>
+</section>
+
+<section id="outline" aria-labelledby="outline-h">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="outline-h"><span class="en">A conversation, in outline</span><span class="zh">一段对话的结构</span></h2>
+      <p><span class="en">How one record is organized, and what each annotation layer adds. Bars stand in for text, so the example contains no corpus text, real or invented.</span><span class="zh">一条记录如何组织，以及每一层标注加了什么。图中用灰条代替文字，因此这个示例不含任何语料文本，也没有编造的文字。</span></p>
+    </div>
+    <div class="outline">
+      <div class="olside">
+        <div class="layers" role="radiogroup" aria-label="Annotation layer">
+          <button type="button" role="radio" data-layer="turns" aria-checked="true"><span class="en">Turns</span><span class="zh">话轮</span></button>
+          <button type="button" role="radio" data-layer="utts" aria-checked="false" tabindex="-1"><span class="en">Utterances</span><span class="zh">话语</span></button>
+          <button type="button" role="radio" data-layer="abs" aria-checked="false" tabindex="-1"><span class="en">Abstraction</span><span class="zh">抽象层级</span></button>
+          <button type="button" role="radio" data-layer="ana" aria-checked="false" tabindex="-1"><span class="en">Analogy</span><span class="zh">类比</span></button>
+        </div>
+        <div class="ldesc" data-for="turns"><h3><span class="en">Turns</span><span class="zh">话轮</span></h3><p><span class="en">A turn is a line of the transcript introduced by a speaker label, together with any unlabeled lines that follow it. Turns are as segmented by the speech recognizer and checked by the caregiver. In the delivered files, speakers are identified by role.</span><span class="zh">话轮是转写中由一个说话人标签引出的一行，连同其后没有标签的行。话轮切分来自语音识别，并经照护者核对。交付文件中的说话人以角色标识。</span></p></div>
+        <div class="ldesc" data-for="utts" hidden><h3><span class="en">Utterances</span><span class="zh">话语</span></h3><p><span class="en">In the annotated dialogues, turns are segmented into utterances following the Language Development Project conventions.</span><span class="zh">在标注对话中，话轮按 Language Development Project 的规范切分为话语。</span></p></div>
+        <div class="ldesc" data-for="abs" hidden><h3><span class="en">Abstraction levels</span><span class="zh">抽象层级</span></h3><p><span class="en">Each caregiver or child utterance is coded on four levels, from matching what is perceptually present to reasoning about it.</span><span class="zh">照护者与孩子的每个话语按四个层级编码，从对应感知到的事物到对其进行推理。</span></p>
+          <div class="ramp" aria-hidden="true"><i style="background:#ecdff0"></i><i style="background:#cba8d4"></i><i style="background:#9b5ca9"></i><i style="background:#660874"></i></div>
+          <div class="rampl small muted"><span><span class="en">Level 1: matching what is perceptually present</span><span class="zh">层级 1：对应感知到的事物</span></span><span><span class="en">Level 4: reasoning about it</span><span class="zh">层级 4：对其进行推理</span></span></div></div>
+        <div class="ldesc" data-for="ana" hidden><h3><span class="en">Analogy tags</span><span class="zh">类比标注</span></h3><p><span class="en">Utterances that map relational structure from a source to a target are tagged as analogies.</span><span class="zh">把关系结构从源域映射到目标域的话语被标注为类比。</span></p></div>
+        <p class="small muted olnote"><span class="en">The utterance, abstraction and analogy layers exist for the 6,816 annotated dialogues. Speakers, lengths and codes in this example are illustrative.</span><span class="zh">话语、抽象层级与类比三层只有 6,816 段标注对话才有。示例中的说话人、长度与编码均为示意。</span></p>
+      </div>
+      <figure class="olcard" data-layer="turns" aria-label="Schematic of one conversation record. Bars stand in for text.">
+        <div class="olhead">
+          <div class="item"><span class="lab"><span class="en">News item</span><span class="zh">新闻条目</span></span><span class="tbar" style="width:62%"></span><span class="chip">ID</span></div>
+          <ul class="q" aria-label="Questionnaire fields">
+            <li><span class="en">Date</span><span class="zh">日期</span></li><li><span class="en">Duration</span><span class="zh">时长</span></li><li><span class="en">Setting</span><span class="zh">场景</span></li><li><span class="en">Caregiver's mood</span><span class="zh">照护者心情</span></li><li><span class="en">Child's mood</span><span class="zh">孩子心情</span></li><li><span class="en">Followed the child's interest</span><span class="zh">是否顺着孩子的兴趣</span></li><li><span class="en">Rating 1 to 5</span><span class="zh">评分 1 至 5</span></li>
+          </ul>
+        </div>
+        <div class="turns" id="olturns"></div>
+        <figcaption class="small muted"><span class="en">Schematic. Bars stand in for text; this page shows no corpus text.</span><span class="zh">示意图。灰条代替文字，本页不展示任何语料文本。</span></figcaption>
+      </figure>
+    </div>
+    <details class="json">
+      <summary><span class="en">Record structure as delivered (JSON outline)</span><span class="zh">交付记录的结构（JSON 示意）</span></summary>
+      <pre><code>{
   <span class="k">"conversation_id"</span>: "…",
   <span class="k">"phase"</span>: 1,
   <span class="k">"family_id"</span>: "…",
@@ -901,9 +1057,8 @@ a.partner:hover .v { text-decoration: underline; text-underline-offset: 3px; }
     { <span class="k">"speaker"</span>: "child", <span class="k">"text"</span>: "…" }
   ]
 }</code></pre>
-        <p><span class="en">Schematic only. This page shows no corpus text. Field names in the delivered files follow the data dictionary.</span><span class="zh">仅为示意，本页不展示任何语料文本。交付文件的字段名以数据字典为准。</span></p>
-      </div>
-    </div>
+      <p class="small muted"><span class="en">Schematic only. Field names in the delivered files follow the data dictionary.</span><span class="zh">仅为示意。交付文件的字段名以数据字典为准。</span></p>
+    </details>
   </div>
 </section>
 
@@ -1090,6 +1245,12 @@ a.partner:hover .v { text-decoration: underline; text-underline-offset: 3px; }
       <a class="partner" href="https://www.tsinghuakidlab.com/en/"><span class="logo"><img src="assets/logo_ccc.png" width="62" height="62" alt="Logo of the Child Cognition Center, Tsinghua University"></span><span><span class="k"><span class="en">Maintained by</span><span class="zh">维护单位</span></span><span class="v"><span class="en">Child Cognition Center, Tsinghua University</span><span class="zh">清华大学儿童认知研究中心</span></span></span></a>
       <div class="partner"><span class="logo"><img src="assets/logo_dodobird.png" width="62" height="62" alt="Logo of DoDoBird"></span><span><span class="k"><span class="en">Program provider and rights holder</span><span class="zh">项目方与权利方</span></span><span class="v"><span class="en">Beijing DoDoBird Culture Media Co., Ltd.</span><span class="zh">Beijing DoDoBird Culture Media Co., Ltd.（渡渡鸟）</span></span></span></div>
     </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="#policy"><span class="en">Data use policy</span><span class="zh">数据使用政策</span></a>
+      <a href="#apply"><span class="en">Apply for access</span><span class="zh">申请使用</span></a>
+      <a href="#cite"><span class="en">How to cite</span><span class="zh">如何引用</span></a>
+      <a href="https://github.com/Domestic-Think-tank-Corpus/Domestic-Think-tank-Corpus.github.io"><span class="en">Page source on GitHub</span><span class="zh">网页源文件（GitHub）</span></a>
+    </nav>
     <div class="legal">
       <span><span class="en">The data were collected in a collaboration between the research team and the program provider.</span><span class="zh">数据由研究团队与项目方合作收集。</span></span>
       <span><span class="en">Last updated 21 December 2026.</span><span class="zh">最近更新：2026 年 12 月 21 日</span></span>
@@ -1166,6 +1327,54 @@ a.partner:hover .v { text-decoration: underline; text-underline-offset: 3px; }
       cells.forEach(x => { x.classList.toggle('lr', x.dataset.r === r); x.classList.toggle('lc', x.dataset.c === c); });
     });
     weave.addEventListener('pointerleave', () => { weave.classList.remove('live'); cells.forEach(x => x.classList.remove('lr', 'lc')); });
+  }
+
+  // outline: one schematic conversation; widths are illustrative units, not measurements
+  const T = [
+    ['cg', [[14, 1], [10, 2]]], ['ch', [[6, 1]]], ['cg', [[12, 2], [16, 3]]], ['ch', [[9, 2], [7, 3]]],
+    ['ch2', [[4, 1]]], ['cg', [[11, 3]], 0], ['ch', [[15, 4], [8, 3]]], ['cg', [[9, 4], [6, 2]]]
+  ];
+  const SP = { cg: ['Caregiver', '照护者'], ch: ['Child, age 9', '孩子（9 岁）'], ch2: ['Child, age 6', '孩子（6 岁）'] };
+  const host = document.getElementById('olturns');
+  if (host) {
+    T.forEach(([sp, us, an]) => {
+      const row = document.createElement('div'); row.className = 'trow';
+      row.innerHTML = '<span class="spk ' + sp + '"><span class="en">' + SP[sp][0] + '</span><span class="zh">' + SP[sp][1] + '</span></span>';
+      const tr = document.createElement('div'); tr.className = 'track';
+      us.forEach(([w, lv], k) => {
+        const u = document.createElement('span'); u.className = 'useg'; u.dataset.lv = lv;
+        u.style.width = (w / 34 * 100).toFixed(2) + '%';
+        if (an === k) { u.classList.add('an'); u.innerHTML = '<span class="antag"><span class="en">Analogy</span><span class="zh">类比</span></span>'; }
+        tr.appendChild(u);
+      });
+      row.appendChild(tr); host.appendChild(row);
+    });
+    const card = document.querySelector('.olcard');
+    const lbtn = [...document.querySelectorAll('.layers button')];
+    const setLayer = (b, focus) => {
+      lbtn.forEach(x => { const on = x === b; x.setAttribute('aria-checked', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+      card.dataset.layer = b.dataset.layer;
+      document.querySelectorAll('.ldesc').forEach(d => { d.hidden = d.dataset.for !== b.dataset.layer; });
+      if (focus) b.focus();
+    };
+    lbtn.forEach((b, i) => {
+      b.addEventListener('click', () => setLayer(b, false));
+      b.addEventListener('keydown', e => {
+        let j = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % lbtn.length;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + lbtn.length) % lbtn.length;
+        if (j !== null) { e.preventDefault(); setLayer(lbtn[j], true); }
+      });
+    });
+  }
+
+  // nav: mark the section in view
+  const links = [...document.querySelectorAll('.navlinks a')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false')); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
   }
 }
 </script>
