@@ -321,6 +321,40 @@ details.json pre .k { color: var(--lilac); }
   .trow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .turns, .olhead, .olcard figcaption { padding-left: 16px; padding-right: 16px; }
 }
+
+/* v3: strengths, news topics */
+.fields.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; list-style: none; margin: 0; padding: 0; }
+.fields.grid3 li { border-left: 0; border-top: 2px solid var(--ink); padding: 18px 0 8px; margin: 0; }
+.fields.grid3 li:hover { border-left-color: transparent; }
+.qgroup { font: 600 13px/1.3 var(--sans); color: var(--tsinghua); padding: 16px 22px 8px; border-bottom: 1px solid var(--line); background: var(--white); }
+.qgroup:first-child { padding-top: 18px; }
+.qs .qgroup + button { border-top: 0; }
+.newshead { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-bottom: 36px; }
+.newsstat { display: flex; gap: 16px; align-items: flex-start; border-top: 2px solid var(--tsinghua); padding-top: 16px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.newsstat .big { font: 600 64px/0.9 var(--serif); color: var(--tsinghua); font-variant-numeric: lining-nums; }
+.topics { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 26px 30px 18px; }
+.tophead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 18px; }
+.tophead .layers { margin: 0; display: inline-grid; grid-template-columns: repeat(2, auto); }
+.tophead .layers button { padding: 10px 16px; }
+.mnote { margin: 0; flex: 1 1 320px; }
+.tlist { list-style: none; margin: 0 0 16px; padding: 0; }
+.tlist li { display: grid; grid-template-columns: minmax(0, 20em) minmax(0, 1fr) 3.2em; gap: 18px; align-items: center; padding: 7px 0; border-bottom: 1px solid #f1eaf3; }
+.tlist li:last-child { border-bottom: 0; }
+.tn { font-size: 15px; line-height: 1.3; color: var(--ink); }
+.tn small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.tb { height: 14px; background: var(--haze); border-radius: 2px; position: relative; overflow: hidden; }
+.tb .bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--tsinghua); border-radius: 2px; }
+.tv { font: 600 16px/1 var(--serif); color: var(--tsinghua); text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .tb .bar { transition: width .35s ease; } }
+@media (max-width: 900px) {
+  .fields.grid3 { grid-template-columns: minmax(0, 1fr); }
+  .newshead { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .qgroup { display: none; }
+  .tlist li { grid-template-columns: minmax(0, 1fr) 3em; row-gap: 6px; }
+  .tlist .tn { grid-column: 1 / -1; }
+  .topics { padding: 20px 16px 12px; }
+}
+@media (min-width: 901px) and (max-width: 1120px) { .navlinks { gap: 14px; } .navlinks a { font-size: 14px; } .top .btn.sm { display: none; } }
 </style>
 </head>
 <body>
@@ -332,9 +366,10 @@ details.json pre .k { color: var(--lilac); }
       DoTC
     </a>
     <nav class="navlinks" aria-label="Sections">
-      <a href="#corpus"><span class="en">Corpus</span><span class="zh">语料库</span></a>
+      <a href="#findings"><span class="en">Strengths</span><span class="zh">特点</span></a>
+      <a href="#news"><span class="en">News</span><span class="zh">新闻</span></a>
+      <a href="#corpus"><span class="en">Contents</span><span class="zh">内容</span></a>
       <a href="#outline"><span class="en">Record</span><span class="zh">对话结构</span></a>
-      <a href="#findings"><span class="en">Findings</span><span class="zh">分析示例</span></a>
       <a href="#policy"><span class="en">Use policy</span><span class="zh">使用政策</span></a>
       <a href="#apply"><span class="en">Apply</span><span class="zh">申请</span></a>
       <a href="#cite"><span class="en">Cite</span><span class="zh">引用</span></a>
@@ -956,34 +991,120 @@ details.json pre .k { color: var(--lilac); }
       <h2 id="glance-h" style="margin-bottom:22px"><span class="en">The corpus at a glance</span><span class="zh">语料库概览</span></h2>
       <p><span class="en">DoTC was built from the uploads of an educational program in China, in which caregivers recorded conversations about weekly news items, transcribed them with speech recognition and checked the text. Three features set it apart from home recordings:</span><span class="zh">DoTC 来自中国一项教育项目的上传内容：照护者录下围绕每周新闻条目的对话，用语音识别转写并校对文本。与家庭录音相比，它有三个特点：</span></p>
       <ol>
-        <li><span class="en">The content is shared. Families chose from the same weekly news items, and phase 1 items were discussed by a median of 34 families.</span><span class="zh">内容共享。各家庭从同样的每周新闻中选择，第一阶段每条新闻由中位数为 34 个家庭讨论。</span></li>
+        <li><span class="en">The content is shared. Families chose from the same weekly news items, and each item was discussed by a median of 34 families.</span><span class="zh">内容共享。各家庭从同样的每周新闻中选择，每条新闻由中位数为 34 个家庭讨论。</span></li>
         <li><span class="en">It reaches into the school years. 93.6% of child records gave ages of 4 to 13.</span><span class="zh">覆盖学龄期。93.6% 的儿童记录年龄在 4 至 13 岁。</span></li>
         <li><span class="en">Families took part repeatedly, many over months, and many caregivers talked with two or more of their children.</span><span class="zh">家庭反复参与，许多持续数月；许多照护者与两个或更多孩子分别交谈。</span></li>
       </ol>
     </div>
     <dl class="sheet">
-      <div><dt><span class="en">Conversations</span><span class="zh">对话</span></dt><dd><span class="n">23,024</span><span class="d"><span class="en">September 2022 to March 2026</span><span class="zh">2022 年 9 月至 2026 年 3 月</span></span></dd></div>
+      <div><dt><span class="en">Conversations</span><span class="zh">对话</span></dt><dd><span class="n">23,024</span><span class="d"><span class="en">from 2022 to 2026</span><span class="zh">2022 年至 2026 年</span></span></dd></div>
       <div><dt><span class="en">Families</span><span class="zh">家庭</span></dt><dd><span class="n">679</span></dd></div>
       <div><dt><span class="en">Text</span><span class="zh">文本量</span></dt><dd><span class="n">9.3 M</span><span class="d"><span class="en">Chinese characters, approximately</span><span class="zh">个汉字（约数）</span></span></dd></div>
       <div><dt><span class="en">Shared news</span><span class="zh">共同新闻</span></dt><dd><span class="n">34</span><span class="d"><span class="en">families per news item (median over 575 items)</span><span class="zh">个家庭讨论同一条新闻（中位数，共 575 条）</span></span></dd></div>
+      <div><dt><span class="en">Siblings</span><span class="zh">多孩家庭</span></dt><dd><span class="n">169</span><span class="d"><span class="en">families in which the same caregiver talked one-to-one with two or more children (7,544 conversations)</span><span class="zh">个家庭中，同一位照护者分别与两个或更多孩子一对一交谈（7,544 段对话）</span></span></dd></div>
       <div><dt><span class="en">Children's ages</span><span class="zh">儿童年龄</span></dt><dd><span class="n">93.6%</span><span class="d"><span class="en">of child records aged 4 to 13</span><span class="zh">的儿童记录年龄在 4 至 13 岁</span></span></dd></div>
       <div><dt><span class="en">Annotations</span><span class="zh">标注</span></dt><dd><span class="n">6,816</span><span class="d"><span class="en">annotated dialogues, more than 92,000 utterances</span><span class="zh">段标注对话，超过 92,000 个话语</span></span></dd></div>
       <div><dt><span class="en">Form</span><span class="zh">形式</span></dt><dd><span class="d"><span class="en">Transcripts from speech recognition, checked by caregivers. No audio.</span><span class="zh">语音识别转写文本，经照护者校对。不含录音。</span></span></dd></div>
     </dl>
   </div>
-  <div class="wrap tl" aria-labelledby="tl-h">
-    <h3 id="tl-h"><span class="en">When the conversations were collected</span><span class="zh">对话的收集时间</span></h3>
-    <div class="tlwrap">
-      <div class="tlmiss" style="grid-column:16 / span 1"><span class="en">No export for December 2023</span><span class="zh">2023 年 12 月一期无导出</span></div>
-      <div class="tlbar" role="img" aria-label="Timeline: phase 1 from September 2022 to February 2024, a gap in the exports, and phase 2 from September 2024 to March 2026.">
-        <span class="p1"></span><span class="miss"></span><span class="gap"></span><span class="p2"></span>
+</section>
+
+<section id="findings" class="band" aria-labelledby="findings-h">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="findings-h"><span class="en">What sets DoTC apart</span><span class="zh">DoTC 的独特之处</span></h2>
+      <p><span class="en">Families started from the same news items, so the same content can be compared across families and across children of different ages. Many caregivers also talked with two or more of their children. Choose a question to see the evidence from the corpus paper.</span><span class="zh">各家庭从同样的新闻条目出发，因此可以在相同内容上比较不同家庭、不同年龄的孩子；许多照护者还分别与两个或更多孩子交谈。选择一个问题，查看语料库论文中的证据。</span></p>
+    </div>
+    <div class="explorer">
+      <div class="qs" role="tablist" aria-label="Questions" aria-orientation="vertical">
+        <div class="qgroup" role="presentation"><span class="en">Shared news</span><span class="zh">共享新闻</span></div>
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="en">How are families and news items crossed?</span><span class="zh">家庭与新闻条目如何交叉？</span><span class="fig"><span class="en">Fig. 1B</span><span class="zh">图 1B</span></span></button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="en">How many families discussed each news item?</span><span class="zh">每条新闻有多少家庭讨论？</span><span class="fig"><span class="en">Fig. 4A</span><span class="zh">图 4A</span></span></button>
+        <div class="qgroup" role="presentation"><span class="en">The same starting point</span><span class="zh">相同的对话起点</span></div>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="en">Did children of different ages discuss the same item?</span><span class="zh">不同年龄的孩子讨论同一条新闻吗？</span><span class="fig"><span class="en">Fig. 4B</span><span class="zh">图 4B</span></span></button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="en">Does the talk follow the news item?</span><span class="zh">谈话会随新闻条目而走吗？</span><span class="fig"><span class="en">Fig. 5A</span><span class="zh">图 5A</span></span></button>
+        <div class="qgroup" role="presentation"><span class="en">Several children in one family</span><span class="zh">一家多孩</span></div>
+        <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><span class="en">How does one caregiver talk with older and younger siblings?</span><span class="zh">同一位照护者如何与年长和年幼的孩子交谈？</span><span class="fig"><span class="en">Fig. 5C</span><span class="zh">图 5C</span></span></button>
       </div>
-      <div class="tlticks" aria-hidden="true"><span style="grid-column:5">2023</span><span style="grid-column:17">2024</span><span style="grid-column:29">2025</span><span style="grid-column:41">2026</span></div>
-      <div class="tllabels">
-        <p class="l1"><b><span class="en">Phase 1</span><span class="zh">第一阶段</span></b><span class="en">21,221 conversations from 518 families, September 2022 to February 2024, each with a caregiver questionnaire</span><span class="zh">518 个家庭的 21,221 段对话，2022 年 9 月至 2024 年 2 月，每段附照护者问卷</span></p>
-        <p class="lg"><b><span class="en">No exports</span><span class="zh">无导出</span></b><span class="en">12 February to 26 September 2024</span><span class="zh">2024 年 2 月 12 日至 9 月 26 日</span></p>
-        <p class="l2"><b><span class="en">Phase 2</span><span class="zh">第二阶段</span></b><span class="en">1,803 conversations from 196 families, September 2024 to March 2026, with reader counts</span><span class="zh">196 个家庭的 1,803 段对话，2024 年 9 月至 2026 年 3 月，附阅读人数</span></p>
+      <div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+          <figure class="wide"><a href="assets/fig1b_design.png" target="_blank" rel="noopener"><img src="assets/fig1b_design.png" width="877" height="380" alt="Schematic of the crossed design: columns are news items, rows are families; one column is highlighted as the same item discussed by many families, one row as the same family discussing many items, and two rows as the same caregiver with two children."></a></figure>
+          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
+          <h3><span class="en">Families and news items are crossed</span><span class="zh">家庭与新闻条目交叉</span></h3>
+          <p><span class="en">Every family chose from the same weekly news items. As a result, many families discussed each item, each family discussed many items, and many caregivers talked with two or more of their children.</span><span class="zh">每个家庭每周从同一批新闻条目中选择。因此，每条新闻由许多家庭讨论，每个家庭讨论许多条新闻，许多照护者还分别与两个或更多孩子交谈。</span></p>
+          <p class="src muted"><span class="en">Schematic from Fig. 1B of the corpus paper. The squares are not data.</span><span class="zh">语料库论文图 1B 的示意图，方格不是数据。</span></p>
+        </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
+          <figure><a href="assets/fig4a_families_per_item.png" target="_blank" rel="noopener"><img src="assets/fig4a_families_per_item.png" width="712" height="482" alt="Step curve of the percentage of news items discussed by at least a given number of families, with the median of 34 families marked." loading="lazy"></a></figure>
+          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
+          <h3><span class="en">Many families, the same news item</span><span class="zh">许多家庭讨论同一条新闻</span></h3>
+          <p><span class="en">The 575 news items with at least one conversation were discussed by a median of 34 families, and 78.8% of them by ten or more families.</span><span class="zh">至少有一段对话的 575 条新闻，讨论家庭数的中位数为 34，其中 78.8% 由十个或更多家庭讨论。</span></p>
+          <p class="src muted"><span class="en">Fig. 4A of the corpus paper.</span><span class="zh">语料库论文图 4A。</span></p>
+        </div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+          <figure><a href="assets/fig4b_ages_per_item.png" target="_blank" rel="noopener"><img src="assets/fig4b_ages_per_item.png" width="638" height="477" alt="Bar chart of the number of news items by the number of distinct registered child ages per item, with the median of 11 marked." loading="lazy"></a></figure>
+          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
+          <h3><span class="en">Children of many ages, the same item</span><span class="zh">不同年龄的孩子，同一条新闻</span></h3>
+          <p><span class="en">Conversations about the same item involved children of many ages, with a median of 11 distinct registered ages per item (573 items with a registered child age). Counting conversations with one registered child, 286 items were discussed at least five times in each of three age bands: 4 to 6, 7 to 9 and 10 to 13 years.</span><span class="zh">讨论同一条新闻的孩子年龄跨度很大：每条新闻涉及的不同登记年龄，中位数为 11 个（573 条有儿童登记年龄的新闻）。只计只有一个登记孩子的对话，有 286 条新闻在 4 至 6 岁、7 至 9 岁和 10 至 13 岁三个年龄段各被讨论至少五次。</span></p>
+          <p class="src muted"><span class="en">Fig. 4B of the corpus paper.</span><span class="zh">语料库论文图 4B。</span></p>
+        </div>
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
+          <figure><a href="assets/fig5a_similarity.png" target="_blank" rel="noopener"><img src="assets/fig5a_similarity.png" width="701" height="459" alt="Box plots of mean cosine similarity for three sets of conversation pairs: same item, same family and neither." loading="lazy"></a></figure>
+          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
+          <h3><span class="en">Talk follows the shared item</span><span class="zh">谈话随共同的新闻而走</span></h3>
+          <p><span class="en">In distinctive (TF-IDF-weighted) word use, a family's conversations had a mean cosine similarity of 0.133 to other families' conversations about the same item, 0.074 to the family's own conversations about other items of the same period and 0.056 to other families' conversations about other items (467 families).</span><span class="zh">按区分性用词（TF-IDF 加权）计算，一个家庭的对话与其他家庭讨论同一条新闻的对话平均余弦相似度为 0.133，与本家庭同期讨论其他新闻的对话为 0.074，与其他家庭讨论其他新闻的对话为 0.056（467 个家庭）。</span></p>
+          <p class="src muted"><span class="en">Fig. 5A of the corpus paper.</span><span class="zh">语料库论文图 5A。</span></p>
+        </div>
+        <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0" hidden>
+          <figure><a href="assets/fig5c_siblings.png" target="_blank" rel="noopener"><img src="assets/fig5c_siblings.png" width="630" height="533" alt="Dot plot of the percentage of sibling comparisons with a higher value for the older child, for caregiver turn length, the share of caregiver turns ending with a question mark, and child turn length, with a dashed line at 50%." loading="lazy"></a></figure>
+          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
+          <h3><span class="en">The same caregiver, older and younger siblings</span><span class="zh">同一位照护者，年长与年幼的孩子</span></h3>
+          <p><span class="en">In 169 families, the same caregiver talked one-to-one with two or more children, in 7,544 conversations. In 442 comparisons of 123 sibling pairs in 118 families, each in the same program period, the caregiver's turns were longer with the older child in 68.3% of comparisons (95% interval, 63.1 to 72.9), and the older child's own turns were longer in 76.5% (70.4 to 81.8). The share of the caregiver's turns ending with a question mark was higher with the older child in 40.2% (35.0 to 45.2). Because the older child was always the elder sibling, these comparisons cannot separate age from birth order.</span><span class="zh">在 169 个家庭中，同一位照护者分别与两个或更多孩子一对一交谈，共 7,544 段对话。在 118 个家庭 123 对兄弟姐妹的 442 次比较中（每次比较都在同一项目期内），照护者对年长孩子说话的话轮更长的占 68.3%（95% 区间 63.1 至 72.9），年长孩子自己的话轮更长的占 76.5%（70.4 至 81.8）；照护者以问号结尾的话轮比例在年长孩子一方更高的占 40.2%（35.0 至 45.2）。由于年长的孩子总是兄姐，这些比较无法区分年龄与出生顺序。</span></p>
+          <p class="src muted"><span class="en">Fig. 5C of the corpus paper.</span><span class="zh">语料库论文图 5C。</span></p>
+        </div>
       </div>
+    </div>
+    <p class="aggnote"><span class="en">All panels show aggregate results. No conversation text is shown on this page.</span><span class="zh">各图只展示汇总结果，本页不展示任何对话文本。</span></p>
+  </div>
+</section>
+
+<section id="news" aria-labelledby="news-h">
+  <div class="wrap">
+    <div class="newshead">
+      <div class="sechead" style="margin-bottom:0">
+        <h2 id="news-h"><span class="en">A wide range of news</span><span class="zh">丰富的新闻内容</span></h2>
+        <p><span class="en">The 575 news items covered current events of many kinds. Matching terms in their titles against the 17 top-level IPTC Media Topics, a standard taxonomy for classifying news, placed 307 items in one or more topics, and all 17 topics appeared.</span><span class="zh">575 条新闻涵盖各类时事。用标题中的词语与 IPTC 媒体主题（一种标准的新闻分类体系）的 17 个一级主题匹配，307 条新闻归入一个或多个主题，17 个主题全部出现。</span></p>
+      </div>
+      <div class="newsstat"><span class="big">10</span><span><span class="en">topics discussed by the median family, among the 242 families with at least ten conversations about items that matched a single topic</span><span class="zh">个主题：在 242 个至少有十段对话讨论单一主题新闻的家庭中，家庭讨论过的主题数中位数</span></span></div>
+    </div>
+    <div class="topics">
+      <div class="tophead">
+        <div class="layers metric" role="radiogroup" aria-label="Measure">
+          <button type="button" role="radio" data-m="items" aria-checked="true"><span class="en">News items</span><span class="zh">新闻条数</span></button>
+          <button type="button" role="radio" data-m="fam" aria-checked="false" tabindex="-1"><span class="en">Families</span><span class="zh">讨论的家庭数</span></button>
+        </div>
+        <p class="small muted mnote"><span class="mn" data-m="items"><span class="en">News items per topic. Titles could match several topics; 268 of the 575 matched none.</span><span class="zh">各主题的新闻条数。一个标题可匹配多个主题；575 条中有 268 条未匹配任何主题。</span></span><span class="mn" data-m="fam" hidden><span class="en">Families who discussed at least one item in the topic, out of the 518 families whose conversations are linked to news items.</span><span class="zh">讨论过该主题至少一条新闻的家庭数；有新闻条目信息的家庭共 518 个。</span></span></p>
+      </div>
+      <ol class="tlist">
+          <li data-items="95" data-fam="405"><div class="tn"><span class="en">Science and technology</span><span class="zh">科学与技术</span><small><span class="en">science, space, artificial intelligence, robots</span><span class="zh">科学、太空、人工智能、机器人</span></small></div><div class="tb"><span class="bar" style="width:100.0%"></span></div><b class="tv">95</b></li>
+          <li data-items="51" data-fam="392"><div class="tn"><span class="en">Education</span><span class="zh">教育</span><small><span class="en">school, teachers, examinations, university</span><span class="zh">学校、老师、考试、大学</span></small></div><div class="tb"><span class="bar" style="width:53.7%"></span></div><b class="tv">51</b></li>
+          <li data-items="47" data-fam="342"><div class="tn"><span class="en">Economy, business and finance</span><span class="zh">经济、商业与金融</span><small><span class="en">economy, companies, trade, high-speed rail</span><span class="zh">经济、公司、贸易、高铁</span></small></div><div class="tb"><span class="bar" style="width:49.5%"></span></div><b class="tv">47</b></li>
+          <li data-items="36" data-fam="322"><div class="tn"><span class="en">Arts, culture, entertainment and media</span><span class="zh">艺术、文化、娱乐与媒体</span><small><span class="en">film, animation, Peking opera, museums</span><span class="zh">电影、动画、京剧、博物馆</span></small></div><div class="tb"><span class="bar" style="width:37.9%"></span></div><b class="tv">36</b></li>
+          <li data-items="23" data-fam="315"><div class="tn"><span class="en">Society</span><span class="zh">社会</span><small><span class="en">family, older people, charity, bullying</span><span class="zh">家庭、老人、慈善、霸凌</span></small></div><div class="tb"><span class="bar" style="width:24.2%"></span></div><b class="tv">23</b></li>
+          <li data-items="19" data-fam="233"><div class="tn"><span class="en">Politics and government</span><span class="zh">政治与政府</span><small><span class="en">government, policy, diplomacy, elections</span><span class="zh">政府、政策、外交、选举</span></small></div><div class="tb"><span class="bar" style="width:20.0%"></span></div><b class="tv">19</b></li>
+          <li data-items="19" data-fam="254"><div class="tn"><span class="en">Sport</span><span class="zh">体育</span><small><span class="en">athletes, Olympic Games, World Cup</span><span class="zh">运动员、奥运会、世界杯</span></small></div><div class="tb"><span class="bar" style="width:20.0%"></span></div><b class="tv">19</b></li>
+          <li data-items="16" data-fam="300"><div class="tn"><span class="en">Environment</span><span class="zh">环境</span><small><span class="en">pollution, climate change, pandas</span><span class="zh">污染、气候变化、大熊猫</span></small></div><div class="tb"><span class="bar" style="width:16.8%"></span></div><b class="tv">16</b></li>
+          <li data-items="15" data-fam="274"><div class="tn"><span class="en">Disaster, accident and emergency incident</span><span class="zh">灾害、事故与突发事件</span><small><span class="en">earthquakes, floods, rescue</span><span class="zh">地震、洪水、救援</span></small></div><div class="tb"><span class="bar" style="width:15.8%"></span></div><b class="tv">15</b></li>
+          <li data-items="15" data-fam="152"><div class="tn"><span class="en">Human interest</span><span class="zh">人情趣味</span><small><span class="en">anniversaries, awards, role models</span><span class="zh">纪念日、奖项、榜样</span></small></div><div class="tb"><span class="bar" style="width:15.8%"></span></div><b class="tv">15</b></li>
+          <li data-items="13" data-fam="244"><div class="tn"><span class="en">Health</span><span class="zh">健康</span><small><span class="en">doctors, vaccines, myopia</span><span class="zh">医生、疫苗、近视</span></small></div><div class="tb"><span class="bar" style="width:13.7%"></span></div><b class="tv">13</b></li>
+          <li data-items="12" data-fam="257"><div class="tn"><span class="en">Lifestyle and leisure</span><span class="zh">生活方式与休闲</span><small><span class="en">travel, Children's Day, food, pets</span><span class="zh">旅行、儿童节、美食、宠物</span></small></div><div class="tb"><span class="bar" style="width:12.6%"></span></div><b class="tv">12</b></li>
+          <li data-items="11" data-fam="219"><div class="tn"><span class="en">Labour</span><span class="zh">劳动</span><small><span class="en">workers, employment, retirement</span><span class="zh">工人、就业、退休</span></small></div><div class="tb"><span class="bar" style="width:11.6%"></span></div><b class="tv">11</b></li>
+          <li data-items="8" data-fam="246"><div class="tn"><span class="en">Crime, law and justice</span><span class="zh">犯罪、法律与司法</span><small><span class="en">law, courts, fraud</span><span class="zh">法律、法院、诈骗</span></small></div><div class="tb"><span class="bar" style="width:8.4%"></span></div><b class="tv">8</b></li>
+          <li data-items="2" data-fam="55"><div class="tn"><span class="en">Conflict, war and peace</span><span class="zh">冲突、战争与和平</span><small><span class="en">peace, the Second World War</span><span class="zh">和平、第二次世界大战</span></small></div><div class="tb"><span class="bar" style="width:2.1%"></span></div><b class="tv">2</b></li>
+          <li data-items="1" data-fam="5"><div class="tn"><span class="en">Religion</span><span class="zh">宗教</span><small><span class="en">temples, Christmas</span><span class="zh">寺庙、圣诞节</span></small></div><div class="tb"><span class="bar" style="width:1.1%"></span></div><b class="tv">1</b></li>
+          <li data-items="1" data-fam="73"><div class="tn"><span class="en">Weather</span><span class="zh">天气</span><small><span class="en">cold waves, rainbows</span><span class="zh">寒潮、彩虹</span></small></div><div class="tb"><span class="bar" style="width:1.1%"></span></div><b class="tv">1</b></li>
+      </ol>
+      <p class="small muted"><span class="en">Examples of terms are translated from Chinese and abbreviated. Source: the corpus paper, supplementary table of news topics.</span><span class="zh">检索词示例由中文译回并有删节。来源：语料库论文补充材料中的新闻主题表。</span></p>
     </div>
   </div>
 </section>
@@ -994,11 +1115,10 @@ details.json pre .k { color: var(--lilac); }
       <h2 id="corpus-h"><span class="en">What the corpus contains</span><span class="zh">语料库包含什么</span></h2>
     </div>
     <div class="contents">
-      <ul class="fields grid2">
-        <li><h3><span class="en">Phase 1</span><span class="zh">第一阶段</span><span class="tag"><span class="en">21,221 conversations</span><span class="zh">21,221 段对话</span></span></h3><p><span class="en">Transcript in turns, each labeled with the speaker's name or role; the news item, by identifier and title; and a caregiver questionnaire: family members present, their ages and gender, date, session duration, setting, the caregiver's and child's moods, whether the topic followed the child's interest, and a rating from 1 to 5.</span><span class="zh">按话轮切分的转写文本，每个话轮标有说话人的名字或角色；所讨论的新闻条目（编号与标题）；以及照护者问卷：在场家庭成员及其年龄、性别，日期，时长，场景，照护者与孩子的心情，话题是否顺着孩子的兴趣，以及 1 至 5 分的评分。</span></p></li>
-        <li><h3><span class="en">Phase 2</span><span class="zh">第二阶段</span><span class="tag"><span class="en">1,803 conversations</span><span class="zh">1,803 段对话</span></span></h3><p><span class="en">Transcript in turns, the family account, the posting date and the number of readers.</span><span class="zh">按话轮切分的转写文本、家庭账号、发布日期与阅读人数。</span></p></li>
+      <ul class="fields grid3">
+        <li><h3><span class="en">Transcripts</span><span class="zh">转写文本</span></h3><p><span class="en">Each conversation is a transcript in turns, labeled by speaker. Transcripts are speech recognition output checked by caregivers. Audio is not part of the corpus.</span><span class="zh">每段对话是按话轮切分、标有说话人的转写文本。转写为语音识别结果，经照护者校对。语料库不含录音。</span></p></li>
+        <li><h3><span class="en">News item and questionnaire</span><span class="zh">新闻条目与问卷</span></h3><p><span class="en">For 21,221 conversations, the record names the news item, by identifier and title, and adds a caregiver questionnaire: family members present, their ages and gender, date, session duration, setting, the caregiver's and child's moods, whether the topic followed the child's interest, and a rating from 1 to 5.</span><span class="zh">21,221 段对话的记录标明所讨论的新闻条目（编号与标题），并附照护者问卷：在场家庭成员及其年龄、性别，日期，时长，场景，照护者与孩子的心情，话题是否顺着孩子的兴趣，以及 1 至 5 分的评分。</span></p></li>
         <li><h3><span class="en">Annotations</span><span class="zh">标注</span></h3><p><span class="en">Utterances: turns segmented into utterances, following the Language Development Project conventions. Abstraction levels: each caregiver or child utterance coded on four levels, from matching what is perceptually present to reasoning about it. Analogy tags: utterances that map relational structure from a source to a target.</span><span class="zh">话语切分：按 Language Development Project 的规范把话轮切分为话语。抽象层级：照护者与孩子的每个话语按四个层级编码，从对应感知到的事物到对其进行推理。类比标注：把关系结构从源域映射到目标域的话语。</span></p></li>
-        <li><h3><span class="en">Transcripts, not audio</span><span class="zh">只有转写，没有录音</span></h3><p><span class="en">Transcripts are speech recognition output checked by caregivers. Audio is not part of the corpus.</span><span class="zh">转写文本为语音识别结果，经照护者校对。语料库不含录音。</span></p></li>
       </ul>
     </div>
   </div>
@@ -1041,7 +1161,6 @@ details.json pre .k { color: var(--lilac); }
       <summary><span class="en">Record structure as delivered (JSON outline)</span><span class="zh">交付记录的结构（JSON 示意）</span></summary>
       <pre><code>{
   <span class="k">"conversation_id"</span>: "…",
-  <span class="k">"phase"</span>: 1,
   <span class="k">"family_id"</span>: "…",
   <span class="k">"news_item"</span>: { <span class="k">"id"</span>: "…", <span class="k">"title"</span>: "…" },
   <span class="k">"date"</span>: "YYYY-MM-DD",
@@ -1062,61 +1181,6 @@ details.json pre .k { color: var(--lilac); }
   </div>
 </section>
 
-<section id="findings" aria-labelledby="findings-h">
-  <div class="wrap">
-    <div class="sechead">
-      <h2 id="findings-h"><span class="en">What the corpus shows</span><span class="zh">语料库能看到什么</span></h2>
-      <p><span class="en">Five questions answered in the corpus paper. Choose one to see its figure.</span><span class="zh">语料库论文回答的五个问题。选择一个查看对应的图。</span></p>
-    </div>
-    <div class="explorer">
-      <div class="qs" role="tablist" aria-label="Questions" aria-orientation="vertical">
-        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="en">How were the conversations collected?</span><span class="zh">对话是如何收集的？</span><span class="fig"><span class="en">Fig. 1</span><span class="zh">图 1</span></span></button>
-        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="en">When were they collected?</span><span class="zh">在什么时间收集？</span><span class="fig"><span class="en">Fig. 2A</span><span class="zh">图 2A</span></span></button>
-        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="en">How many families discussed each item?</span><span class="zh">每条新闻有多少家庭讨论？</span><span class="fig"><span class="en">Fig. 4A</span><span class="zh">图 4A</span></span></button>
-        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="en">Does the talk follow the item or the family?</span><span class="zh">谈话随新闻走，还是随家庭走？</span><span class="fig"><span class="en">Fig. 5A</span><span class="zh">图 5A</span></span></button>
-        <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><span class="en">How do children's turns change with age?</span><span class="zh">孩子的话轮如何随年龄变化？</span><span class="fig"><span class="en">Fig. 7B</span><span class="zh">图 7B</span></span></button>
-      </div>
-      <div>
-        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
-          <figure class="wide"><a href="assets/fig1_design.png" target="_blank" rel="noopener"><img src="assets/fig1_design.png" width="1600" height="647" alt="Figure 1 of the preprint: the collection procedure in five steps, a schematic of the crossed design of families and news items, and a timeline of the two collection phases."></a></figure>
-          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
-          <h3><span class="en">How the conversations were collected</span><span class="zh">对话如何收集</span></h3>
-          <p><span class="en">Each week, the program released news items to all participating families. A caregiver discussed an item with one or more children, recorded the conversation and transcribed it with iFlytek speech recognition, then replaced the speaker labels with family members' names, checked each line and uploaded the transcript. Phase 1 (September 2022 to February 2024) adds a questionnaire on each conversation; phase 2 (September 2024 to March 2026) records the number of readers.</span><span class="zh">项目每周向所有参与家庭发布新闻条目。照护者与一个或多个孩子讨论一条新闻，录下对话并用讯飞语音识别转写，再把说话人标签改为家庭成员的名字，逐行核对后上传。第一阶段（2022 年 9 月至 2024 年 2 月）每段对话附有问卷；第二阶段（2024 年 9 月至 2026 年 3 月）记录阅读人数。</span></p>
-          <p class="src muted"><span class="en">Fig. 1 of the corpus paper.</span><span class="zh">语料库论文图 1。</span></p>
-        </div>
-        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
-          <figure class="wide"><a href="assets/fig2a_monthly.png" target="_blank" rel="noopener"><img src="assets/fig2a_monthly.png" width="1600" height="328" alt="Bar charts of conversations per calendar month in phase 1 and phase 2." loading="lazy"></a></figure>
-          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
-          <h3><span class="en">Two collection phases</span><span class="zh">两个收集阶段</span></h3>
-          <p><span class="en">Conversations per calendar month: 21,221 conversations from 518 families in phase 1 and 1,803 from 196 families in phase 2. The exports have a gap from 12 February to 26 September 2024, and the export for December 2023 was not available.</span><span class="zh">每个自然月的对话数：第一阶段 518 个家庭的 21,221 段对话，第二阶段 196 个家庭的 1,803 段对话。导出数据在 2024 年 2 月 12 日至 9 月 26 日之间中断，2023 年 12 月一期的导出文件缺失。</span></p>
-          <p class="src muted"><span class="en">Fig. 2A of the corpus paper.</span><span class="zh">语料库论文图 2A。</span></p>
-        </div>
-        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
-          <figure><a href="assets/fig4a_families_per_item.png" target="_blank" rel="noopener"><img src="assets/fig4a_families_per_item.png" width="712" height="482" alt="Step curve of the percentage of news items discussed by at least a given number of families, with the median of 34 families marked." loading="lazy"></a></figure>
-          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
-          <h3><span class="en">Many families, the same news item</span><span class="zh">许多家庭讨论同一条新闻</span></h3>
-          <p><span class="en">In phase 1, the 575 news items with at least one conversation were discussed by a median of 34 families, and 78.8% of them by ten or more families.</span><span class="zh">第一阶段至少有一段对话的 575 条新闻，讨论家庭数的中位数为 34，其中 78.8% 由十个或更多家庭讨论。</span></p>
-          <p class="src muted"><span class="en">Fig. 4A of the corpus paper.</span><span class="zh">语料库论文图 4A。</span></p>
-        </div>
-        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
-          <figure><a href="assets/fig5a_similarity.png" target="_blank" rel="noopener"><img src="assets/fig5a_similarity.png" width="701" height="459" alt="Box plots of mean cosine similarity for three sets of conversation pairs: same item, same family and neither." loading="lazy"></a></figure>
-          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
-          <h3><span class="en">Talk follows the shared item</span><span class="zh">谈话随共同的新闻而走</span></h3>
-          <p><span class="en">In distinctive (TF-IDF-weighted) word use, a family's conversations had a mean cosine similarity of 0.133 to other families' conversations about the same item, 0.074 to the family's own conversations about other items of the same period and 0.056 to other families' conversations about other items (467 families).</span><span class="zh">按区分性用词（TF-IDF 加权）计算，一个家庭的对话与其他家庭讨论同一条新闻的对话平均余弦相似度为 0.133，与本家庭同期讨论其他新闻的对话为 0.074，与其他家庭讨论其他新闻的对话为 0.056（467 个家庭）。</span></p>
-          <p class="src muted"><span class="en">Fig. 5A of the corpus paper.</span><span class="zh">语料库论文图 5A。</span></p>
-        </div>
-        <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0" hidden>
-          <figure><a href="assets/fig7b_child_turn_length.png" target="_blank" rel="noopener"><img src="assets/fig7b_child_turn_length.png" width="468" height="551" alt="Line chart of children's mean turn length by registered age, with a shaded interval." loading="lazy"></a></figure>
-          <p class="zoomhint"><span class="en">Select the figure to open it at full size.</span><span class="zh">点击图片可查看大图。</span></p>
-          <h3><span class="en">Children's turns lengthen with age</span><span class="zh">孩子的话轮随年龄变长</span></h3>
-          <p><span class="en">In 17,011 phase 1 conversations between one caregiver and one child, children's mean turn length rose by 2.41 characters per year across ages 4 to 13 (95% CI, 1.98 to 2.91). Open symbols mark ages outside 4 to 13.</span><span class="zh">在第一阶段 17,011 段一位照护者与一个孩子的对话中，4 至 13 岁孩子的平均话轮长度每岁增加 2.41 个字（95% 置信区间 1.98 至 2.91）。空心符号表示 4 至 13 岁以外的年龄。</span></p>
-          <p class="src muted"><span class="en">Fig. 7B of the corpus paper.</span><span class="zh">语料库论文图 7B。</span></p>
-        </div>
-      </div>
-    </div>
-    <p class="aggnote"><span class="en">All panels show aggregate results. No conversation text is shown on this page.</span><span class="zh">各图只展示汇总结果，本页不展示任何对话文本。</span></p>
-  </div>
-</section>
 
 <section id="policy" class="band" aria-labelledby="policy-h">
   <div class="wrap">
@@ -1191,7 +1255,7 @@ details.json pre .k { color: var(--lilac); }
 3. Everyone who will access the data: names and roles
 4. Project title
 5. Research questions and planned analyses (up to 300 words)
-6. Parts of the corpus needed (phase 1, phase 2, questionnaire, annotations)
+6. Parts of the corpus needed (transcripts, news items and questionnaires, annotations)
 7. Ethics approval or exemption: committee, number, date
 8. Data security: where the data will be stored and how it is protected
 9. Planned outputs (papers, theses, talks)
@@ -1204,7 +1268,7 @@ details.json pre .k { color: var(--lilac); }
 3. 将接触数据的全部人员：姓名与角色
 4. 项目名称
 5. 研究问题与拟做的分析（300 字以内）
-6. 所需的语料部分（第一阶段、第二阶段、问卷、标注）
+6. 所需的语料部分（转写文本、新闻条目与问卷、标注）
 7. 伦理批准或豁免：委员会、批件号、日期
 8. 数据安全：数据存放在哪里、如何保护
 9. 预期成果（论文、学位论文、报告）
@@ -1350,7 +1414,7 @@ details.json pre .k { color: var(--lilac); }
       row.appendChild(tr); host.appendChild(row);
     });
     const card = document.querySelector('.olcard');
-    const lbtn = [...document.querySelectorAll('.layers button')];
+    const lbtn = [...document.querySelectorAll('.olside .layers button')];
     const setLayer = (b, focus) => {
       lbtn.forEach(x => { const on = x === b; x.setAttribute('aria-checked', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
       card.dataset.layer = b.dataset.layer;
@@ -1376,6 +1440,20 @@ details.json pre .k { color: var(--lilac); }
     }, { rootMargin: '-45% 0px -50% 0px' });
     links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
   }
+  // news topics: items or families
+  const mb = [...document.querySelectorAll('.metric button')];
+  const tl = [...document.querySelectorAll('.tlist li')];
+  const setM = (b, focus) => {
+    const m = b.dataset.m, max = m === 'items' ? 95 : 518;
+    mb.forEach(x => { const on = x === b; x.setAttribute('aria-checked', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    tl.forEach(li => { const v = +(m === 'items' ? li.dataset.items : li.dataset.fam); li.querySelector('.bar').style.width = (v / max * 100).toFixed(1) + '%'; li.querySelector('.tv').textContent = v; });
+    document.querySelectorAll('.mn').forEach(n => { n.hidden = n.dataset.m !== m; });
+    if (focus) b.focus();
+  };
+  mb.forEach((b, i) => {
+    b.addEventListener('click', () => setM(b, false));
+    b.addEventListener('keydown', e => { if (['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)) { e.preventDefault(); setM(mb[(i + 1) % mb.length], true); } });
+  });
 }
 </script>
 </body>
