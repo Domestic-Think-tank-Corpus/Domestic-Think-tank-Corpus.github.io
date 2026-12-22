@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DoTC: Domestic Think-tank Corpus</title>
 <meta name="description" content="The Domestic Think-tank Corpus (DoTC): Mandarin caregiver–child conversations anchored to shared news. Controlled access for non-commercial research.">
-<meta name="theme-color" content="#660874">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://domestic-think-tank-corpus.github.io/">
@@ -140,6 +140,7 @@ html[data-lang="zh"] .hero h1 { letter-spacing: 0.01em; line-height: 1.14; font-
 @media (min-width: 721px) { .statement b { white-space: nowrap; } }
 html[data-lang="zh"] .statement { line-height: 1.46; font-size: clamp(27px, 3vw, 48px); }
 .say > p { max-width: 760px; margin: 22px auto 0; color: var(--muted); font-size: 18px; text-wrap: balance; }
+.say > p.defs { max-width: none; margin-top: 12px; font-size: 15px; line-height: 1.55; }
 .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 3.4vw, 60px); margin-top: clamp(48px, 5vw, 80px); }
 .spec { padding-top: 6px; }
 .spec .plot { height: 104px; margin: 0 0 20px; position: relative; }
@@ -465,6 +466,7 @@ html:not(.js) .plot:empty { display: none; }
     <div class="say">
       <h2 id="about-h" class="statement"><span class="en">DoTC holds <b>23,024 conversations</b> from <b class="nb">679 families</b>, about <b><span class="nb">9.3 million</span> Chinese characters</b> in all.</span><span class="zh">DoTC 收录 <b class="nb">679 个家庭</b>的 <b class="nb">23,024 段对话</b>，<span class="nb">约 <b>930 万个汉字</b>。</span></span></h2>
       <p><span class="en">Between 2022 and 2026, caregivers in the program recorded their talk about the week's news, transcribed it with speech recognition and checked the text.</span><span class="zh">2022 年至 2026 年间，参加项目的照护者录下围绕每周新闻的交谈，用语音识别转写，并校对文本。</span></p>
+      <p class="defs"><span class="en">A conversation is a unique upload with at least two speakers. Character counts leave out speaker labels and punctuation.</span><span class="zh">一段对话指去重后至少有两位说话人的<span class="nb">一次上传</span>；汉字数不含说话人标签与标点。</span></p>
     </div>
     <div class="specs">
       <div class="spec">
