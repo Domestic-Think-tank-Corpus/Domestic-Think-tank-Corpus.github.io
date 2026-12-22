@@ -13,7 +13,7 @@
 <meta property="og:title" content="DoTC: Domestic Think-tank Corpus">
 <meta property="og:description" content="Mandarin caregiver–child conversations anchored to shared news. Controlled access for non-commercial research.">
 <meta property="og:url" content="https://domestic-think-tank-corpus.github.io/">
-<meta property="og:image" content="https://domestic-think-tank-corpus.github.io/assets/og_20261222.png">
+<meta property="og:image" content="https://domestic-think-tank-corpus.github.io/assets/og_20261222b.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,77 +22,75 @@
 <style>
 @font-face { font-family: "Literata"; font-weight: 400; font-display: swap; src: url("assets/literata-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Literata"; font-weight: 600; font-display: swap; src: url("assets/literata-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "DoTC Serif SC"; font-weight: 400; font-display: swap; src: url("assets/dotc-serif-sc-400.6ac5d342.woff2") format("woff2"); unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF; }
-@font-face { font-family: "DoTC Serif SC"; font-weight: 600; font-display: swap; src: url("assets/dotc-serif-sc-600.b19e2a59.woff2") format("woff2"); unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: "DoTC Serif SC"; font-weight: 400; font-display: swap; src: url("assets/dotc-serif-sc-400.28735620.woff2") format("woff2"); unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: "DoTC Serif SC"; font-weight: 600; font-display: swap; src: url("assets/dotc-serif-sc-600.235d1303.woff2") format("woff2"); unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF; }
 
+/* White and pale lilac carry the page. Tsinghua purple marks what matters; violet and periwinkle do the rest. */
 :root {
   --tsinghua: #660874;
-  --deep: #2b0733;
-  --plum: #430d4e;
-  --mid: #9b5ca9;
-  --soft: #b78cc2;
-  --lilac: #c9abd2;
-  --mist: #ecdff0;
-  --haze: #f7f3f8;
-  --line: #e4d9e7;
-  --ink: #221a26;
-  --muted: #5f5566;
+  --plum: #4b0a57;
+  --violet: #6f5fb8;
+  --peri: #a79edb;
+  --lav: #cfc8ea;
+  --mist: #ece8f6;
+  --band: #f7f5fb;
+  --line: #e4e0ec;
+  --rule: #cbc4d8;
+  --ink: #201a29;
+  --muted: #5d5669;
+  --dark: #2c2636;
   --white: #ffffff;
   --serif: "Literata", "DoTC Serif SC", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --wrap: 1200px;
-  --pad: 28px;
+  --pad: clamp(18px, 4.4vw, 84px);
+  --wrap: 1640px;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(102, 8, 116, .14); scroll-padding-top: 84px; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(102, 8, 116, .12); scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--white); overflow-x: clip; }
 html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none !important; }
-html[data-lang="zh"] body { font-size: 16.5px; line-height: 1.78; }
+html[data-lang="zh"] body { line-height: 1.75; }
 a { color: var(--tsinghua); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--tsinghua); outline-offset: 3px; border-radius: 2px; }
-.dark :focus-visible { outline-color: #fff; }
+footer :focus-visible { outline-color: #fff; }
 img { max-width: 100%; height: auto; display: block; }
 svg { display: block; overflow: visible; }
-figure { margin: 0; }
+figure, dl, dd { margin: 0; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 h1, h2, h3, h4 { margin: 0; color: var(--ink); font-weight: 600; }
 h1, h2, h3 { font-family: var(--serif); }
-h2 { font-size: clamp(31px, 3.7vw, 44px); line-height: 1.12; letter-spacing: -0.014em; text-wrap: balance; }
+h2 { font-size: clamp(31px, 3.1vw, 48px); line-height: 1.14; letter-spacing: -0.014em; text-wrap: balance; }
 html[data-lang="zh"] h2 { letter-spacing: 0.01em; line-height: 1.28; }
 html[data-lang="zh"] :is(h1, h2, h3, .modes b) { font-feature-settings: "palt"; }
 p { margin: 0 0 1em; text-wrap: pretty; }
 .nb { white-space: nowrap; }
 .muted { color: var(--muted); }
-.small { font-size: 14px; }
-section { padding: 112px 0; }
-.band { background: var(--haze); }
-.sechead { max-width: 760px; margin-bottom: 56px; }
-.sechead p { margin: 18px 0 0; color: var(--muted); font-size: 18px; max-width: 62ch; }
+.small { font-size: 14.5px; }
+section { padding: clamp(76px, 7.4vw, 124px) 0; }
+.band { background: var(--band); }
+.sechead { max-width: 900px; margin: 0 auto clamp(40px, 4.4vw, 68px); text-align: center; }
+.sechead p { margin: 18px 0 0; color: var(--muted); font-size: 18.5px; text-wrap: balance; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 40; background: var(--white); color: var(--tsinghua); padding: 10px 16px; border-radius: 3px; }
 .skip:focus { top: 12px; }
 html.js .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 15.5px/1.2 var(--sans); padding: 15px 22px; border-radius: 3px; border: 1.5px solid var(--tsinghua); background: var(--tsinghua); color: var(--white); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1.2 var(--sans); padding: 15px 24px; border-radius: 3px; border: 1.5px solid var(--tsinghua); background: var(--tsinghua); color: var(--white); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
 .btn:hover { background: var(--plum); border-color: var(--plum); }
-.btn.line { background: transparent; color: var(--tsinghua); }
-.btn.line:hover { background: var(--tsinghua); color: var(--white); border-color: var(--tsinghua); }
-.dark .btn { background: var(--white); color: var(--tsinghua); border-color: var(--white); }
-.dark .btn:hover { background: var(--mist); border-color: var(--mist); }
-.dark .btn.line { background: transparent; color: var(--white); border-color: rgba(255,255,255,.6); }
-.dark .btn.line:hover { background: rgba(255,255,255,.12); border-color: var(--white); }
+.btn.line { background: transparent; color: var(--tsinghua); border-color: var(--peri); }
+.btn.line:hover { background: var(--mist); border-color: var(--tsinghua); }
 .btn.sm { padding: 10px 15px; font-size: 14px; }
 
 /* header */
-.top { position: sticky; top: 0; z-index: 20; background: var(--white); border-top: 4px solid var(--tsinghua); border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; gap: 30px; height: 66px; }
+.top { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 30px; height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); font: 600 22px/1 var(--serif); letter-spacing: -0.01em; }
-.navlinks { display: flex; gap: 28px; margin-left: auto; }
-.navlinks a { color: var(--ink); text-decoration: none; font-size: 15px; padding: 7px 0 5px; border-bottom: 2px solid transparent; }
-.navlinks a:hover { border-bottom-color: var(--lilac); }
+.navlinks { display: flex; gap: 30px; margin-left: auto; }
+.navlinks a { color: var(--ink); text-decoration: none; font-size: 15.5px; padding: 7px 0 5px; border-bottom: 2px solid transparent; }
+.navlinks a:hover { border-bottom-color: var(--lav); }
 .navlinks a[aria-current="true"] { border-bottom-color: var(--tsinghua); color: var(--tsinghua); }
 .navlinks .navapply { display: none; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
@@ -101,76 +99,74 @@ html.js .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflo
 .seg button[aria-pressed="true"] { background: var(--mist); color: var(--tsinghua); font-weight: 600; }
 .menubtn { display: none; font: 600 14px/1 var(--sans); padding: 10px 13px; border: 1px solid var(--line); border-radius: 3px; background: var(--white); color: var(--ink); cursor: pointer; }
 
-/* hero */
-.hero { background: var(--tsinghua); color: var(--white); padding: 88px 0 0; overflow: hidden; }
-.herogrid { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: 64px; align-items: end; }
-.hero h1 { color: var(--white); font-size: clamp(44px, 6.9vw, 90px); line-height: 0.99; letter-spacing: -0.026em; max-width: 9ch; }
-html[data-lang="zh"] .hero h1 { letter-spacing: 0.005em; max-width: none; line-height: 1.12; font-size: clamp(42px, 6.2vw, 80px); }
-.hero .alt { display: block; font-weight: 400; font-size: clamp(18px, 2.1vw, 25px); line-height: 1.3; letter-spacing: 0; color: #e0cbe5; margin-top: 16px; }
-.hero .lede { font-size: 18.5px; line-height: 1.62; color: #f4ecf6; margin: 0 0 26px; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero .status { margin: 20px 0 0; font-size: 14px; line-height: 1.55; color: #dcc6e2; }
-.weavefig { margin-top: 58px; }
-.weaveclip { margin-left: max(var(--pad), calc((100% - var(--wrap)) / 2 + var(--pad))); overflow: hidden; }
-.weave .dot { fill: #fff; opacity: .2; }
-.weave .sq { fill: #fff; opacity: .27; transition: opacity .35s ease; }
-.weave .sq.hi { opacity: 1; }
-.weave .off { opacity: 0 !important; }
+/* hero: everything on one axis, the highlighted column in the middle of the screen */
+.hero { background: var(--band); padding: clamp(40px, 3vw, 58px) 0 0; overflow: hidden; text-align: center; }
+.hero h1 { font-size: clamp(42px, 5.9vw, 104px); line-height: 1.02; letter-spacing: -0.028em; text-wrap: balance; }
+html[data-lang="zh"] .hero h1 { letter-spacing: 0.01em; line-height: 1.14; font-size: clamp(42px, 5.6vw, 96px); }
+.hero .alt { display: block; font-weight: 400; font-size: clamp(18px, 1.9vw, 30px); line-height: 1.3; letter-spacing: 0; color: var(--muted); margin-top: 12px; }
+.hero .lede { max-width: 900px; margin: 22px auto 24px; font-size: clamp(17.5px, 1.25vw, 21px); line-height: 1.6; text-wrap: balance; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hero .status { margin: 18px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); text-wrap: balance; }
+.weavefig { margin-top: clamp(28px, 2.1vw, 40px); }
+.weave { width: 100%; overflow: hidden; }
+.weave .dot { fill: #b8aedd; }
+.weave .sq.a { fill: #cbc3ea; } .weave .sq.b { fill: #d9cfee; } .weave .sq.c { fill: #bdb4e4; }
+.weave .sq { transition: opacity .35s ease, fill .35s ease; }
+.weave .sq.hi { fill: var(--tsinghua); opacity: 1 !important; }
+.weave .sq.off, .weave .dot.off { opacity: 0 !important; }
 .weave .dot { transition: opacity .35s ease; }
-.weave .lab { font-family: var(--sans); font-size: 14px; font-weight: 600; fill: #fff; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.weave .lab { font-family: var(--sans); font-size: 14.5px; font-weight: 600; fill: var(--tsinghua); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 .weave .lab.on { opacity: 1; }
-.weave .tick { stroke: #fff; stroke-width: 1.5; fill: none; }
-.weave .age { font-weight: 400; font-size: 13.5px; fill: #f4ecf6; }
+.weave .tick { stroke: var(--tsinghua); stroke-width: 1.5; fill: none; }
+.weave .age { font-weight: 500; font-size: 14px; }
 @media (prefers-reduced-motion: no-preference) {
-  .weave.intro .sq, .weave.intro .dot { animation: arrive .42s ease both; animation-delay: calc(var(--c) * 13ms); }
-  .weave.intro .lab { transition-delay: .9s; }
+  .weave.intro .sq, .weave.intro .dot { animation: arrive .42s ease both; animation-delay: calc(var(--c) * 22ms); }
+  .weave.intro .lab { transition-delay: .8s; }
   @keyframes arrive { from { opacity: 0; } }
 }
-.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 34px; align-items: start; }
-.modes button { position: relative; text-align: left; font: inherit; color: #dcc6e2; background: none; border: 0; border-top: 1px solid rgba(255,255,255,.34); padding: 18px 0 6px; cursor: pointer; display: block; }
-.modes button::before { content: ""; position: absolute; left: 0; top: -2px; height: 3px; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 28px; align-items: start; }
+.modes button { position: relative; text-align: center; font: inherit; color: var(--muted); background: none; border: 0; border-top: 1px solid var(--rule); padding: 18px 0 6px; cursor: pointer; display: block; }
+.modes button::before { content: ""; position: absolute; left: 0; top: -2px; height: 3px; width: 100%; background: var(--tsinghua); transform: scaleX(0); transition: transform .35s ease; }
 .modes button[aria-checked="true"]::before { transform: scaleX(1); }
-.modes b { display: block; font: 600 19px/1.3 var(--serif); color: #fff; margin-bottom: 5px; }
-.modes button > span { display: block; font-size: 15px; line-height: 1.5; }
-.modes button[aria-checked="true"] { color: #fff; }
-.modes button:hover { color: #fff; }
-.weavefig figcaption { padding: 22px 0 30px; font-size: 13.5px; line-height: 1.5; color: #d5bcdc; }
+.modes b { display: block; font: 600 20px/1.3 var(--serif); color: var(--ink); margin-bottom: 5px; }
+.modes button[aria-checked="true"] b { color: var(--tsinghua); }
+.modes button > span { display: block; font-size: 15.5px; line-height: 1.5; text-wrap: balance; }
+.weavefig figcaption { padding: 22px 0 34px; font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
 
 /* about */
-.about { padding: 108px 0 104px; }
-.say { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 64px; align-items: end; }
-.statement { font-weight: 400; font-size: clamp(28px, 3.1vw, 41px); line-height: 1.27; letter-spacing: -0.015em; text-wrap: pretty; }
+.about { padding: clamp(76px, 7vw, 118px) 0; text-align: center; }
+.statement { font-weight: 400; font-size: clamp(28px, 3.1vw, 50px); line-height: 1.28; letter-spacing: -0.015em; text-wrap: balance; }
 .statement b { font-weight: 600; color: var(--tsinghua); }
 @media (min-width: 721px) { .statement b { white-space: nowrap; } }
-html[data-lang="zh"] .statement { line-height: 1.46; font-size: clamp(27px, 3.1vw, 40px); }
-.say > p { margin: 0 0 8px; color: var(--muted); }
-.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 76px; }
-.spec { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; }
-.spec .plot { height: 92px; margin: 0 0 20px; position: relative; }
-.spec h3 { font-size: 20px; line-height: 1.3; text-wrap: balance; }
-.spec p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+html[data-lang="zh"] .statement { line-height: 1.46; font-size: clamp(27px, 3vw, 48px); }
+.say > p { max-width: 760px; margin: 22px auto 0; color: var(--muted); font-size: 18px; text-wrap: balance; }
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 3.4vw, 60px); margin-top: clamp(48px, 5vw, 80px); }
+.spec { padding-top: 6px; }
+.spec .plot { height: 104px; margin: 0 0 20px; position: relative; }
+.spec h3 { font-size: 21px; line-height: 1.3; text-wrap: balance; }
+.spec p { margin: 6px auto 0; max-width: 44ch; color: var(--muted); font-size: 16px; text-wrap: balance; }
 
 /* strengths */
 .strengths { border-top: 1px solid var(--line); }
-.strength { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr) minmax(0, 1.04fr); gap: 60px; padding: 60px 0 64px; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
-.strength:first-of-type { border-top: 2px solid var(--ink); }
+.strength { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) minmax(0, 1.06fr); gap: clamp(40px, 4.6vw, 84px); padding: 60px 0 66px; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
+.strength:first-of-type { border-top: 1px solid var(--rule); }
 .glyph { width: 60px; height: 60px; margin-bottom: 26px; }
-.tell h3 { font-size: 27px; line-height: 1.22; letter-spacing: -0.01em; margin-bottom: 16px; text-wrap: balance; }
-html[data-lang="zh"] .tell h3 { font-size: 25px; line-height: 1.42; letter-spacing: 0; }
-.kick { display: block; font: 600 15px/1.3 var(--sans); letter-spacing: 0; color: var(--tsinghua); margin-bottom: 8px; }
-.tell p { font-size: 16.5px; }
+.tell h3 { font-size: clamp(26px, 1.75vw, 32px); line-height: 1.22; letter-spacing: -0.01em; margin-bottom: 16px; text-wrap: balance; }
+html[data-lang="zh"] .tell h3 { font-size: clamp(25px, 1.6vw, 30px); line-height: 1.42; letter-spacing: 0; }
+.kick { display: block; font: 600 15.5px/1.3 var(--sans); letter-spacing: 0; color: var(--violet); margin-bottom: 8px; }
+.tell p { font-size: 17px; }
 .tell p:last-child { margin-bottom: 0; }
 .viz { display: flex; flex-direction: column; min-width: 0; position: relative; }
-.viz h4 { font: 600 16.5px/1.35 var(--sans); }
-.viz figcaption p { margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.viz h4 { font: 600 17px/1.35 var(--sans); }
+.viz figcaption p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
 .viz .plot { position: relative; margin-top: 20px; }
-.viz .src, .readout { margin: 18px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.viz .src, .readout { margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .readout { min-height: 4.5em; }
 .readout b { color: var(--tsinghua); font-weight: 600; }
-.plot text { font-family: var(--sans); font-size: 13px; fill: var(--muted); }
+.plot text { font-family: var(--sans); font-size: 13.5px; fill: var(--muted); }
 .plot text.strong { fill: var(--ink); font-weight: 600; }
-.plot text.num { font-family: var(--serif); font-weight: 600; fill: var(--tsinghua); }
-.plot .axis { stroke: #bfaec4; stroke-width: 1; fill: none; }
+.plot text.num { font-family: var(--serif); font-weight: 600; fill: var(--ink); }
+.plot .axis { stroke: var(--rule); stroke-width: 1; fill: none; }
 .plot .grid { stroke: var(--line); stroke-width: 1; }
 .plot[tabindex]:focus-visible { outline-offset: 8px; }
 .slice { cursor: pointer; transition: opacity .15s; }
@@ -179,163 +175,178 @@ html[data-lang="zh"] .tell h3 { font-size: 25px; line-height: 1.42; letter-spaci
 .tlab { cursor: pointer; }
 .tlab text { fill: var(--ink); }
 .tlab.on text { fill: var(--tsinghua); font-weight: 600; }
-.leader { stroke: #bfaec4; stroke-width: 1; fill: none; }
-.tip { position: absolute; z-index: 3; pointer-events: none; background: var(--deep); color: #fff; font-size: 13px; line-height: 1.4; padding: 7px 10px; border-radius: 3px; white-space: nowrap; transform: translate(-50%, -100%); opacity: 0; transition: opacity .12s; }
+.leader { stroke: var(--rule); stroke-width: 1; fill: none; }
+.tip { position: absolute; z-index: 3; pointer-events: none; background: var(--dark); color: #fff; font-size: 13px; line-height: 1.4; padding: 7px 10px; border-radius: 3px; white-space: nowrap; transform: translate(-50%, -100%); opacity: 0; transition: opacity .12s; }
 .tip.on { opacity: 1; }
-.rows { display: grid; gap: 26px; padding-top: 4px; }
-.hrow { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; align-items: center; }
+.rows { display: grid; gap: 30px; padding-top: 6px; }
+.hrow { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 18px; align-items: center; }
 .hrow.one { grid-template-columns: minmax(0, 1fr); }
-.mini { width: 34px; height: 34px; }
-.hl { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14.5px; line-height: 1.4; }
+.mini { width: 38px; height: 38px; }
+.hl { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.4; }
 .hl span { text-wrap: balance; }
-.hl b { font: 600 19px/1.1 var(--serif); color: var(--tsinghua); font-variant-numeric: lining-nums tabular-nums; }
-.hbar { position: relative; height: 14px; margin-top: 8px; background: var(--haze); border-radius: 2px; }
+.hl b { font: 600 20px/1.1 var(--serif); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.hbar { position: relative; height: 15px; margin-top: 8px; background: #f1eff7; border-radius: 2px; }
 .hbar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--tsinghua); border-radius: 2px; }
-.hbar.two i { background: #a873b4; }
-.hbar.three i { background: #cbb0d3; }
-.hbar u { position: absolute; top: 6px; height: 2px; background: var(--ink); text-decoration: none; }
+.hbar.two i { background: #968ad2; }
+.hbar.three i { background: #c9c2e8; }
+.hbar u { position: absolute; top: 6.5px; height: 2px; background: var(--ink); text-decoration: none; }
 .hbar u::before, .hbar u::after { content: ""; position: absolute; top: -3px; width: 2px; height: 8px; background: var(--ink); }
 .hbar u::before { left: 0; } .hbar u::after { right: 0; }
 .htrack { position: relative; height: 16px; margin-top: 9px; }
-.htrack::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 6px; background: var(--haze); border-radius: 2px; }
-.htrack::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; margin-left: -.5px; background: #8f7a96; }
-.htrack s { position: absolute; top: 5px; height: 6px; background: #cbb0d3; }
+.htrack::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 6px; background: #f1eff7; border-radius: 2px; }
+.htrack::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; margin-left: -.5px; background: #8d86a0; }
+.htrack s { position: absolute; top: 5px; height: 6px; background: #c9c2e8; }
 .htrack u { position: absolute; top: 7px; height: 2px; background: var(--ink); text-decoration: none; }
 .htrack u::before, .htrack u::after { content: ""; position: absolute; top: -3px; width: 2px; height: 8px; background: var(--ink); }
 .htrack u::before { left: 0; } .htrack u::after { right: 0; }
 .htrack i { position: absolute; top: 2px; width: 12px; height: 12px; margin-left: -6px; border-radius: 3px; background: var(--tsinghua); }
-.daxis { display: grid; grid-template-columns: 1fr auto 1fr; margin-top: -14px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.daxis { display: grid; grid-template-columns: 1fr auto 1fr; margin-top: -16px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
 .daxis span:last-child { text-align: right; }
-.aggnote { margin: 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.aggnote { margin: 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); text-align: center; }
 
 /* record */
-.recgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.52fr); gap: 72px; align-items: start; }
+.recgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(40px, 4.6vw, 84px); align-items: start; }
 .layer { border-top: 1px solid var(--line); }
 .layer:last-child { border-bottom: 1px solid var(--line); }
 .layer h3 { font: inherit; }
-.layer h3 button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; text-align: left; background: none; border: 0; padding: 17px 0 16px 18px; cursor: pointer; font: 600 19px/1.3 var(--serif); color: var(--ink); position: relative; }
-.layer h3 button::before { content: ""; position: absolute; left: 0; top: 24px; width: 8px; height: 8px; border-radius: 1.5px; background: var(--lilac); transition: background-color .15s; }
+.layer h3 button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; text-align: left; background: none; border: 0; padding: 17px 0 16px 20px; cursor: pointer; font: 600 20px/1.3 var(--serif); color: var(--ink); position: relative; }
+.layer h3 button::before { content: ""; position: absolute; left: 0; top: 25px; width: 9px; height: 9px; border-radius: 1.5px; background: var(--lav); transition: background-color .15s; }
 .layer h3 button:hover { color: var(--tsinghua); }
-.layer.open h3 button { cursor: default; }
-.layer.open h3 button { color: var(--tsinghua); }
+.layer.open h3 button { cursor: default; color: var(--tsinghua); }
 .layer.open h3 button::before { background: var(--tsinghua); }
-.layer small { font: 400 14px/1.3 var(--sans); color: var(--muted); white-space: nowrap; }
-.lp { padding: 0 0 20px 18px; }
+.layer small { font: 400 14.5px/1.3 var(--sans); color: var(--muted); white-space: nowrap; }
+.lp { padding: 0 0 22px 20px; }
 .lp p { margin: 0; font-size: 16px; color: var(--muted); }
-.ramp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 14px; max-width: 300px; }
-.ramp i { font: 600 13px/26px var(--sans); text-align: center; border-radius: 2px; }
-.ramp i:nth-child(1) { background: #e2cfe7; color: var(--ink); } .ramp i:nth-child(2) { background: #c39ccd; color: var(--ink); }
-.ramp i:nth-child(3) { background: #96569f; color: #fff; } .ramp i:nth-child(4) { background: var(--tsinghua); color: #fff; }
-.sheet { background: var(--white); border-radius: 6px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -38px rgba(43,7,51,.45); }
-.shead { padding: 24px 30px 22px; border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; transition: background-color .25s; }
-.sitem { display: flex; align-items: center; gap: 14px; }
-.slab { font: 600 14px/1.2 var(--sans); color: var(--tsinghua); white-space: nowrap; }
-.sid { margin-left: auto; font: 500 12.5px/1 var(--sans); color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 5px 7px; background: var(--white); }
-.chars { display: flex; flex-wrap: wrap; gap: 3px; }
-.chars i, .utt i { width: 11px; height: 11px; border-radius: 2px; background: #b99ac3; }
-.sq { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
-.sq li { font-size: 13.5px; line-height: 1.3; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 4px 9px; background: var(--white); transition: color .25s, border-color .25s; }
-.sheet[data-layer="meta"] .shead { background: #f3e9f6; }
-.sheet[data-layer="meta"] .sq li { color: var(--tsinghua); border-color: #d2b7da; }
-.sheet[data-layer="meta"] .chars i { background: var(--tsinghua); }
-.sturns { padding: 10px 30px 14px; transition: opacity .25s; }
-.turn { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); gap: 16px; padding: 13px 0; align-items: center; }
-.turn + .turn { border-top: 1px solid #f1eaf3; }
-.spk { justify-self: start; font: 500 13px/1 var(--sans); padding: 6px 8px; border-radius: 2px; white-space: nowrap; border: 1px solid transparent; transition: background-color .25s, color .25s, border-color .25s; }
-.spk.cg { color: var(--tsinghua); border-color: #d6c2dc; }
+.rules { list-style: none; margin: 14px 0 0; padding: 0; font-size: 16px; }
+.rules li { position: relative; padding: 0 0 8px 20px; line-height: 1.55; }
+.rules li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: var(--violet); }
+.levels { margin-top: 16px; }
+.levels > div { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 9px 0; align-items: start; }
+.levels dt { font: 600 15px/28px var(--serif); height: 28px; text-align: center; border-radius: 3px; margin-top: 1px; }
+.levels dd { font-size: 16px; line-height: 1.5; }
+.levels dd b { display: block; font-weight: 600; }
+[data-lv="1"] { --lv: #e3e0f4; --lt: var(--ink); } [data-lv="2"] { --lv: #bcb3e6; --lt: var(--ink); }
+[data-lv="3"] { --lv: #7f63be; --lt: #fff; } [data-lv="4"] { --lv: #660874; --lt: #fff; }
+.levels dt { background: var(--lv); color: var(--lt); }
+.map { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 14px; align-items: center; margin-top: 18px; font-size: 16px; text-align: center; }
+.map > span:not(.rel) { background: var(--white); border: 1px solid var(--rule); border-radius: 4px; padding: 9px 15px 10px; font-weight: 600; }
+.map i { display: block; font: 400 13.5px/1.3 var(--sans); color: var(--muted); }
+.map .rel { position: relative; text-wrap: balance; font-size: 14.5px; line-height: 1.4; color: var(--violet); padding-bottom: 12px; }
+.map .rel::after { content: ""; position: absolute; left: 0; right: 1px; bottom: 3px; height: 1.5px; background: var(--violet); }
+.map .rel::before { content: ""; position: absolute; right: 0; bottom: 0; width: 7px; height: 7px; border-right: 1.5px solid var(--violet); border-top: 1.5px solid var(--violet); transform: rotate(45deg); }
+.sheet { background: var(--white); border-radius: 6px; box-shadow: 0 0 0 1px var(--line), 0 26px 54px -40px rgba(44, 38, 54, .5); overflow: hidden; }
+.shead { padding: 24px 32px 22px; border-bottom: 1px solid var(--line); transition: background-color .25s; }
+.sitem { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; }
+.slab { font: 600 14.5px/1.3 var(--sans); color: #6353ab; white-space: nowrap; }
+.sitem strong { font: 600 20px/1.3 var(--serif); }
+.badge { margin-left: auto; font: 500 13.5px/1.3 var(--sans); color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; background: var(--white); }
+.quest { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 16px; }
+.quest dt { font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.quest dd { font-size: 15px; line-height: 1.4; }
+.sheet[data-layer="meta"] .shead { background: var(--mist); }
+.sheet[data-layer="meta"] .quest dd { font-weight: 600; }
+.sturns { list-style: none; margin: 0; padding: 10px 32px 14px; }
+.turn { display: grid; grid-template-columns: 7.6em minmax(0, 1fr); gap: 18px; padding: 12px 0; align-items: baseline; }
+.turn + .turn { border-top: 1px solid #f0edf5; }
+.spk { justify-self: start; font: 500 13.5px/1 var(--sans); padding: 6px 8px; border-radius: 2px; white-space: nowrap; border: 1px solid transparent; transition: background-color .25s, color .25s, border-color .25s; }
+.spk.cg { color: var(--ink); border-color: var(--rule); }
 .spk.ch { color: var(--ink); background: var(--mist); }
 .sheet[data-layer="turns"] .spk.cg { background: var(--tsinghua); color: #fff; border-color: var(--tsinghua); }
-.sheet[data-layer="turns"] .spk.ch { background: #cba8d4; }
-.uttline { display: flex; flex-wrap: wrap; row-gap: 9px; }
-.utt { display: inline-flex; flex-wrap: wrap; gap: 3px; margin-right: 3px; position: relative; transition: margin .3s ease; }
-.utt i { transition: background-color .25s; background: #ccb8d3; }
-.sheet[data-layer="turns"] .utt i { background: #b99ac3; }
-.sheet[data-layer="utts"] .utt, .sheet[data-layer="abs"] .utt, .sheet[data-layer="ana"] .utt { margin-right: 17px; }
-.sheet[data-layer="utts"] .utt i { background: #9b6aa7; }
-.sheet[data-layer="abs"] .utt[data-lv="1"] i { background: #e2cfe7; }
-.sheet[data-layer="abs"] .utt[data-lv="2"] i { background: #c39ccd; }
-.sheet[data-layer="abs"] .utt[data-lv="3"] i { background: #96569f; }
-.sheet[data-layer="abs"] .utt[data-lv="4"] i { background: var(--tsinghua); }
-.sheet[data-layer="ana"] .utt i { background: #e9dfec; }
-.sheet[data-layer="ana"] .utt.an i { background: var(--tsinghua); }
-.utt em { display: none; position: absolute; font: 600 12px/1 var(--sans); color: var(--tsinghua); white-space: nowrap; }
-.utt em.lv { right: -11px; top: -2px; font-weight: 500; color: var(--muted); font-size: 11px; }
-.utt em.at { left: 0; bottom: calc(100% + 4px); }
-.sheet[data-layer="abs"] .utt em.lv, .sheet[data-layer="ana"] .utt em.at { display: block; }
-.sheet figcaption { padding: 14px 30px 18px; border-top: 1px solid #f1eaf3; font-size: 13.5px; color: var(--muted); }
-.codepane { background: var(--deep); border-radius: 6px; overflow: auto; box-shadow: 0 30px 60px -38px rgba(43,7,51,.6); }
-.codepane pre { margin: 0; padding: 30px 34px; color: #efe6f1; font: 14px/1.7 var(--mono); }
-.codepane .k { color: var(--lilac); }
+.sheet[data-layer="turns"] .spk.ch { background: #bcb3e6; }
+.says { margin: 0; font-size: 17px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 8px 0; }
+.utt { display: inline-flex; align-items: center; gap: 12px; margin-right: 6px; border-radius: 3px; transition: background-color .25s, color .25s; }
+.utt .z, .utt .g { display: block; }
+html[data-lang="en"] .utt .g { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.tag { display: none; flex: none; font: 600 12.5px/1 var(--sans); border-radius: 3px; padding: 5px 7px; white-space: nowrap; }
+.sheet[data-layer="utts"] .utt, .sheet[data-layer="abs"] .utt, .sheet[data-layer="ana"] .utt.an { padding: 5px 10px; margin: 0 10px 0 0; background: var(--band); }
+.sheet[data-layer="utts"] .utt { box-shadow: inset 0 0 0 1px var(--lav); }
+.sheet[data-layer="utts"] .tag.nr { display: block; min-width: 24px; text-align: center; background: var(--violet); color: #fff; }
+.sheet[data-layer="abs"] .utt { box-shadow: inset 0 -2px 0 var(--lv); }
+.sheet[data-layer="abs"] .tag.lv { display: block; background: var(--lv); color: var(--lt); }
+.sheet[data-layer="ana"] .utt:not(.an), html[data-lang="en"] .sheet[data-layer="ana"] .utt:not(.an) .g { color: #767086; }
+.sheet[data-layer="ana"] .utt.an { background: var(--mist); box-shadow: inset 0 0 0 1px var(--peri); }
+.sheet[data-layer="ana"] .tag.at { display: block; background: var(--tsinghua); color: #fff; }
+.sheet figcaption { padding: 14px 32px 17px; border-top: 1px solid #f0edf5; font-size: 14px; color: var(--muted); }
+.codepane { background: var(--white); border-radius: 6px; overflow: auto; box-shadow: 0 0 0 1px var(--line), 0 26px 54px -40px rgba(44, 38, 54, .5); }
+.codepane pre { margin: 0; padding: 30px 34px; color: var(--ink); font: 14.5px/1.75 var(--mono); }
+.codepane .k { color: var(--violet); }
 html.js .panes [hidden] { display: none; }
 
 /* policy */
-.policy { background: var(--deep); color: #ece1ef; }
-.policy h2, .policy h3 { color: #fff; }
-.policy .sechead p { color: #d9c6de; }
-.terms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr) minmax(0, 1.1fr); gap: 52px; }
-.term { border-top: 2px solid var(--lilac); padding-top: 20px; }
-.term h3 { font-size: 21px; margin-bottom: 16px; }
+.terms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr) minmax(0, 1.1fr); gap: clamp(36px, 4.2vw, 76px); }
+.term { border-top: 2px solid var(--violet); padding-top: 20px; }
+.term.no { border-top-color: var(--tsinghua); }
+.term h3 { font-size: 22px; margin-bottom: 16px; }
 .term ul { list-style: none; margin: 0; padding: 0; }
-.term li { position: relative; padding: 0 0 13px 25px; font-size: 16px; line-height: 1.55; }
+.term li { position: relative; padding: 0 0 13px 26px; font-size: 16.5px; line-height: 1.55; }
 html[data-lang="zh"] .term li { line-height: 1.7; }
-.term li::before { content: ""; position: absolute; left: 1px; top: .5em; width: 9px; height: 9px; border-radius: 1.5px; background: var(--lilac); }
-.who li::before { background: none; border: 2px solid var(--lilac); }
-.no li::before { background: none; width: 13px; height: 13px; top: .38em; left: -1px; border-radius: 0; background: linear-gradient(45deg, transparent 43%, #fff 43%, #fff 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, #fff 43%, #fff 57%, transparent 57%); }
-.noai { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: 52px; background: var(--tsinghua); padding: 34px 36px; border-radius: 6px; }
-.noai h3 { font-size: 25px; line-height: 1.25; }
-.noai p { margin: 0; color: #fff; }
-.noai p + p { margin-top: 12px; color: #ecdcf0; font-size: 16px; }
-.breach { margin: 24px 0 0; font-size: 15px; color: #cdb5d4; }
+.term li::before { content: ""; position: absolute; left: 1px; top: .52em; width: 9px; height: 9px; border-radius: 1.5px; background: var(--peri); }
+.who li::before { background: none; border: 2px solid var(--violet); }
+.no li::before { width: 13px; height: 13px; top: .4em; left: -1px; border-radius: 0; background: linear-gradient(45deg, transparent 43%, var(--tsinghua) 43%, var(--tsinghua) 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, var(--tsinghua) 43%, var(--tsinghua) 57%, transparent 57%); }
+.noai { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: clamp(28px, 4.2vw, 76px); background: var(--mist); padding: 34px 38px; border-radius: 6px; }
+.noai h3 { font-size: 26px; line-height: 1.25; color: var(--tsinghua); }
+.noai p { margin: 0; font-size: 17.5px; }
+.noai p + p { margin-top: 12px; color: var(--muted); font-size: 16px; }
+.breach { margin: 26px 0 0; font-size: 15.5px; color: var(--muted); text-align: center; }
 
 /* apply */
-.applygrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); gap: 80px; align-items: start; }
-.steps { list-style: none; margin: 34px 0 34px; padding: 0; counter-reset: s; }
-.steps li { counter-increment: s; position: relative; padding: 4px 0 26px 58px; min-height: 40px; }
-.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 4px; background: var(--mist); color: var(--tsinghua); font: 600 17px/36px var(--serif); text-align: center; }
-.steps li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 42px; bottom: 6px; width: 2px; background: var(--mist); }
+.applygrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); gap: clamp(44px, 5.4vw, 100px); align-items: start; }
+.steps { list-style: none; margin: 0 0 34px; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 5px 0 28px 60px; min-height: 40px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 4px; background: var(--mist); color: var(--tsinghua); font: 600 18px/38px var(--serif); text-align: center; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 44px; bottom: 6px; width: 2px; background: var(--mist); }
 .steps li:last-child { padding-bottom: 0; }
 .how .small { margin: 14px 0 0; max-width: 44ch; }
-.form { border-radius: 6px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -38px rgba(43,7,51,.45); background: var(--white); }
-.fhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px 20px 30px; border-bottom: 1px solid var(--line); }
-.fhead h3 { font-size: 21px; }
-.fsubj { margin: 0; padding: 14px 30px; font-size: 15.5px; background: var(--haze); border-bottom: 1px solid var(--line); }
+.form { border-radius: 6px; box-shadow: 0 0 0 1px var(--line), 0 26px 54px -40px rgba(44, 38, 54, .5); background: var(--white); }
+.fhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px 20px 32px; border-bottom: 1px solid var(--line); }
+.fhead h3 { font-size: 22px; }
+.fsubj { margin: 0; padding: 14px 32px; font-size: 16px; background: var(--band); border-bottom: 1px solid var(--line); }
 .fsubj b { font-weight: 400; color: var(--muted); margin-right: 12px; }
-.fields { list-style: none; margin: 0; padding: 6px 30px 14px; counter-reset: f; }
-.fields li { counter-increment: f; display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 0 10px; padding: 11px 0; font-size: 15.5px; line-height: 1.45; }
-.fields li + li { border-top: 1px solid #f1eaf3; }
-.fields li::before { content: counter(f); font: 600 15.5px/1.45 var(--serif); color: var(--tsinghua); }
-.fields small { font-size: 14px; color: var(--muted); margin-left: 5px; }
-.live { min-height: 0; font-size: 14px; color: var(--tsinghua); }
+.fields { list-style: none; margin: 0; padding: 6px 32px 14px; counter-reset: f; }
+.fields li { counter-increment: f; display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 0 10px; padding: 11px 0; font-size: 16px; line-height: 1.45; }
+.fields li + li { border-top: 1px solid #f0edf5; }
+.fields li::before { content: counter(f); font: 600 16px/1.45 var(--serif); color: var(--violet); }
+.fields small { font-size: 14.5px; color: var(--muted); margin-left: 5px; }
+.live { min-height: 0; font-size: 14.5px; color: var(--tsinghua); }
 .live:not(:empty) { margin-top: 10px; }
-.form .live:not(:empty) { margin: 0; padding: 0 30px 18px; }
-dialog { border: 0; border-radius: 6px; padding: 32px 34px 30px; max-width: 480px; width: calc(100% - 32px); box-shadow: 0 24px 70px rgba(43,7,51,.4); border-top: 5px solid var(--tsinghua); color: var(--ink); }
-dialog::backdrop { background: rgba(43,7,51,.6); }
+.form .live:not(:empty) { margin: 0; padding: 0 32px 18px; }
+dialog { border: 0; border-radius: 6px; padding: 32px 34px 30px; max-width: 480px; width: calc(100% - 32px); box-shadow: 0 24px 70px rgba(44, 38, 54, .4); color: var(--ink); }
+dialog::backdrop { background: rgba(44, 38, 54, .55); }
 dialog h3 { font-size: 23px; margin: 0 30px 14px 0; }
 dialog p { margin: 0; }
 dialog .mail { font: 600 21px/1.3 var(--serif); color: var(--tsinghua); word-break: break-all; margin: 6px 0 18px; }
 dialog .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .x { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: 3px; }
-.x:hover { background: var(--haze); color: var(--tsinghua); }
+.x:hover { background: var(--band); color: var(--tsinghua); }
 
 /* cite */
-.cite { padding: 92px 0; }
-.citegrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 72px; align-items: start; }
-blockquote { margin: 0; font-family: var(--serif); font-size: clamp(20px, 2vw, 25px); line-height: 1.48; }
-.citeact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
+.citebox { text-align: center; }
+.citebox > div { max-width: 1000px; margin: 28px auto 0; }
+blockquote { margin: 0; font-family: var(--serif); font-size: clamp(20px, 1.75vw, 28px); line-height: 1.48; text-wrap: balance; }
+.citeact { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin-top: 26px; }
 
 /* footer */
-footer { background: var(--deep); color: #eadfee; padding: 68px 0 44px; }
-.partners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 60px; }
+footer { background: var(--dark); color: #e5e0ec; padding: 60px 0 40px; }
+.partners { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px clamp(40px, 6vw, 110px); }
 .partner { display: flex; gap: 20px; align-items: center; text-decoration: none; color: inherit; }
 .logo { flex: none; width: 84px; height: 84px; border-radius: 6px; background: var(--white); display: grid; place-items: center; }
 .logo img { width: 66px; height: 66px; object-fit: contain; }
-.pk { display: block; font-size: 14px; color: var(--lilac); }
+.pk { display: block; font-size: 14.5px; color: #c9c2d6; }
 .pv { display: block; text-wrap: balance; font-family: var(--serif); font-size: 19px; line-height: 1.4; color: #fff; }
 a.partner:hover .pv { text-decoration: underline; text-underline-offset: 4px; }
-.flinks { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 48px; }
-.flinks a { color: #f1e8f3; font-size: 15px; text-decoration-color: rgba(201,171,210,.55); }
-.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(201,171,210,.28); font-size: 14px; color: var(--lilac); }
+.flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; margin-top: 44px; }
+.flinks a { color: #f1eef5; font-size: 15.5px; text-decoration-color: rgba(201, 194, 214, .55); }
+.legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(201, 194, 214, .26); font-size: 14.5px; color: #c9c2d6; }
 
+@media (min-width: 981px) { .layers { position: sticky; top: 96px; } }
+/* large screens: the same page, a size up */
+@media (min-width: 1600px) {
+  body { font-size: 18px; }
+  .tell p, .noai p { font-size: 18px; }
+  .lp p, .rules, .levels dd, .spec p { font-size: 17px; }
+  .modes button > span { font-size: 16.5px; }
+  .says { font-size: 18px; }
+}
 /* medium */
 @media (max-width: 1100px) {
   .strength { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 52px; }
@@ -343,54 +354,37 @@ a.partner:hover .pv { text-decoration: underline; text-underline-offset: 4px; }
   .tell > * { grid-column: 2; }
   .glyph { grid-column: 1; grid-row: 1 / span 4; margin: 4px 0 0; }
   .tell p { max-width: 66ch; }
-  .recgrid, .applygrid { gap: 48px; }
-  .say { gap: 48px; }
-  .terms { gap: 36px; }
+  .recgrid, .applygrid { gap: 44px; }
 }
-@media (max-width: 900px) {
-  :root { --pad: 22px; }
-  section { padding: 80px 0; }
-  .about { padding: 80px 0 72px; }
-  .cite { padding: 72px 0; }
+@media (max-width: 980px) {
   .bar { gap: 12px; height: 60px; }
   .seg { margin-left: auto; }
   .topcta { display: none; }
   .menubtn { display: inline-flex; }
-  .navlinks { position: absolute; left: 0; right: 0; top: 100%; display: none; flex-direction: column; gap: 0; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -24px rgba(43,7,51,.4); padding: 6px var(--pad) 18px; margin: 0; }
+  .navlinks { position: absolute; left: 0; right: 0; top: 100%; display: none; flex-direction: column; gap: 0; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -24px rgba(44, 38, 54, .4); padding: 6px var(--pad) 18px; margin: 0; }
   .navlinks.open { display: flex; }
   .navlinks a { font-size: 17px; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .navlinks a:hover, .navlinks a[aria-current="true"] { border-bottom-color: var(--line); }
   .navlinks .navapply { display: block; border: 0; background: var(--tsinghua); color: #fff !important; text-align: center; font-weight: 600; border-radius: 3px; margin-top: 16px; }
-  .hero { padding-top: 60px; }
-  .herogrid, .say, .recgrid, .applygrid, .citegrid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-  .herogrid { gap: 28px; }
-  .weavefig { margin-top: 40px; }
-  .lp .panes { margin: 22px 0 6px -18px; }
-  .modes { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 24px; }
-  .modes button { padding: 14px 0 16px; }
-  .modes button > span { max-width: none; }
-  .specs { gap: 26px; margin-top: 52px; }
+  .recgrid, .applygrid { grid-template-columns: minmax(0, 1fr); }
+  .lp .panes { margin: 22px 0 6px -20px; }
   .terms { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .noai { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px 26px; }
-  .sechead { margin-bottom: 40px; }
 }
 @media (max-width: 760px) {
-  .specs { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-}
-@media (max-width: 720px) {
-  .partners { grid-template-columns: minmax(0, 1fr); }
+  .modes { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 26px; }
+  .modes button { padding: 14px 0 16px; }
+  .specs { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .strength { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 44px 0 48px; }
   .tell { display: block; }
   .glyph { margin-bottom: 20px; }
   .readout { min-height: 0; }
-  .layer small { white-space: normal; text-align: right; }
+  .partners { flex-direction: column; align-items: flex-start; width: max-content; max-width: 100%; margin: 0 auto; }
 }
 @media (max-width: 560px) {
-  :root { --pad: 18px; }
   .shead, .sturns, .sheet figcaption { padding-left: 18px; padding-right: 18px; }
-  .turn { grid-template-columns: minmax(0, 1fr); gap: 9px; }
-  .turn.more { display: none; }
-  .sheet[data-layer="ana"] .utt.an { margin-top: 15px; }
+  .badge { margin-left: 0; }
+  .turn { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .codepane pre { padding: 22px 20px; font-size: 13px; }
   .fhead { padding: 16px 18px; } .fsubj, .fields { padding-left: 18px; padding-right: 18px; }
   .form .live:not(:empty) { padding: 0 18px 16px; }
@@ -399,7 +393,8 @@ a.partner:hover .pv { text-decoration: underline; text-underline-offset: 4px; }
   .ctas .btn { flex: 1 1 auto; }
   dialog { padding: 28px 22px 24px; }
   .layer h3 button { flex-direction: column; gap: 3px; align-items: flex-start; }
-  .layer small { text-align: left; }
+  .layer small { white-space: normal; text-align: left; }
+  .map { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 html:not(.js) .sr { font-size: 14px; color: var(--muted); margin-top: 16px; }
 html:not(.js) .sr :is(th, td, caption) { text-align: left; font-weight: 400; padding: 1px 14px 1px 0; }
@@ -420,7 +415,7 @@ html:not(.js) .plot:empty { display: none; }
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="DoTC, back to top" data-al-en="DoTC, back to top" data-al-zh="DoTC，回到页首">
-      <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true"><g fill="#c9abd2"><rect width="6" height="6" rx="1"/><rect x="16" width="6" height="6" rx="1"/><rect y="16" width="6" height="6" rx="1"/></g><g fill="#660874"><rect x="8" width="6" height="6" rx="1"/><rect y="8" width="6" height="6" rx="1"/><rect x="8" y="8" width="6" height="6" rx="1"/><rect x="16" y="8" width="6" height="6" rx="1"/><rect x="8" y="16" width="6" height="6" rx="1"/></g><rect x="16" y="16" width="6" height="6" rx="1" fill="#e2d6e5"/></svg>
+      <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true"><g fill="#cfc8ea"><rect width="6" height="6" rx="1"/><rect x="16" width="6" height="6" rx="1"/><rect y="16" width="6" height="6" rx="1"/></g><g fill="#660874"><rect x="8" width="6" height="6" rx="1"/><rect y="8" width="6" height="6" rx="1"/><rect x="8" y="8" width="6" height="6" rx="1"/><rect x="16" y="8" width="6" height="6" rx="1"/><rect x="8" y="16" width="6" height="6" rx="1"/></g><rect x="16" y="16" width="6" height="6" rx="1" fill="#cfc8ea"/></svg>
       <span>DoTC</span>
     </a>
     <nav class="navlinks" id="nav" aria-label="Sections" data-al-en="Sections" data-al-zh="页面导航">
@@ -441,21 +436,19 @@ html:not(.js) .plot:empty { display: none; }
 
 <main id="main">
 
-<section id="top" class="hero dark" aria-labelledby="title">
-  <div class="wrap herogrid">
+<section id="top" class="hero" aria-labelledby="title">
+  <div class="wrap herohead">
     <h1 id="title"><span class="en">Domestic <span class="nb">Think-tank</span> Corpus</span><span class="zh">DoTC 语料库</span><span class="alt zh">Domestic Think-tank Corpus</span></h1>
-    <div class="herotext">
-      <p class="lede"><span class="en">Mandarin caregiver–child conversations anchored to shared news. Families in an educational program in China chose from the same news items each week and talked about them with their children.</span><span class="zh">以共同新闻为起点的普通话亲子对话语料库。在中国的一项教育项目中，各个家庭每周从同样的新闻条目中选择，并与孩子交谈。</span></p>
-      <div class="ctas">
-        <a class="btn" href="#apply"><span class="en">Apply for access</span><span class="zh">申请使用</span></a>
-        <a class="btn line" href="#policy"><span class="en">Read the use policy</span><span class="zh">阅读使用政策</span></a>
-      </div>
-      <p class="status"><span class="en">Controlled access for non-commercial research. Corpus paper: PsyArXiv preprint, link to be added.</span><span class="zh">受控访问，仅限非商业学术研究。语料库论文：PsyArXiv 预印本，链接待补充。</span></p>
+    <p class="lede"><span class="en">Mandarin caregiver–child conversations anchored to shared news. Families in an educational program in China chose from the same news items each week and talked about them with their children.</span><span class="zh">以共同新闻为起点的普通话亲子对话语料库。在中国的一项教育项目中，各个家庭每周从同样的新闻条目中选择，并与孩子交谈。</span></p>
+    <div class="ctas">
+      <a class="btn" href="#apply"><span class="en">Apply for access</span><span class="zh">申请使用</span></a>
+      <a class="btn line" href="#policy"><span class="en">Read the use policy</span><span class="zh">阅读使用政策</span></a>
     </div>
+    <p class="status"><span class="en">Controlled access for non-commercial research. Corpus paper: PsyArXiv preprint, link to be added.</span><span class="zh">受控访问，仅限非商业学术研究。语料库论文：PsyArXiv 预印本，链接待补充。</span></p>
   </div>
 
   <figure class="weavefig">
-    <div class="weaveclip"><svg id="weave" class="weave" data-mode="item" role="img" aria-label="Schematic of the design. Rows are families and columns are weekly news items. Filled squares are conversations. Not data." data-al-en="Schematic of the design. Rows are families and columns are weekly news items. Filled squares are conversations. Not data." data-al-zh="设计示意图：行是家庭，列是每周的新闻条目，实心方块是对话。不是数据。"></svg></div>
+    <svg id="weave" class="weave" data-mode="item" role="img" aria-label="Schematic of the design. Rows are families and columns are weekly news items. Filled squares are conversations. Not data." data-al-en="Schematic of the design. Rows are families and columns are weekly news items. Filled squares are conversations. Not data." data-al-zh="设计示意图：行是家庭，列是每周的新闻条目，实心方块是对话。不是数据。"></svg>
     <div class="wrap">
       <div class="modes" role="radiogroup" aria-label="Three ways to read the design" data-al-en="Three ways to read the design" data-al-zh="理解这一设计的三种方式">
         <button type="button" role="radio" aria-checked="true" data-mode="item"><b><span class="en">Shared news</span><span class="zh">共享新闻</span></b><span><span class="en">Many families talked about the same news item, a median of 34 per item.</span><span class="zh">许多家庭讨论同一条新闻，每条新闻的中位数是 34 个家庭。</span></span></button>
@@ -500,7 +493,7 @@ html:not(.js) .plot:empty { display: none; }
 
     <article class="strength" id="shared" aria-labelledby="s1">
       <div class="tell">
-        <svg class="glyph" viewBox="0 0 68 68" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28" y="0" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28" y="14" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28" y="28" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="42" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="42" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="42" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="42" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="56" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="56" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28" y="56" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="56" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="56" width="12" height="12" rx="2" fill="#e1d3e5"/></svg>
+        <svg class="glyph" viewBox="0 0 68 68" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="0" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="14" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="28" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="56" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/></svg>
         <h3 id="s1"><span class="kick"><span class="en">Shared news</span><span class="zh">共享新闻</span></span><span class="en">Many families, the same news item</span><span class="zh"><span class="nb">许多家庭，</span><span class="nb">同一条新闻</span></span></h3>
         <p><span class="en">Every family chose from the same weekly news items. Of the 575 items, 78.8% were discussed by ten or more families.</span><span class="zh">每个家庭都从同样的每周新闻中选择。575 条新闻中，78.8% 有十个或更多家庭讨论。</span></p>
         <p><span class="en">The news itself ranged widely, from science and education to sport and health.</span><span class="zh">新闻题材也很广，从科技、教育到体育、健康都有。</span></p>
@@ -521,7 +514,7 @@ html:not(.js) .plot:empty { display: none; }
 
     <article class="strength" id="start" aria-labelledby="s2">
       <div class="tell">
-        <svg class="glyph" viewBox="0 0 68 68" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="31.48" y="3.48" width="5.04" height="5.04" rx="2" fill="#660874"/><rect x="42" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="30.64" y="16.64" width="6.72" height="6.72" rx="2" fill="#660874"/><rect x="42" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="29.8" y="29.8" width="8.4" height="8.4" rx="2" fill="#660874"/><rect x="42" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="42" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="42" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28.9" y="42.9" width="10.2" height="10.2" rx="2" fill="#660874"/><rect x="42" y="42" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="42" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="56" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="56" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28" y="56" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="56" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="56" width="12" height="12" rx="2" fill="#e1d3e5"/></svg>
+        <svg class="glyph" viewBox="0 0 68 68" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="31.48" y="3.48" width="5.04" height="5.04" rx="2" fill="#660874"/><rect x="42" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="30.64" y="16.64" width="6.72" height="6.72" rx="2" fill="#660874"/><rect x="42" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="29.8" y="29.8" width="8.4" height="8.4" rx="2" fill="#660874"/><rect x="42" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28.9" y="42.9" width="10.2" height="10.2" rx="2" fill="#660874"/><rect x="42" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="56" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/></svg>
         <h3 id="s2"><span class="kick"><span class="en">The same starting point</span><span class="zh">相同的对话起点</span></span><span class="en">Different families and ages, the same content</span><span class="zh"><span class="nb">不同家庭、不同年龄，</span><span class="nb">同样的内容</span></span></h3>
         <p><span class="en">Counting conversations with one child, 286 items were discussed at least five times in each of three age bands: 4 to 6, 7 to 9 and 10 to 13 years.</span><span class="zh">只计一个孩子参与的对话，有 286 条新闻在 4 至 6 岁、7 至 9 岁和 10 至 13 岁三个年龄段各被讨论至少五次。</span></p>
         <p><span class="en">Distinctive words follow the news item. Each conversation was compared with other families' talk about the items of the same period, a median of 44. Its own item ranked first in 91.5% of cases, against 2.3% expected by chance.</span><span class="zh">特征词随新闻条目而变化。将每段对话与其他家庭谈论同期各条新闻的对话相比（候选新闻的中位数为 44 条），91.5% 的对话与自己所谈的那条新闻最为接近，随机水平为 2.3%。</span></p>
@@ -535,9 +528,9 @@ html:not(.js) .plot:empty { display: none; }
       <figure class="viz" id="v-sim">
         <figcaption><h4><span class="en">Similarity of distinctive words</span><span class="zh">特征词的相似度</span></h4><p><span class="en">Mean cosine similarity of two conversations</span><span class="zh">两段对话的平均余弦相似度</span></p></figcaption>
         <div class="plot rows">
-          <div class="hrow"><svg class="mini" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="12" y="0" width="10" height="10" rx="1.8" fill="#660874"/><rect x="24" y="0" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="0" y="12" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="12" y="12" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="24" y="12" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="0" y="24" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="12" y="24" width="10" height="10" rx="1.8" fill="#660874"/><rect x="24" y="24" width="10" height="10" rx="1.8" fill="#e1d3e5"/></svg><div><div class="hl"><span><span class="en">Same item, different families</span><span class="zh">同一条新闻，不同家庭</span></span><b>0.133</b></div><div class="hbar"><i style="width:83.3%"></i><u style="left:75.1%;width:16%"></u></div></div></div>
-          <div class="hrow"><svg class="mini" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="12" y="0" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="24" y="0" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="0" y="12" width="10" height="10" rx="1.8" fill="#660874"/><rect x="12" y="12" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="24" y="12" width="10" height="10" rx="1.8" fill="#660874"/><rect x="0" y="24" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="12" y="24" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="24" y="24" width="10" height="10" rx="1.8" fill="#e1d3e5"/></svg><div><div class="hl"><span><span class="en">Same family, different items</span><span class="zh">同一个家庭，不同新闻</span></span><b>0.074</b></div><div class="hbar two"><i style="width:46.4%"></i><u style="left:33.4%;width:22.8%"></u></div></div></div>
-          <div class="hrow"><svg class="mini" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.8" fill="#660874"/><rect x="12" y="0" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="24" y="0" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="0" y="12" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="12" y="12" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="24" y="12" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="0" y="24" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="12" y="24" width="10" height="10" rx="1.8" fill="#e1d3e5"/><rect x="24" y="24" width="10" height="10" rx="1.8" fill="#660874"/></svg><div><div class="hl"><span><span class="en">Different family, different item</span><span class="zh">不同家庭，不同新闻</span></span><b>0.056</b></div><div class="hbar three"><i style="width:34.8%"></i><u style="left:30.3%;width:9.4%"></u></div></div></div>
+          <div class="hrow"><svg class="mini" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="0" width="10" height="10" rx="1.8" fill="#660874"/><rect x="24" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="0" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="0" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="24" width="10" height="10" rx="1.8" fill="#660874"/><rect x="24" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/></svg><div><div class="hl"><span><span class="en">Same item, different families</span><span class="zh">同一条新闻，不同家庭</span></span><b>0.133</b></div><div class="hbar"><i style="width:83.3%"></i><u style="left:75.1%;width:16%"></u></div></div></div>
+          <div class="hrow"><svg class="mini" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="0" y="12" width="10" height="10" rx="1.8" fill="#660874"/><rect x="12" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="12" width="10" height="10" rx="1.8" fill="#660874"/><rect x="0" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/></svg><div><div class="hl"><span><span class="en">Same family, different items</span><span class="zh">同一个家庭，不同新闻</span></span><b>0.074</b></div><div class="hbar two"><i style="width:46.4%"></i><u style="left:33.4%;width:22.8%"></u></div></div></div>
+          <div class="hrow"><svg class="mini" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.8" fill="#660874"/><rect x="12" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="0" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="0" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="24" width="10" height="10" rx="1.8" fill="#660874"/></svg><div><div class="hl"><span><span class="en">Different family, different item</span><span class="zh">不同家庭，不同新闻</span></span><b>0.056</b></div><div class="hbar three"><i style="width:34.8%"></i><u style="left:30.3%;width:9.4%"></u></div></div></div>
         </div>
         <p class="src"><span class="en">TF-IDF weights; lines span the middle half of 467 families. Fig. 5A of the corpus paper</span><span class="zh">TF-IDF 加权；细线为 467 个家庭中间一半的范围。语料库论文图 5A</span></p>
       </figure>
@@ -545,7 +538,7 @@ html:not(.js) .plot:empty { display: none; }
 
     <article class="strength" id="siblings" aria-labelledby="s3">
       <div class="tell">
-        <svg class="glyph" viewBox="0 0 68 68" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="42" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="0" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="42" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="14" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="14" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="28" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="42" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="56" y="28" width="12" height="12" rx="2" fill="#e1d3e5"/><rect x="0" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="14" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="28" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="56" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="1.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#a96bb6"/><rect x="15.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#a96bb6"/><rect x="29.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#a96bb6"/><rect x="43.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#a96bb6"/><rect x="57.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#a96bb6"/></svg>
+        <svg class="glyph" viewBox="0 0 68 68" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="42" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="42" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="42" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="14" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="28" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="56" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="1.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/><rect x="15.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/><rect x="29.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/><rect x="43.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/><rect x="57.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/></svg>
         <h3 id="s3"><span class="kick"><span class="en">Several children in one family</span><span class="zh">一家多孩</span></span><span class="en">One caregiver, older and younger children</span><span class="zh"><span class="nb">同一位照护者，</span><span class="nb">年长与年幼的孩子</span></span></h3>
         <p><span class="en">In 169 families, the same caregiver talked one-to-one with two or more children, in 7,544 conversations. One person's speech can be compared across children of different ages.</span><span class="zh">在 169 个家庭中，同一位照护者分别与两个或更多孩子一对一交谈，共 7,544 段对话。由此可以比较同一个人对不同年龄孩子说的话。</span></p>
         <p class="small muted"><span class="en">The older child was always the elder sibling, so these comparisons cannot separate age from birth order.</span><span class="zh">年长的孩子总是兄姐，因此这些比较无法区分年龄与出生顺序。</span></p>
@@ -573,64 +566,81 @@ html:not(.js) .plot:empty { display: none; }
 <section id="record" class="record band" aria-labelledby="rec-h">
   <div class="wrap">
     <div class="sechead">
-      <h2 id="rec-h"><span class="en">Inside one record</span><span class="zh">一条记录里有什么</span></h2>
-      <p><span class="en">Each square stands for one Chinese character. The example shows the form of a record and contains no corpus text.</span><span class="zh">图中每个方块代表一个汉字。示例只展示记录的形式，不含任何语料文字。</span></p>
+      <h2 id="rec-h"><span class="en">A record, layer by layer</span><span class="zh">一条记录，逐层来看</span></h2>
+      <p><span class="en">Select a layer to see what it holds and how it is coded. The example was written to show the format; it is not a conversation from the corpus.</span><span class="zh">点选各层，查看它包含什么、怎样编码。示例是为说明格式而编写的，不是语料中的对话。</span></p>
     </div>
     <div class="recgrid">
       <div class="layers" id="layers">
-        <div class="layer open" data-layer="meta">
-          <h3><button type="button" aria-expanded="true" aria-controls="lp-meta" id="lb-meta"><span><span class="en">News item and questionnaire</span><span class="zh">新闻条目与问卷</span></span><small><span class="en">21,221 conversations</span><span class="zh">21,221 段对话</span></small></button></h3>
+        <div class="layer" data-layer="meta">
+          <h3><button type="button" aria-expanded="false" aria-controls="lp-meta" id="lb-meta"><span><span class="en">News item and questionnaire</span><span class="zh">新闻条目与问卷</span></span><small><span class="en">21,221 conversations</span><span class="zh">21,221 段对话</span></small></button></h3>
           <div class="lp" id="lp-meta" role="region" aria-labelledby="lb-meta"><p><span class="en">The news item, by identifier and title, with a questionnaire from the caregiver. The questionnaire lists the family members present, their ages and gender, and the date, duration and setting. It also records the caregiver's and child's moods, whether the topic followed the child's interest, and a rating from 1 to 5.</span><span class="zh">所讨论的新闻条目（编号与标题），以及照护者填写的问卷。问卷记录在场的家庭成员及其年龄、性别，对话的日期、时长与场景，照护者与孩子的心情，话题是否顺着孩子的兴趣，以及 1 至 5 分的评分。</span></p></div>
         </div>
         <div class="layer" data-layer="turns">
           <h3><button type="button" aria-expanded="false" aria-controls="lp-turns" id="lb-turns"><span><span class="en">Turns and speakers</span><span class="zh">话轮与说话人</span></span><small><span class="en">every conversation</span><span class="zh">全部对话</span></small></button></h3>
-          <div class="lp" id="lp-turns" role="region" aria-labelledby="lb-turns"><p><span class="en">The transcript in turns, as segmented by the speech recognizer and checked by the caregiver. In the delivered files, speakers are identified by role. Audio is not part of the corpus.</span><span class="zh">按话轮切分的转写文本。话轮由语音识别切分，并经照护者核对。交付文件中的说话人以角色标识。语料库不含录音。</span></p></div>
+          <div class="lp" id="lp-turns" role="region" aria-labelledby="lb-turns"><p><span class="en">A turn is what one speaker says before another speaks. Turns are as segmented by the speech recognizer and checked by the caregiver. In the delivered files, speakers are identified by role. Audio is not part of the corpus.</span><span class="zh">一个话轮是换人说话之前同一个人所说的内容。话轮由语音识别切分，并经照护者核对。交付文件中的说话人以角色标识。语料库不含录音。</span></p></div>
         </div>
         <div class="layer" data-layer="utts">
           <h3><button type="button" aria-expanded="false" aria-controls="lp-utts" id="lb-utts"><span><span class="en">Utterances</span><span class="zh">话语</span></span><small><span class="en">6,816 annotated dialogues</span><span class="zh">6,816 段标注对话</span></small></button></h3>
-          <div class="lp" id="lp-utts" role="region" aria-labelledby="lb-utts"><p><span class="en">Turns segmented into utterances, following the Language Development Project conventions.</span><span class="zh">按 Language Development Project 的规范，把话轮切分为话语。</span></p></div>
+          <div class="lp" id="lp-utts" role="region" aria-labelledby="lb-utts"><p><span class="en">Coders divided each turn into utterances, following the conventions of the Language Development Project.</span><span class="zh">编码员按 Language Development Project 的规范，把每个话轮切分为话语。</span></p>
+            <ul class="rules">
+              <li><span class="en">An utterance carries one main function, such as a statement or a question.</span><span class="zh">一个话语只承载一个主要功能，如陈述或提问。</span></li>
+              <li><span class="en">A new utterance starts when the speaker changes, or when a sentence or its function is complete.</span><span class="zh">换人说话，或一句话、一个意图说完时，另起一个话语。</span></li>
+              <li><span class="en">An acknowledgment that answers the previous utterance counts on its own.</span><span class="zh">只作回应的应答语（如“嗯嗯”）单独算一个话语。</span></li>
+            </ul></div>
         </div>
-        <div class="layer" data-layer="abs">
-          <h3><button type="button" aria-expanded="false" aria-controls="lp-abs" id="lb-abs"><span><span class="en">Abstraction levels</span><span class="zh">抽象层级</span></span><small><span class="en">6,816 annotated dialogues</span><span class="zh">6,816 段标注对话</span></small></button></h3>
-          <div class="lp" id="lp-abs" role="region" aria-labelledby="lb-abs"><p><span class="en">Each caregiver or child utterance coded on four levels, from matching what is perceptually present (level 1) to reasoning about it (level 4).</span><span class="zh">照护者与孩子的每个话语按四个层级编码，从对应感知到的事物（层级 1）到对其进行推理（层级 4）。</span></p>
-            <div class="ramp" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div></div>
+        <div class="layer open" data-layer="abs">
+          <h3><button type="button" aria-expanded="true" aria-controls="lp-abs" id="lb-abs"><span><span class="en">Abstraction levels</span><span class="zh">抽象层级</span></span><small><span class="en">6,816 annotated dialogues</span><span class="zh">6,816 段标注对话</span></small></button></h3>
+          <div class="lp" id="lp-abs" role="region" aria-labelledby="lb-abs"><p><span class="en">Each utterance by a caregiver or a child receives one of four levels, adapted from Blank and colleagues (1978). The content of the news item counts as perceptual material.</span><span class="zh">照护者与孩子的每个话语记一个层级，共四级，改编自 Blank 等（1978）。新闻的内容视为感知材料。</span></p>
+            <dl class="levels">
+              <div><dt data-lv="1">1</dt><dd><b><span class="en">Matching perception</span><span class="zh">感知匹配</span></b><span class="en">Names, describes or points out what is directly perceived.</span><span class="zh">说出、描述或指出直接感知到的事物。</span></dd></div>
+              <div><dt data-lv="2">2</dt><dd><b><span class="en">Selective analysis</span><span class="zh">选择性分析</span></b><span class="en">Attends to particular features, or compares what is perceived.</span><span class="zh">关注某些特征，或对所见进行比较。</span></dd></div>
+              <div><dt data-lv="3">3</dt><dd><b><span class="en">Reordering perception</span><span class="zh">感知重组</span></b><span class="en">Reorganizes the information, for example by inferring how someone feels.</span><span class="zh">重新组织信息，例如推断人物的感受。</span></dd></div>
+              <div><dt data-lv="4">4</dt><dd><b><span class="en">Reasoning about perception</span><span class="zh">感知推理</span></b><span class="en">Goes beyond the material to predict an outcome or explain a cause.</span><span class="zh">超出材料本身，预测结果或解释原因。</span></dd></div>
+            </dl></div>
         </div>
         <div class="layer" data-layer="ana">
           <h3><button type="button" aria-expanded="false" aria-controls="lp-ana" id="lb-ana"><span><span class="en">Analogy tags</span><span class="zh">类比标注</span></span><small><span class="en">6,816 annotated dialogues</span><span class="zh">6,816 段标注对话</span></small></button></h3>
-          <div class="lp" id="lp-ana" role="region" aria-labelledby="lb-ana"><p><span class="en">Utterances that map relational structure from a source to a target.</span><span class="zh">把关系结构从源域映射到目标域的话语。</span></p></div>
+          <div class="lp" id="lp-ana" role="region" aria-labelledby="lb-ana"><p><span class="en">Coders tag comparisons of objects, situations or concepts. Auditors re-check every tag and keep it only if relations in a source are mapped onto a target. Tagged analogies receive level 4.</span><span class="zh">编码员标出对事物、情境或概念的比较。审核员逐条复核，只保留把源域中的关系映射到目标域的话语。标为类比的话语，抽象层级记为 4。</span></p>
+            <div class="map"><span><i><span class="en">Source</span><span class="zh">源域</span></i><span class="en">a house</span><span class="zh">房子</span></span><span class="rel"><span class="en">you can breathe inside, cold and heat stay out</span><span class="zh">里面能呼吸，冷和热挡在外面</span></span><span><i><span class="en">Target</span><span class="zh">目标域</span></i><span class="en">a spacesuit</span><span class="zh">航天服</span></span></div></div>
         </div>
         <div class="layer" data-layer="json">
           <h3><button type="button" aria-expanded="false" aria-controls="lp-json" id="lb-json"><span><span class="en">File structure</span><span class="zh">文件结构</span></span><small><span class="en">JSON outline</span><span class="zh">JSON 示意</span></small></button></h3>
-          <div class="lp" id="lp-json" role="region" aria-labelledby="lb-json"><p><span class="en">How a record is laid out in the delivered files. Field names follow the data dictionary.</span><span class="zh">交付文件中一条记录的组织方式。字段名以数据字典为准。</span></p></div>
+          <div class="lp" id="lp-json" role="region" aria-labelledby="lb-json"><p><span class="en">The same example as a file. Field names follow the data dictionary.</span><span class="zh">同一示例在文件中的样子。字段名以数据字典为准。</span></p></div>
         </div>
       </div>
 
       <div class="panes">
-      <figure class="sheet" id="sheet" data-layer="meta" aria-label="Schematic of one conversation record. Each square stands for one Chinese character." data-al-en="Schematic of one conversation record. Each square stands for one Chinese character." data-al-zh="一条对话记录的示意图，每个方块代表一个汉字。">
+      <figure class="sheet" id="sheet" data-layer="abs">
         <div class="shead">
-          <div class="sitem"><span class="slab"><span class="en">News item</span><span class="zh">新闻条目</span></span><span class="chars" data-n="17"></span><span class="sid">ID</span></div>
-          <ul class="sq">
-            <li><span class="en">Date</span><span class="zh">日期</span></li><li><span class="en">Duration</span><span class="zh">时长</span></li><li><span class="en">Setting</span><span class="zh">场景</span></li><li><span class="en">Members, ages, gender</span><span class="zh">成员、年龄、性别</span></li><li><span class="en">Caregiver's mood</span><span class="zh">照护者心情</span></li><li><span class="en">Child's mood</span><span class="zh">孩子心情</span></li><li><span class="en">Child's interest</span><span class="zh">孩子的兴趣</span></li><li><span class="en">Rating</span><span class="zh">评分</span></li>
-          </ul>
+          <div class="sitem"><span class="slab"><span class="en">News item</span><span class="zh">新闻条目</span></span><strong><span class="en">An astronaut completes a spacewalk</span><span class="zh">航天员完成出舱活动</span></strong><span class="badge"><span class="en">Written example</span><span class="zh">编写的示例</span></span></div>
+          <dl class="quest"><div><dt><span class="en">Setting</span><span class="zh">场景</span></dt><dd><span class="en">before bed</span><span class="zh">睡前</span></dd></div><div><dt><span class="en">Duration</span><span class="zh">时长</span></dt><dd><span class="en">8 minutes</span><span class="zh">8 分钟</span></dd></div><div><dt><span class="en">Members</span><span class="zh">成员</span></dt><dd><span class="en">mother; children aged 9 and 6</span><span class="zh">妈妈，孩子 9 岁、6 岁</span></dd></div><div><dt><span class="en">Caregiver's mood</span><span class="zh">照护者心情</span></dt><dd><span class="en">fairly calm</span><span class="zh">比较平静</span></dd></div><div><dt><span class="en">Child's mood</span><span class="zh">孩子心情</span></dt><dd><span class="en">very much looking forward to it</span><span class="zh">特别期待</span></dd></div><div><dt><span class="en">Followed the child's interest</span><span class="zh">顺着孩子的兴趣</span></dt><dd><span class="en">yes</span><span class="zh">是</span></dd></div><div><dt><span class="en">Rating</span><span class="zh">评分</span></dt><dd><span class="en">4 of 5</span><span class="zh">4（满分 5）</span></dd></div></dl>
         </div>
-        <div class="sturns" id="sturns"></div>
-        <figcaption><span class="en">Speakers, lengths and codes are illustrative.</span><span class="zh">说话人、长度与编码均为示意。</span></figcaption>
+        <ol class="sturns"><li class="turn"><span class="spk cg"><span class="en">Caregiver</span><span class="zh">照护者</span></span><p class="says"><span class="utt" data-lv="1"><b class="tag nr" aria-hidden="true">1</b><span><span class="z" lang="zh-CN">视频里的航天员在哪儿呀？</span><span class="en g">Where is the astronaut in the video?</span></span><b class="tag lv"><span class="en">level 1</span><span class="zh">层级 1</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 9</span><span class="zh">孩子，9 岁</span></span><p class="says"><span class="utt" data-lv="1"><b class="tag nr" aria-hidden="true">2</b><span><span class="z" lang="zh-CN">他在空间站外面。</span><span class="en g">He&#x27;s outside the space station.</span></span><b class="tag lv"><span class="en">level 1</span><span class="zh">层级 1</span></b></span><span class="utt" data-lv="2"><b class="tag nr" aria-hidden="true">3</b><span><span class="z" lang="zh-CN">他的衣服又白又厚。</span><span class="en g">His clothes are white and thick.</span></span><b class="tag lv"><span class="en">level 2</span><span class="zh">层级 2</span></b></span></p></li><li class="turn"><span class="spk cg"><span class="en">Caregiver</span><span class="zh">照护者</span></span><p class="says"><span class="utt" data-lv="4"><b class="tag nr" aria-hidden="true">4</b><span><span class="z" lang="zh-CN">他为什么要穿这么厚的衣服？</span><span class="en g">Why does he have to wear such thick clothes?</span></span><b class="tag lv"><span class="en">level 4</span><span class="zh">层级 4</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 9</span><span class="zh">孩子，9 岁</span></span><p class="says"><span class="utt" data-lv="4"><b class="tag nr" aria-hidden="true">5</b><span><span class="z" lang="zh-CN">因为外面没有空气，而且有时候特别冷，有时候特别热。</span><span class="en g">Because there&#x27;s no air outside, and it&#x27;s sometimes really cold and sometimes really hot.</span></span><b class="tag lv"><span class="en">level 4</span><span class="zh">层级 4</span></b></span></p></li><li class="turn"><span class="spk cg"><span class="en">Caregiver</span><span class="zh">照护者</span></span><p class="says"><span class="utt an" data-lv="4"><b class="tag nr" aria-hidden="true">6</b><span><span class="z" lang="zh-CN">航天服就像一间穿在身上的小房子，里面能呼吸，还能把冷和热都挡在外面。</span><span class="en g">A spacesuit is like a little house that you wear: you can breathe inside it, and it keeps the cold and the heat out.</span></span><b class="tag lv"><span class="en">level 4</span><span class="zh">层级 4</span></b><b class="tag at"><span class="en">analogy</span><span class="zh">类比</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 9</span><span class="zh">孩子，9 岁</span></span><p class="says"><span class="utt" data-lv="4"><b class="tag nr" aria-hidden="true">7</b><span><span class="z" lang="zh-CN">那要是航天服破了个小洞，里面的氧气就会跑掉。</span><span class="en g">Then if the spacesuit got a small hole, the oxygen inside would escape.</span></span><b class="tag lv"><span class="en">level 4</span><span class="zh">层级 4</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 6</span><span class="zh">孩子，6 岁</span></span><p class="says"><span class="utt" data-lv="3"><b class="tag nr" aria-hidden="true">8</b><span><span class="z" lang="zh-CN">他会害怕吗？</span><span class="en g">Would he be scared?</span></span><b class="tag lv"><span class="en">level 3</span><span class="zh">层级 3</span></b></span></p></li><li class="turn"><span class="spk cg"><span class="en">Caregiver</span><span class="zh">照护者</span></span><p class="says"><span class="utt" data-lv="3"><b class="tag nr" aria-hidden="true">9</b><span><span class="z" lang="zh-CN">可能会有点紧张。</span><span class="en g">Maybe a little nervous.</span></span><b class="tag lv"><span class="en">level 3</span><span class="zh">层级 3</span></b></span><span class="utt" data-lv="3"><b class="tag nr" aria-hidden="true">10</b><span><span class="z" lang="zh-CN">如果你是他，你会想什么？</span><span class="en g">If you were him, what would you be thinking about?</span></span><b class="tag lv"><span class="en">level 3</span><span class="zh">层级 3</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 6</span><span class="zh">孩子，6 岁</span></span><p class="says"><span class="utt" data-lv="3"><b class="tag nr" aria-hidden="true">11</b><span><span class="z" lang="zh-CN">我会想妈妈。</span><span class="en g">I&#x27;d miss Mom.</span></span><b class="tag lv"><span class="en">level 3</span><span class="zh">层级 3</span></b></span></p></li></ol>
+        <figcaption><span class="en">Written to show the format and the coding. Not a conversation from the corpus.</span><span class="zh">为说明格式与编码而编写，不是语料中的对话。</span></figcaption>
       </figure>
-      <div class="codepane" id="codepane" tabindex="0" role="region" aria-label="JSON outline of a record" data-al-en="JSON outline of a record" data-al-zh="记录的 JSON 示意"><pre><code>{
+      <div class="codepane" id="codepane" tabindex="0" role="region" aria-label="JSON outline of the written example" data-al-en="JSON outline of the written example" data-al-zh="编写示例的 JSON 示意"><pre><code>{
   <span class="k">"conversation_id"</span>: "…",
   <span class="k">"family_id"</span>: "…",
-  <span class="k">"news_item"</span>: { <span class="k">"id"</span>: "…", <span class="k">"title"</span>: "…" },
+  <span class="k">"news_item"</span>: { <span class="k">"id"</span>: "…", <span class="k">"title"</span>: "航天员完成出舱活动" },
   <span class="k">"date"</span>: "YYYY-MM-DD",
   <span class="k">"members"</span>: [
-    { <span class="k">"role"</span>: "caregiver", <span class="k">"age"</span>: …, <span class="k">"gender"</span>: "…" },
-    { <span class="k">"role"</span>: "child", <span class="k">"age"</span>: …, <span class="k">"gender"</span>: "…" }
+    { <span class="k">"role"</span>: "caregiver", <span class="k">"age"</span>: 38, <span class="k">"gender"</span>: "female" },
+    { <span class="k">"role"</span>: "child", <span class="k">"age"</span>: 9, <span class="k">"gender"</span>: "male" },
+    { <span class="k">"role"</span>: "child", <span class="k">"age"</span>: 6, <span class="k">"gender"</span>: "female" }
   ],
-  <span class="k">"questionnaire"</span>: { <span class="k">"setting"</span>: "…", <span class="k">"duration_min"</span>: …,
-    <span class="k">"caregiver_mood"</span>: "…", <span class="k">"child_mood"</span>: "…",
-    <span class="k">"followed_interest"</span>: true, <span class="k">"rating"</span>: … },
+  <span class="k">"questionnaire"</span>: { <span class="k">"setting"</span>: "睡前", <span class="k">"duration_min"</span>: 8,
+    <span class="k">"caregiver_mood"</span>: "比较平静", <span class="k">"child_mood"</span>: "特别期待",
+    <span class="k">"followed_interest"</span>: true, <span class="k">"rating"</span>: 4 },
   <span class="k">"turns"</span>: [
-    { <span class="k">"speaker"</span>: "caregiver", <span class="k">"text"</span>: "…" },
-    { <span class="k">"speaker"</span>: "child", <span class="k">"text"</span>: "…" }
+    { <span class="k">"speaker"</span>: "caregiver", <span class="k">"text"</span>: "视频里的航天员在哪儿呀？" },
+    { <span class="k">"speaker"</span>: "child", <span class="k">"text"</span>: "他在空间站外面。他的衣服又白又厚。" },
+    { <span class="k">"speaker"</span>: "caregiver", <span class="k">"text"</span>: "他为什么要穿这么厚的衣服？" },
+    { <span class="k">"speaker"</span>: "child", <span class="k">"text"</span>: "因为外面没有空气，而且有时候特别冷，有时候特别热。" },
+    { <span class="k">"speaker"</span>: "caregiver", <span class="k">"text"</span>: "航天服就像一间穿在身上的小房子，里面能呼吸，还能把冷和热都挡在外面。" },
+    { <span class="k">"speaker"</span>: "child", <span class="k">"text"</span>: "那要是航天服破了个小洞，里面的氧气就会跑掉。" },
+    { <span class="k">"speaker"</span>: "child", <span class="k">"text"</span>: "他会害怕吗？" },
+    { <span class="k">"speaker"</span>: "caregiver", <span class="k">"text"</span>: "可能会有点紧张。如果你是他，你会想什么？" },
+    { <span class="k">"speaker"</span>: "child", <span class="k">"text"</span>: "我会想妈妈。" }
   ]
 }</code></pre></div>
       </div>
@@ -638,11 +648,11 @@ html:not(.js) .plot:empty { display: none; }
   </div>
 </section>
 
-<section id="policy" class="policy dark" aria-labelledby="pol-h">
+<section id="policy" class="policy" aria-labelledby="pol-h">
   <div class="wrap">
     <div class="sechead">
       <h2 id="pol-h"><span class="en">Data use policy</span><span class="zh">数据使用政策</span></h2>
-      <p><span class="en">The transcripts and metadata are held by their rights holder, Beijing DoDoBird Culture Media Co., Ltd. To protect the families and children, they are not deposited in a public repository. Access is granted per project under a data use and confidentiality agreement with the rights holder.</span><span class="zh">转写文本与元数据由权利方 Beijing DoDoBird Culture Media Co., Ltd.（渡渡鸟）持有。为保护参与家庭与儿童，数据不存放于公开仓库，按项目逐一审批，申请者须与权利方签署数据使用与保密协议。</span></p>
+      <p><span class="en">The transcripts and metadata are held by their rights holder, Beijing DoDoBird Culture Media Co.,&nbsp;Ltd. To protect the families and children, they are not deposited in a public repository. Access is granted per project under a data use and confidentiality agreement with the rights holder.</span><span class="zh">转写文本与元数据由权利方 Beijing DoDoBird Culture Media Co.,&nbsp;Ltd.（渡渡鸟）持有。为保护参与家庭与儿童，数据不存放于公开仓库，按项目逐一审批，申请者须与权利方签署数据使用与保密协议。</span></p>
     </div>
     <div class="terms">
       <div class="term who">
@@ -685,10 +695,13 @@ html:not(.js) .plot:empty { display: none; }
   </div>
 </section>
 
-<section id="apply" class="apply" aria-labelledby="apply-h">
-  <div class="wrap applygrid">
-    <div class="how">
+<section id="apply" class="apply band" aria-labelledby="apply-h">
+  <div class="wrap">
+    <div class="sechead">
       <h2 id="apply-h"><span class="en">How to apply</span><span class="zh">如何申请</span></h2>
+    </div>
+    <div class="applygrid">
+    <div class="how">
       <ol class="steps">
         <li><span class="en">Email the application to the research team.</span><span class="zh">把申请内容通过电子邮件发给研究团队。</span></li>
         <li><span class="en">The research team reviews the project and may ask questions.</span><span class="zh">研究团队审核项目，必要时会提出问题。</span></li>
@@ -708,6 +721,7 @@ html:not(.js) .plot:empty { display: none; }
       <ol class="fields"><li><span><span class="en">Applicant <small>name, position, institution, institutional email</small></span><span class="zh">申请人 <small>姓名、职位、机构、机构邮箱</small></span></span></li><li><span><span class="en">Supervisor (for students) <small>name, position, email</small></span><span class="zh">导师（学生申请时） <small>姓名、职位、邮箱</small></span></span></li><li><span><span class="en">Everyone who will access the data <small>names and roles</small></span><span class="zh">将接触数据的全部人员 <small>姓名与角色</small></span></span></li><li><span><span class="en">Project title</span><span class="zh">项目名称</span></span></li><li><span><span class="en">Research questions and planned analyses <small>up to 300 words</small></span><span class="zh">研究问题与拟做的分析 <small>300 字以内</small></span></span></li><li><span><span class="en">Parts of the corpus needed <small>transcripts, news items and questionnaires, annotations</small></span><span class="zh">所需的语料部分 <small>转写文本、新闻条目与问卷、标注</small></span></span></li><li><span><span class="en">Ethics approval or exemption <small>committee, number, date</small></span><span class="zh">伦理批准或豁免 <small>委员会、批件号、日期</small></span></span></li><li><span><span class="en">Data security <small>where the data will be stored and how it is protected</small></span><span class="zh">数据安全 <small>数据存放在哪里、如何保护</small></span></span></li><li><span><span class="en">Planned outputs <small>papers, theses, talks</small></span><span class="zh">预期成果 <small>论文、学位论文、报告</small></span></span></li><li><span><span class="en">Confirmation <small>I have read the DoTC data use policy and agree to it, including that the data will not be used for AI training.</small></span><span class="zh">确认 <small>我已阅读并同意 DoTC 数据使用政策，包括数据不用于人工智能训练。</small></span></span></li></ol>
       <div id="copied" class="live" aria-live="polite"></div>
     </div>
+    </div>
   </div>
   <dialog id="applydlg" aria-labelledby="dlgtitle">
     <button id="closedlg" class="x" type="button" aria-label="Close" data-al-en="Close" data-al-zh="关闭"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
@@ -723,11 +737,11 @@ html:not(.js) .plot:empty { display: none; }
   </dialog>
 </section>
 
-<section id="cite" class="cite band" aria-labelledby="cite-h">
-  <div class="wrap citegrid">
+<section id="cite" class="cite" aria-labelledby="cite-h">
+  <div class="wrap citebox">
     <h2 id="cite-h"><span class="en">How to cite</span><span class="zh">如何引用</span></h2>
     <div>
-      <blockquote id="citetext">Meng, L., Gao, Y., &amp; Christie, S. The Domestic Think-tank Corpus: Mandarin caregiver–child conversations anchored to shared news. PsyArXiv preprint.</blockquote>
+      <blockquote id="citetext">Meng, L., Gao, Y., &amp; Christie, S. The Domestic <span class="nb">Think-tank</span> Corpus: Mandarin <span class="nb">caregiver–child</span> conversations anchored to shared news. PsyArXiv preprint.</blockquote>
       <div class="citeact"><button id="copycite" class="btn line sm" type="button"><span class="en">Copy citation</span><span class="zh">复制引用</span></button>
       <span class="small muted"><span class="en">The DOI will be added when the preprint is posted.</span><span class="zh">预印本挂出后补充 DOI。</span></span></div>
       <div id="citecopied" class="live" aria-live="polite"></div>
@@ -789,39 +803,40 @@ html:not(.js) .plot:empty { display: none; }
   };
   let W = {};
   const drawWeave = first => {
-    const box = weave.parentElement, w = box.clientWidth;
+    const w = weave.parentElement.clientWidth;
     if (!w) return;
-    const small = w < 620, s = small ? 14 : 18, g = small ? 6 : 8, p = s + g, top = 28;
-    const cols = Math.ceil((w + g) / p), h = top + ROWS * p - g + 4;
-    const hc = Math.min(cols - 6, small ? 7 : Math.round(Math.min(w, 1144) * 0.5 / p));
-    weave.setAttribute('width', w); weave.setAttribute('height', h); weave.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const small = w < 620, big = w >= 1600, s = small ? 14 : big ? 19 : 18, g = small ? 6 : 8, p = s + g, top = 30;
+    const half = Math.ceil((w - s) / 2 / p), cols = 2 * half + 1, h = top + ROWS * p - g + 4, x0 = w / 2 - s / 2 - half * p, hc = half;
+    const X = c => x0 + c * p, box = $('.modes').getBoundingClientRect(), ox = Math.max(0, box.left - weave.getBoundingClientRect().left);
+    weave.setAttribute('height', h); weave.setAttribute('viewBox', `0 0 ${w} ${h}`);
     weave.replaceChildren();
     const cells = [];
     for (let c = 0; c < cols; c++) for (let r = 0; r < ROWS; r++) {
-      const on = c === hc ? !HIDE.includes(r) : filled(r, c);
+      const k = c - hc + 40, on = c === hc ? !HIDE.includes(r) : filled(r, k), far = Math.abs(c - hc) / half;
       const e = S('rect', on
-        ? { class: 'sq', x: c * p, y: top + r * p, width: s, height: s, rx: 2.5 }
-        : { class: 'dot', x: c * p + s / 2 - 2, y: top + r * p + s / 2 - 2, width: 4, height: 4, rx: 1 });
-      e.style.setProperty('--c', c);
+        ? { class: 'sq ' + 'abc'[Math.floor(hash(r + 9, k + 5) * 3)], x: X(c), y: top + r * p, width: s, height: s, rx: 2.5 }
+        : { class: 'dot', x: X(c) + s / 2 - 2, y: top + r * p + s / 2 - 2, width: 4, height: 4, rx: 1 });
+      e.style.opacity = ((on ? 1 : .55) * (1 - .62 * far * far)).toFixed(2);
+      e.style.setProperty('--c', Math.abs(c - hc));
       cells.push({ e, r, c, on });
       weave.append(e);
     }
-    const x = hc * p + s / 2;
     const L = { item: [], ages: [], sibs: [] };
     const label = (key, node) => { node.classList.add('lab'); L[key].push(node); weave.append(node); };
-    label('item', S('text', { x, y: 13, 'text-anchor': 'middle' }, t('one news item', '同一条新闻')));
-    label('ages', S('text', { x, y: 13, 'text-anchor': 'middle' }, t('one news item', '同一条新闻')));
-    AGES.forEach((a, r) => {
-      if (a == null) return;
-      label('ages', S('text', { class: 'age', x: hc * p + s + 9, y: top + r * p + s / 2 + 5 }, t('age ' + a, a + ' 岁')));
+    label('item', S('text', { x: w / 2, y: 15, 'text-anchor': 'middle' }, t('one news item', '同一条新闻')));
+    label('ages', S('text', { x: w / 2, y: 15, 'text-anchor': 'middle' }, t('one news item', '同一条新闻')));
+    AGES.forEach((v, r) => {
+      if (v == null) return;
+      label('ages', S('text', { class: 'age', x: X(hc) + s + 9, y: top + r * p + s / 2 + 5 }, t('age ' + v, v + ' 岁')));
     });
-    const fs = small ? 13 : 14, bx = small ? 102 : 116, y7 = top + 7 * p, y8 = top + 8 * p;
-    const lab = (txt, xx, yy, anchor) => { const n = S('text', { x: xx, y: yy, 'text-anchor': anchor }, txt); n.style.fontSize = fs + 'px'; return n; };
-    label('sibs', lab(t('one caregiver', '同一位照护者'), 0, (y7 + y8 + s) / 2 + 5, 'start'));
+    // the two rows of one family, named at the left edge of the text column
+    const bx = ox + (small ? 102 : 122), y7 = top + 7 * p, y8 = top + 8 * p;
+    const lab = (txt, xx, yy) => S('text', { x: xx, y: yy, 'text-anchor': 'start' }, txt);
+    label('sibs', lab(t('one caregiver', '同一位照护者'), ox, (y7 + y8 + s) / 2 + 5));
     label('sibs', S('path', { class: 'tick', d: `M${bx + 8} ${y7 + 3}h-7v${p + s - 6}h7` }));
-    label('sibs', lab(t('child 1', '孩子 1'), bx + 16, y7 + s / 2 + 5, 'start'));
-    label('sibs', lab(t('child 2', '孩子 2'), bx + 16, y8 + s / 2 + 5, 'start'));
-    W = { cells, L, hc, p, s, top, maskAge: small ? 3 : 2, maskSib: Math.ceil((bx + (small ? 62 : 68)) / p) };
+    label('sibs', lab(t('child 1', '孩子 1'), bx + 16, y7 + s / 2 + 5));
+    label('sibs', lab(t('child 2', '孩子 2'), bx + 16, y8 + s / 2 + 5));
+    W = { cells, L, hc, p, s, top, x0, maskAge: small ? 3 : 2, from: ox - p, to: bx + (small ? 62 : 70) };
     if (first && !calm) { weave.classList.add('intro'); setTimeout(() => weave.classList.remove('intro'), 1900); }
     paintWeave();
   };
@@ -830,7 +845,7 @@ html:not(.js) .plot:empty { display: none; }
     W.cells.forEach(k => {
       let hi = false, off = false;
       if (hover) hi = k.on && (k.r === hover.r || k.c === hover.c);
-      else if (m === 'sibs') { hi = k.on && k.r >= 7; off = k.r >= 7 && k.c < W.maskSib; }
+      else if (m === 'sibs') { const x = W.x0 + k.c * W.p; hi = k.on && k.r >= 7; off = k.r >= 7 && x > W.from && x < W.to; }
       else { hi = k.on && k.c === W.hc; off = m === 'ages' && k.c > W.hc && k.c <= W.hc + W.maskAge && AGES[k.r] != null; }
       k.e.classList.toggle('hi', hi); k.e.classList.toggle('off', off);
     });
@@ -838,7 +853,7 @@ html:not(.js) .plot:empty { display: none; }
   };
   weave.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
-    const b = weave.getBoundingClientRect(), c = Math.floor((e.clientX - b.left) / W.p), r = Math.floor((e.clientY - b.top - W.top) / W.p);
+    const b = weave.getBoundingClientRect(), c = Math.floor((e.clientX - b.left - W.x0) / W.p), r = Math.floor((e.clientY - b.top - W.top) / W.p);
     if (r < 0 || r >= ROWS) { if (W.h) { W.h = null; paintWeave(); } return; }
     const key = r + ':' + c;
     if (key !== W.h) { W.h = key; paintWeave({ r, c }); }
@@ -847,6 +862,7 @@ html:not(.js) .plot:empty { display: none; }
   const modes = $$('.modes button');
   const setMode = (b, focus) => {
     modes.forEach(x => { const on = x === b; x.setAttribute('aria-checked', on); x.tabIndex = on ? 0 : -1; });
+    weave.classList.remove('intro');
     weave.dataset.mode = b.dataset.mode;
     paintWeave();
     if (focus) b.focus();
@@ -881,13 +897,13 @@ html:not(.js) .plot:empty { display: none; }
 
   const charts = {
     years(box) {
-      const d = nums('d-years'), w = box.clientWidth, h = 92, base = h - 20, max = Math.max(...d.map(r => r[1]));
+      const d = nums('d-years'), w = box.clientWidth, h = 104, base = h - 20, max = Math.max(...d.map(r => r[1]));
       const step = w / d.length, bw = step - Math.max(2, step * 0.16);
       const svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
       const tip = tipFor(box);
       d.forEach(([age, n], i) => {
         const bh = Math.max(1.5, n / max * (base - 2)), x = i * step;
-        svg.append(S('rect', { x, y: base - bh, width: bw, height: bh, rx: 1.5, fill: age >= 4 && age <= 13 ? '#660874' : '#d9c6de' }));
+        svg.append(S('rect', { x, y: base - bh, width: bw, height: bh, rx: 1.5, fill: age >= 4 && age <= 13 ? '#8a7bcb' : '#ddd8f0' }));
         if ([1, 4, 7, 10, 13, 17].includes(age)) svg.append(T(x + bw / 2, h - 2, String(age), age >= 4 && age <= 13 ? 'strong' : '', 'middle'));
         const hit = S('rect', { x: x - (step - bw) / 2, y: 0, width: step, height: base, fill: 'transparent' });
         hit.addEventListener('pointerenter', () => tip.show(x + bw / 2, base - bh, t(`age ${age}: ${nf(n)} records`, `${age} 岁：${nf(n)} 条记录`)));
@@ -898,22 +914,22 @@ html:not(.js) .plot:empty { display: none; }
     },
 
     linked(box) {                                   // 23,024 conversations, 21,221 of them linked; one square is 100
-      const w = box.clientWidth, h = 92, cols = 46, rows = 5, p = w / cols, s = p * 0.78, H = rows * p, y0 = h - 20 - H + (p - s);
+      const w = box.clientWidth, h = 104, cols = 46, rows = 5, p = w / cols, s = p * 0.78, H = rows * p, y0 = h - 20 - H + (p - s);
       const svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
       let a = '', b = '';
       for (let i = 0; i < 230; i++) {
         const d = `M${(Math.floor(i / rows) * p).toFixed(1)} ${(y0 + (i % rows) * p).toFixed(1)}h${s.toFixed(1)}v${s.toFixed(1)}h-${s.toFixed(1)}z`;
         if (i < 212) a += d; else b += d;
       }
-      svg.append(S('path', { d: a, fill: '#660874' }), S('path', { d: b, fill: '#d9c6de' }), T(0, h - 2, t('one square: 100 conversations', '一个方块：100 段对话')));
+      svg.append(S('path', { d: a, fill: '#8a7bcb' }), S('path', { d: b, fill: '#ddd8f0' }), T(w / 2, h - 2, t('one square: 100 conversations', '一个方块：100 段对话'), '', 'middle'));
       put(box, svg);
     },
 
     levels(box) {
-      const w = box.clientWidth, h = 92, g = 3, bw = (w - g * 3) / 4, bh = 5 * w / 46, y = h - 20 - bh + 1;
+      const w = box.clientWidth, h = 104, g = 3, bw = (w - g * 3) / 4, bh = 5 * w / 46, y = h - 20 - bh + 1;
       const svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
-      ['#e2cfe7', '#c39ccd', '#96569f', '#660874'].forEach((c, i) => {
-        const n = T(i * (bw + g) + bw / 2, y + bh / 2 + 6, String(i + 1), 'num', 'middle'); n.style.fontSize = '17px'; n.style.fill = i < 2 ? '#221a26' : '#fff';
+      ['#e3e0f4', '#bcb3e6', '#7f63be', '#660874'].forEach((c, i) => {
+        const n = T(i * (bw + g) + bw / 2, y + bh / 2 + 6, String(i + 1), 'num', 'middle'); n.style.fontSize = '17px'; n.style.fill = i < 2 ? '#201a29' : '#fff';
         svg.append(S('rect', { x: i * (bw + g), y, width: bw, height: bh, rx: 2, fill: c }), n);
       });
       svg.append(T(0, h - 2, t('what is present', '眼前可见')), T(w, h - 2, t('reasoning about it', '对其推理'), '', 'end'));
@@ -923,8 +939,8 @@ html:not(.js) .plot:empty { display: none; }
     topics(box) {
       const d = $$('#d-topics tr').map(r => ({ n: +r.dataset.v, en: r.dataset.en, zh: r.dataset.zh, sen: r.dataset.sen, szh: r.dataset.szh, xen: r.dataset.xen, xzh: r.dataset.xzh }));
       const total = d.reduce((a, k) => a + k.n, 0), LABELED = 8;
-      const w = box.clientWidth, R = Math.min(112, w / 2 - 80), r0 = R * 0.6, h = Math.round(R * 2 + 52), cx = w / 2, cy = h / 2;
-      const COL = ["#660874", "#6f247b", "#7d3888", "#8b4a95", "#985ca2", "#a66eaf", "#b480bc", "#c292c9", "#d1b1d9", "#d1b1d9", "#d1b1d9", "#d1b1d9", "#d1b1d9", "#d1b1d9", "#d1b1d9", "#d1b1d9", "#d1b1d9"];
+      const w = box.clientWidth, R = Math.min(132, w / 2 - (w < 400 ? 89 : 80)), r0 = R * 0.6, h = Math.round(R * 2 + 52), cx = w / 2, cy = h / 2;
+      const COL = ["#660874", "#723097", "#7d51b5", "#896cc9", "#9685d8", "#a399e1", "#b2abe9", "#bfbaed", "#d5d2f0", "#d5d2f0", "#d5d2f0", "#d5d2f0", "#d5d2f0", "#d5d2f0", "#d5d2f0", "#d5d2f0", "#d5d2f0"];
       const svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
       const at = (rad, a) => [cx + rad * Math.sin(a), cy - rad * Math.cos(a)];
       const arc = (a0, a1, ro, ri) => {
@@ -962,13 +978,13 @@ html:not(.js) .plot:empty { display: none; }
         const g = S('g', { class: 'tlab' }, S('path', { class: 'leader', d: `M${ex} ${ey}L${lx - dir * 5} ${l.y}` }));
         l.lines.forEach((s, i) => {
           const tx = T(lx, y0 + i * lh, s, '', l.right ? 'start' : 'end');
-          if (i === n - 1 && l.k.n) tx.append(S('tspan', { fill: '#660874', 'font-weight': 600, dx: s ? 5 : 0 }, String(l.k.n)));
+          if (i === n - 1 && l.k.n) tx.append(S('tspan', { fill: '#201a29', 'font-weight': 600, dx: s ? 5 : 0 }, String(l.k.n)));
           g.append(tx);
         });
         l.k.lab = g; svg.append(g);
       });
       const big = T(cx, cy + 5, '', 'num', 'middle'), sub = T(cx, cy + 25, '', '', 'middle');
-      big.style.fontSize = '36px'; svg.append(big, sub);
+      big.style.fontSize = '40px'; svg.append(big, sub);
       const out = $('#r-topics');
       let cur = -1;
       const show = i => {
@@ -997,7 +1013,7 @@ html:not(.js) .plot:empty { display: none; }
 
     items(box) {
       const AT = [575,545,520,501,491,480,471,465,460,453,446,441,431,424,417,409,403,393,385,378,371,367,358,348,339,331,327,323,320,314,309,302,293,290,279,268,266,257,251,242,235,228,222,215,208,204,198,192,184,177,173,169,161,156,148,145,139,136,132,128,122,120,115,106,101,96,89,86,78,75,70,64,62,59,57,56,55,55,52,51,49,45,41,41,39,34,32,31,25,22,20,18,18,17,14,13,12,7,7,7,7,6,6,5,4,4,4,4,4,4,3,3,1,1,1,1,1,1,1,1,1];                       // AT[k]: items discussed by at least k + 1 families
-      const N = AT[0], w = box.clientWidth, h = 278, L = 30, B = 30, top = 32, pw = w - L - 2, ph = h - top - B, ymax = 125;
+      const N = AT[0], w = box.clientWidth, h = 304, L = 30, B = 30, top = 32, pw = w - L - 2, ph = h - top - B, ymax = 125;
       const X = v => L + v / N * pw, Y = v => top + ph - v / ymax * ph;
       const fam = rank => { let k = AT.length; while (k > 1 && AT[k - 1] < rank) k--; return k; };
       const svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
@@ -1006,17 +1022,20 @@ html:not(.js) .plot:empty { display: none; }
       });
       let p = `M${X(0)} ${Y(0)}V${Y(AT.length)}`;
       for (let k = AT.length; k >= 1; k--) p += `H${X(AT[k - 1])}V${Y(k - 1)}`;
-      svg.append(S('path', { d: p + 'Z', fill: '#660874' }));
+      svg.append(S('path', { d: p + 'Z', fill: '#e3dff3' }));
+      let edge = `M${X(0)} ${Y(AT.length)}`;
+      for (let k = AT.length; k >= 1; k--) edge += `H${X(AT[k - 1])}V${Y(k - 1)}`;
+      svg.append(S('path', { d: edge, fill: 'none', stroke: '#660874', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
       // ten or more families
       const ten = AT[9];
-      svg.append(S('path', { d: `M${X(0) + 1} ${Y(10)}H${X(ten)}`, stroke: '#fff', 'stroke-width': 1.5 }));
-      const tt = T(X(0) + 10, Y(10) - 7, t('78.8%: ten or more families', '78.8%：十个或更多家庭')); tt.style.fill = '#fff'; tt.style.fontWeight = 600; svg.append(tt);
+      svg.append(S('path', { d: `M${X(0) + 1} ${Y(10)}H${X(ten)}`, stroke: '#6f5fb8', 'stroke-width': 1.3 }));
+      const tt = T(X(0) + 10, Y(10) - 7, t('78.8%: ten or more families', '78.8%：十个或更多家庭')); tt.style.fill = '#201a29'; tt.style.fontWeight = 600; svg.append(tt);
       // the middle item
       const mid = 288, mx = X(mid), my = Y(34);
-      svg.append(S('path', { d: `M${mx} ${my - 6}V${my - 40}`, stroke: '#221a26', 'stroke-width': 1.2 }), S('rect', { x: mx - 4.5, y: my - 4.5, width: 9, height: 9, rx: 2, fill: '#fff', stroke: '#221a26', 'stroke-width': 1.6 }));
+      svg.append(S('path', { d: `M${mx} ${my - 6}V${my - 40}`, stroke: '#201a29', 'stroke-width': 1.2 }), S('rect', { x: mx - 4.5, y: my - 4.5, width: 9, height: 9, rx: 2, fill: '#fff', stroke: '#201a29', 'stroke-width': 1.6 }));
       svg.append(T(mx - 4, my - 63, t('The middle item:', '排在正中的一条：'), 'strong'), T(mx - 4, my - 46, t('34 families', '34 个家庭'), 'strong'));
       svg.append(T(0, 12, t('families', '家庭数')), T(L, h - 8, t('most discussed', '讨论最多')), T(w - 2, h - 8, t('least discussed', '讨论最少'), '', 'end'));
-      const line = S('path', { stroke: '#fff', 'stroke-width': 1.6, opacity: 0 }), knob = S('rect', { width: 8, height: 8, rx: 2, fill: '#221a26', opacity: 0 });
+      const line = S('path', { stroke: '#6f5fb8', 'stroke-width': 1.6, opacity: 0 }), knob = S('rect', { width: 8, height: 8, rx: 2, fill: '#201a29', opacity: 0 });
       const hit = S('rect', { x: L, y: 0, width: pw, height: top + ph, fill: 'transparent' }), tip = tipFor(box);
       svg.append(line, knob, hit);
       const move = e => {
@@ -1031,17 +1050,17 @@ html:not(.js) .plot:empty { display: none; }
     },
 
     ages(box) {
-      const d = nums('d-ages'), w = box.clientWidth, h = 278, L = 26, B = 44, top = 32, pw = w - L, ph = h - top - B, ymax = 90;
+      const d = nums('d-ages'), w = box.clientWidth, h = 304, L = 26, B = 44, top = 32, pw = w - L, ph = h - top - B, ymax = 90;
       const step = pw / d.length, bw = step - Math.max(3, step * 0.18), Y = v => top + ph - v / ymax * ph;
       const svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' }), tip = tipFor(box);
       [0, 40, 80].forEach(v => svg.append(S('path', { class: v ? 'grid' : 'axis', d: `M${L} ${Y(v)}H${w}` }), T(L - 8, Y(v) + 4.5, String(v), '', 'end')));
       d.forEach(([k, n], i) => {
         const x = L + i * step + (step - bw) / 2;
-        svg.append(S('rect', { x, y: Y(n), width: bw, height: Y(0) - Y(n), rx: 1.5, fill: k === 11 ? '#660874' : '#bd97c8' }));
+        svg.append(S('rect', { x, y: Y(n), width: bw, height: Y(0) - Y(n), rx: 1.5, fill: k === 11 ? '#660874' : '#c3bbe7' }));
         if ([1, 5, 11, 15].includes(k)) svg.append(T(x + bw / 2, h - 26, String(k), k === 11 ? 'strong' : '', 'middle'));
         if (k === 11) {
           svg.append(S('path', { d: `M${x + bw / 2} ${Y(n) - 5}V${top - 4}`, stroke: '#660874', 'stroke-width': 1.2 }));
-          const m = T(x + bw / 2 + 4, top - 10, t('median: 11 ages', '中位数：11 个年龄'), 'strong', 'end'); m.style.fill = '#660874'; svg.append(m);
+          const m = T(x + bw / 2 + 4, top - 10, t('median: 11 ages', '中位数：11 个年龄'), 'strong', 'end'); svg.append(m);
         }
         const hit = S('rect', { x: L + i * step, y: 0, width: step, height: top + ph, fill: 'transparent' });
         hit.addEventListener('pointerenter', () => tip.show(x + bw / 2, Y(n), t(`${k} ${k === 1 ? 'age' : 'different ages'}: ${n} items`, `${k} 个年龄：${n} 条新闻`)));
@@ -1053,7 +1072,7 @@ html:not(.js) .plot:empty { display: none; }
     },
 
     fams(box) {
-      const w = box.clientWidth, n = 13, p = Math.min(28, (w + 6) / n), a = p * 0.45, b = p * 0.28, g = p * 0.055, rowH = p * 0.79, h = Math.ceil(n * rowH);
+      const w = box.clientWidth, n = 13, p = Math.min(34, (w + 6) / n), a = p * 0.45, b = p * 0.28, g = p * 0.055, rowH = p * 0.79, h = Math.ceil(n * rowH);
       const svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
       let d1 = '', d2 = '';
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
@@ -1061,7 +1080,7 @@ html:not(.js) .plot:empty { display: none; }
         d1 += `M${(x).toFixed(1)} ${y.toFixed(1)}h${a.toFixed(1)}v${a.toFixed(1)}h-${a.toFixed(1)}z`;
         d2 += `M${(x + a + g).toFixed(1)} ${(y + a - b).toFixed(1)}h${b.toFixed(1)}v${b.toFixed(1)}h-${b.toFixed(1)}z`;
       }
-      svg.append(S('path', { d: d1, fill: '#660874' }), S('path', { d: d2, fill: '#bd97c8' }));
+      svg.append(S('path', { d: d1, fill: '#7f63be' }), S('path', { d: d2, fill: '#c3bbe7' }));
       put(box, svg);
     }
   };
@@ -1069,29 +1088,8 @@ html:not(.js) .plot:empty { display: none; }
   const drawn = new WeakMap();
   const draw = (b, force) => { const w = b.clientWidth; if (w && (force || drawn.get(b) !== w)) { drawn.set(b, w); charts[b.dataset.chart](b); } };
 
-  /* ---------- one record: each square is one character (schematic) ---------- */
-  const TURNS = [
-    ['cg', [[17, 1], [11, 2]]], ['ch', [[7, 1]]], ['cg', [[13, 2], [15, 3]]], ['ch', [[9, 2], [8, 3]]],
-    ['c2', [[5, 1]]], ['cg', [[21, 3]], 0], ['ch', [[16, 4], [10, 3]]], ['cg', [[12, 4]]]
-  ];
-  const SPK = { cg: ['Caregiver', '照护者'], ch: ['Child, age 9', '孩子，9 岁'], c2: ['Child, age 6', '孩子，6 岁'] };
-  const squares = n => Array.from({ length: n }, () => document.createElement('i'));
-  const bi = (en, cn) => { const f = document.createDocumentFragment(); [['en', en], ['zh', cn]].forEach(([c, s]) => { const e = document.createElement('span'); e.className = c; e.textContent = s; f.append(e); }); return f; };
-  $$('.chars').forEach(c => c.append(...squares(+c.dataset.n)));
-  TURNS.forEach(([sp, us, an], idx) => {
-    const row = document.createElement('div'), who = document.createElement('span'), line = document.createElement('div');
-    row.className = 'turn' + ([2, 3, 7].includes(idx) ? ' more' : ''); who.className = 'spk ' + (sp === 'cg' ? 'cg' : 'ch'); line.className = 'uttline'; line.setAttribute('aria-hidden', 'true');
-    who.append(bi(...SPK[sp]));
-    us.forEach(([n, lv], k) => {
-      const u = document.createElement('span'), l = document.createElement('em');
-      u.className = 'utt' + (an === k ? ' an' : ''); u.dataset.lv = lv; l.className = 'lv'; l.textContent = lv;
-      u.append(...squares(n), l);
-      if (an === k) { const m = document.createElement('em'); m.className = 'at'; m.append(bi('analogy', '类比')); u.append(m); }
-      line.append(u);
-    });
-    row.append(who, line); $('#sturns').append(row);
-  });
-  const layers = $$('.layer'), panes = $('.panes'), grid = $('.recgrid'), narrow = window.matchMedia('(max-width: 900px)');
+  /* ---------- one record, layer by layer ---------- */
+  const layers = $$('.layer'), panes = $('.panes'), grid = $('.recgrid'), narrow = window.matchMedia('(max-width: 980px)');
   // beside the list on wide screens; inside the open layer on narrow ones, so that the change is seen where it was asked for
   const place = () => { const to = narrow.matches ? $('.layer.open .lp') : grid; if (panes.parentElement !== to) to.append(panes); };
   const openLayer = l => {
@@ -1109,7 +1107,7 @@ html:not(.js) .plot:empty { display: none; }
     if (narrow.matches) window.scrollBy({ top: h.getBoundingClientRect().top - y, behavior: 'instant' });
     requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
   }); });
-  openLayer(layers[0]);
+  openLayer($('.layer[data-layer="abs"]'));
   narrow.addEventListener('change', place);
 
   /* ---------- language ---------- */
