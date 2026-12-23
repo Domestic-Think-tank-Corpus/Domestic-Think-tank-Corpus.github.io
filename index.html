@@ -203,6 +203,31 @@ html[data-lang="zh"] .tell h3 { font-size: clamp(25px, 1.6vw, 30px); line-height
 .htrack i { position: absolute; top: 2px; width: 12px; height: 12px; margin-left: -6px; border-radius: 3px; background: var(--tsinghua); }
 .daxis { display: grid; grid-template-columns: 1fr auto 1fr; margin-top: -16px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
 .daxis span:last-child { text-align: right; }
+/* sibling comparisons: what one comparison is, then the 442 by age difference */
+.trio { display: grid; justify-items: center; font-size: 14.5px; line-height: 1.35; color: var(--ink); padding-top: 2px; }
+.trio .cg { font-weight: 600; }
+.trio i { display: block; border-radius: 3px; }
+.trio .who { width: 26px; height: 26px; margin-top: 8px; border: 2px solid var(--tsinghua); background: var(--white); }
+.fork { position: relative; justify-self: stretch; margin: 10px 25% 0; height: 36px; border: solid #8d86a0; border-width: 1.5px 1.5px 0; border-radius: 3px 3px 0 0; display: flex; align-items: center; justify-content: center; }
+.fork::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 10px; border-left: 1.5px solid #8d86a0; margin-left: -.75px; }
+.fork span { font-size: 13.5px; line-height: 1.2; color: var(--muted); text-align: center; padding: 0 6px; }
+.kids { justify-self: stretch; display: grid; grid-template-columns: 1fr 1fr; margin-top: 5px; }
+.kids div { display: grid; grid-template-rows: 26px auto; justify-items: center; align-content: start; gap: 7px; }
+.kids .o { width: 26px; height: 26px; background: var(--tsinghua); }
+.kids .y { width: 17px; height: 17px; background: #896cc9; }
+.gh { margin: 26px 0 14px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.grows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.grows li { display: grid; grid-template-columns: 78px 5.3em minmax(0, 1fr) 2.3em; column-gap: 10px; align-items: center; font-size: 14.5px; line-height: 1.3; }
+.pg { display: inline-flex; align-items: flex-end; height: 14px; }
+.pg i { width: 14px; height: 14px; border-radius: 2.5px; background: var(--tsinghua); }
+.pg b { width: 9px; height: 9px; border-radius: 2px; background: #896cc9; }
+.pg u { box-sizing: content-box; width: calc(var(--g) * 8px); height: 5px; margin: 0 2px; border-left: 1px solid #8d86a0; border-bottom: 1.5px solid #8d86a0; background: repeating-linear-gradient(90deg, transparent 0 7px, #8d86a0 7px 8px); text-decoration: none; }
+.gb { display: block; height: 16px; background: #f1eff7; border-radius: 2px; }
+.gb s { display: block; height: 100%; min-width: 3px; border-radius: 2px; background: #c3bbe7; text-decoration: none; }
+.med .gt { font-weight: 600; }
+.med .gb s { background: var(--tsinghua); color: #fff; font: 600 11.5px/16px var(--sans); padding-left: 7px; white-space: nowrap; overflow: hidden; box-sizing: border-box; }
+@media (max-width: 340px) { .med .gb s { font-size: 0; } }
+.gv { font: 600 16.5px/1 var(--serif); color: var(--ink); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 .aggnote { margin: 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); text-align: center; }
 
 /* record */
@@ -323,6 +348,7 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 /* cite */
 .citebox { text-align: center; }
 .citebox > div { max-width: 1000px; margin: 28px auto 0; }
+blockquote, .hero h1 { font-variant-ligatures: no-common-ligatures; }
 blockquote { margin: 0; font-family: var(--serif); font-size: clamp(20px, 1.75vw, 28px); line-height: 1.48; text-wrap: balance; }
 .citeact { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin-top: 26px; }
 
@@ -549,9 +575,19 @@ html:not(.js) .plot:empty { display: none; }
         <p><span class="en">In 169 families, the same caregiver talked one-to-one with two or more children, in 7,544 conversations. One person's speech can be compared across children of different ages.</span><span class="zh">在 169 个家庭中，同一位照护者分别与两个或更多孩子一对一交谈，共 7,544 段对话。由此可以比较同一个人对不同年龄孩子说的话。</span></p>
         <p class="small muted"><span class="en">The older child was always the elder sibling, so these comparisons cannot separate age from birth order.</span><span class="zh">年长的孩子总是兄姐，因此这些比较无法区分年龄与出生顺序。</span></p>
       </div>
-      <figure class="viz" id="v-fams">
-        <figcaption><h4><span class="en">169 families</span><span class="zh">169 个家庭</span></h4><p><span class="en">Each pair of squares is one family</span><span class="zh">每一对方块代表一个家庭</span></p></figcaption>
-        <div class="plot" data-chart="fams" role="img" aria-label="A grid of 169 pairs of squares, one pair for each family." data-al-en="A grid of 169 pairs of squares, one pair for each family." data-al-zh="由 169 对方块组成的方阵，每一对代表一个家庭。"></div>
+      <figure class="viz" id="v-gaps">
+        <figcaption><h4><span class="en">One comparison: one caregiver, two children</span><span class="zh">一次比较：同一位照护者，两个孩子</span></h4><p><span class="en">The two children each talked one-to-one with the same caregiver in the same program period</span><span class="zh">两个孩子在同一项目周期内，各自与同一位照护者一对一交谈</span></p></figcaption>
+        <div class="plot gaps">
+          <div class="trio" aria-hidden="true">
+            <span class="cg"><span class="en">One caregiver</span><span class="zh">同一位照护者</span></span>
+            <i class="who"></i>
+            <div class="fork"><span><span class="en">one-to-one with each</span><span class="zh">分别一对一交谈</span></span></div>
+            <div class="kids"><div><i class="o"></i><span><span class="en">Older child</span><span class="zh">年长的孩子</span></span></div><div><i class="y"></i><span><span class="en">Younger child</span><span class="zh">年幼的孩子</span></span></div></div>
+          </div>
+          <p class="gh"><span class="en">442 comparisons, by the age difference between the two children</span><span class="zh">442 次比较，按两个孩子的年龄差分组</span></p>
+          <ul class="grows"><li><span class="pg" style="--g:1" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">1 year</span><span class="zh">1 岁</span></span><span class="gb"><s style="width:9.8%"></s></span><b class="gv">12<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:2" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">2 years</span><span class="zh">2 岁</span></span><span class="gb"><s style="width:28.5%"></s></span><b class="gv">35<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:3" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">3 years</span><span class="zh">3 岁</span></span><span class="gb"><s style="width:89.4%"></s></span><b class="gv">110<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li class="med"><span class="pg" style="--g:4" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">4 years</span><span class="zh">4 岁</span></span><span class="gb"><s style="width:70.7%"><span class="en">median</span><span class="zh">中位数</span></s></span><b class="gv">87<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:5" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">5 years</span><span class="zh">5 岁</span></span><span class="gb"><s style="width:61.0%"></s></span><b class="gv">75<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:6" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">6 or more</span><span class="zh">6 岁及以上</span></span><span class="gb"><s style="width:100.0%"></s></span><b class="gv">123<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li></ul>
+        </div>
+        <p class="src"><span class="en">One tick is one year. Differences use registered ages, rounded to whole years; the median is 4 years (Fig. 5C of the corpus paper). Counts are from the source data of that figure</span><span class="zh">每一格是一岁。年龄差按登记年龄计算，取整到岁；中位数为 4 岁（语料库论文图 5C）。各组次数取自该图的汇总数据</span></p>
       </figure>
       <figure class="viz" id="v-sibs">
         <figcaption><h4><span class="en">Older compared with younger child</span><span class="zh">年长孩子与年幼孩子的比较</span></h4><p><span class="en">Share of 442 comparisons with a higher value for the older child</span><span class="zh">442 次比较中，年长孩子一方数值更高的比例</span></p></figcaption>
@@ -766,7 +802,7 @@ html:not(.js) .plot:empty { display: none; }
       <a href="#policy"><span class="en">Data use policy</span><span class="zh">数据使用政策</span></a>
       <a href="#apply"><span class="en">Apply for access</span><span class="zh">申请使用</span></a>
       <a href="#cite"><span class="en">How to cite</span><span class="zh">如何引用</span></a>
-      <a href="https://github.com/Domestic-Think-tank-Corpus/Domestic-Think-tank-Corpus.github.io"><span class="en">Page source on GitHub</span><span class="zh">网页源文件（GitHub）</span></a>
+      <a href="https://www.pcs.tsinghua.edu.cn/"><span class="en">Department of Psychological and Cognitive Sciences, Tsinghua University</span><span class="zh">清华大学心理与认知科学系</span></a>
     </nav>
     <div class="legal">
       <span><span class="en">The data were collected in a collaboration between the research team and the program provider.</span><span class="zh">数据由研究团队与项目方合作收集。</span></span>
@@ -1074,19 +1110,6 @@ html:not(.js) .plot:empty { display: none; }
       });
       svg.append(T(0, 12, t('news items', '新闻条数')), T(L + pw / 2, h - 6, t('number of different ages', '不同年龄的个数'), '', 'middle'));
       svg.addEventListener('pointerleave', tip.hide);
-      put(box, svg);
-    },
-
-    fams(box) {
-      const w = box.clientWidth, n = 13, p = Math.min(34, (w + 6) / n), a = p * 0.45, b = p * 0.28, g = p * 0.055, rowH = p * 0.79, h = Math.ceil(n * rowH);
-      const svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
-      let d1 = '', d2 = '';
-      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-        const x = c * p, y = r * rowH;
-        d1 += `M${(x).toFixed(1)} ${y.toFixed(1)}h${a.toFixed(1)}v${a.toFixed(1)}h-${a.toFixed(1)}z`;
-        d2 += `M${(x + a + g).toFixed(1)} ${(y + a - b).toFixed(1)}h${b.toFixed(1)}v${b.toFixed(1)}h-${b.toFixed(1)}z`;
-      }
-      svg.append(S('path', { d: d1, fill: '#7f63be' }), S('path', { d: d2, fill: '#c3bbe7' }));
       put(box, svg);
     }
   };
