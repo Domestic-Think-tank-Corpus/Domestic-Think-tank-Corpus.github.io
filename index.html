@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/literata-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');(function(){var q=/[?&]lang=(zh|en)\b/.exec(location.search),s=null;try{s=localStorage.getItem('dotc-lang')}catch(e){}var l=q?q[1]:s;if(l==='zh'){document.documentElement.dataset.lang='zh';document.documentElement.lang='zh-CN'}})();</script>
+<script>document.documentElement.classList.add('js');(function(){var q=/[?&]lang=(zh|en)\b/.exec(location.search),s=null;try{s=localStorage.getItem('dotc-lang')}catch(e){}var l=q?q[1]:s;if(!l){l=/^zh\b/i.test(navigator.language||'')?'zh':'en'}if(l==='zh'){document.documentElement.dataset.lang='zh';document.documentElement.lang='zh-CN'}})();</script>
 <style>
 @font-face { font-family: "Literata"; font-weight: 400; font-display: swap; src: url("assets/literata-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Literata"; font-weight: 600; font-display: swap; src: url("assets/literata-latin-600-normal.woff2") format("woff2"); }
@@ -126,7 +126,8 @@ html[data-lang="zh"] .hero h1 { letter-spacing: 0.01em; line-height: 1.14; font-
 }
 .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 28px; align-items: start; }
 .modes button { position: relative; text-align: center; font: inherit; color: var(--muted); background: none; border: 0; border-top: 1px solid var(--rule); padding: 18px 0 6px; cursor: pointer; display: block; }
-.modes button::before { content: ""; position: absolute; left: 0; top: -2px; height: 3px; width: 100%; background: var(--tsinghua); transform: scaleX(0); transition: transform .35s ease; }
+.modes button::before { content: ""; position: absolute; left: 0; top: -2px; height: 3px; width: 100%; background: var(--tsinghua); transform: scaleX(0); }
+@media (prefers-reduced-motion: no-preference) { .modes button::before { transition: transform .35s ease; } }
 .modes button[aria-checked="true"]::before { transform: scaleX(1); }
 .modes b { display: block; font: 600 20px/1.3 var(--serif); color: var(--ink); margin-bottom: 5px; }
 .modes button[aria-checked="true"] b { color: var(--tsinghua); }
@@ -225,8 +226,13 @@ html[data-lang="zh"] .tell h3 { font-size: clamp(25px, 1.6vw, 30px); line-height
 .gb { display: block; height: 16px; background: #f1eff7; border-radius: 2px; }
 .gb s { display: block; height: 100%; min-width: 3px; border-radius: 2px; background: #c3bbe7; text-decoration: none; }
 .med .gt { font-weight: 600; }
-.med .gb s { background: var(--tsinghua); color: #fff; font: 600 11.5px/16px var(--sans); padding-left: 7px; white-space: nowrap; overflow: hidden; box-sizing: border-box; }
+.med .gb s { background: var(--tsinghua); color: #fff; font: 600 12px/16px var(--sans); padding-left: 7px; white-space: nowrap; overflow: hidden; box-sizing: border-box; }
 @media (max-width: 340px) { .med .gb s { font-size: 0; } }
+.gb { container-type: inline-size; }
+@container (max-width: 78px) { html:not([data-lang="zh"]) .med .gb s { font-size: 0; } }
+@container (max-width: 64px) { html[data-lang="zh"] .med .gb s { font-size: 0; } }
+.fork > span { text-wrap: balance; }
+.fork span span { padding: 0; }
 .gv { font: 600 16.5px/1 var(--serif); color: var(--ink); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 .aggnote { margin: 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); text-align: center; }
 
@@ -340,7 +346,7 @@ dialog { border: 0; border-radius: 6px; padding: 32px 34px 30px; max-width: 480p
 dialog::backdrop { background: rgba(44, 38, 54, .55); }
 dialog h3 { font-size: 23px; margin: 0 30px 14px 0; }
 dialog p { margin: 0; }
-dialog .mail { font: 600 21px/1.3 var(--serif); color: var(--tsinghua); word-break: break-all; margin: 6px 0 18px; }
+dialog .mail { font: 600 21px/1.3 var(--serif); font-size: min(21px, 4.5vw); color: var(--tsinghua); word-break: normal; overflow-wrap: anywhere; margin: 6px 0 18px; }
 dialog .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .x { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: 3px; }
 .x:hover { background: var(--band); color: var(--tsinghua); }
@@ -365,7 +371,7 @@ a.partner:hover .pv { text-decoration: underline; text-underline-offset: 4px; }
 .flinks a { color: #f1eef5; font-size: 15.5px; text-decoration-color: rgba(201, 194, 214, .55); }
 .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(201, 194, 214, .26); font-size: 14.5px; color: #c9c2d6; }
 
-@media (min-width: 981px) { .layers { position: sticky; top: 96px; } }
+@media (min-width: 981px) { .layers { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; } }
 /* large screens: the same page, a size up */
 @media (min-width: 1600px) {
   body { font-size: 18px; }
@@ -375,7 +381,7 @@ a.partner:hover .pv { text-decoration: underline; text-underline-offset: 4px; }
   .says { font-size: 18px; }
 }
 /* medium */
-@media (min-width: 981px) and (max-width: 1100px) {
+@media (min-width: 981px) and (max-width: 1340px) {
   .layer h3 button { flex-direction: column; gap: 3px; align-items: flex-start; }
   .layer small { white-space: normal; text-align: left; }
 }
@@ -409,7 +415,7 @@ a.partner:hover .pv { text-decoration: underline; text-underline-offset: 4px; }
   .strength { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 44px 0 48px; }
   .tell { display: block; }
   .glyph { margin-bottom: 20px; }
-  .readout { min-height: 0; }
+  .readout { min-height: 6em; }
   .partners { flex-direction: column; align-items: flex-start; width: max-content; max-width: 100%; margin: 0 auto; }
 }
 @media (max-width: 560px) {
@@ -438,6 +444,25 @@ html:not(.js) .plot:empty { display: none; }
   .viz, .spec, .term, .noai, .form, .sheet, .steps li { break-inside: avoid; }
 }
 
+/* ---- 2026-12-24: after the independent review ---- */
+.seg button:focus-visible { outline-offset: -2px; }
+.viz h4, .modes b { text-wrap: balance; }
+.steps li, .term li, .levels dd, .rules li, .sheet figcaption, .fields li > span, .tell p { text-wrap: pretty; }
+.flinks a, .legal span { text-align: center; }
+.codepane pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hbar u, .hbar u::before, .hbar u::after { box-shadow: 0 0 0 1px rgba(255, 255, 255, .9); }
+.rows, .gaps { forced-color-adjust: none; }
+.hhead { display: flex; justify-content: flex-end; margin-bottom: -4px; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
+html[data-lang="zh"] .grows li { grid-template-columns: 78px 7.4em minmax(0, 1fr) 2.3em; }
+.how .gets { margin: -12px 0 26px 60px; max-width: 48ch; }
+html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
+@media print { .tell h3 { break-after: avoid; } }
+@media (max-width: 560px) {
+  .map .rel { padding-bottom: 24px; }
+  .map .rel::after { left: 50%; right: auto; bottom: 5px; width: 1.5px; height: 15px; margin-left: -.75px; }
+  .map .rel::before { right: auto; left: 50%; bottom: 3px; margin-left: -4px; transform: rotate(135deg); }
+}
+
 </style>
 </head>
 <body>
@@ -451,7 +476,7 @@ html:not(.js) .plot:empty { display: none; }
     </a>
     <nav class="navlinks" id="nav" aria-label="Sections" data-al-en="Sections" data-al-zh="页面导航">
       <a href="#strengths"><span class="en">Strengths</span><span class="zh">特点</span></a>
-      <a href="#record"><span class="en">Record</span><span class="zh">记录结构</span></a>
+      <a href="#record"><span class="en">Record format</span><span class="zh">记录结构</span></a>
       <a href="#policy"><span class="en">Use policy</span><span class="zh">使用政策</span></a>
       <a href="#cite"><span class="en">Cite</span><span class="zh">引用</span></a>
       <a class="navapply" href="#apply"><span class="en">Apply for access</span><span class="zh">申请使用</span></a>
@@ -486,7 +511,7 @@ html:not(.js) .plot:empty { display: none; }
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="ages"><b><span class="en">The same starting point</span><span class="zh">相同的对话起点</span></b><span><span class="en">Children of different families and ages started from the same content, a median of 11 ages per item.</span><span class="zh">不同家庭、不同年龄的孩子从相同内容谈起，按中位数计，每条新闻涉及 11 个不同年龄。</span></span></button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="sibs"><b><span class="en">Several children in one family</span><span class="zh">一家多孩</span></b><span><span class="en">In 169 families, the same caregiver talked one-to-one with two or more children.</span><span class="zh">在 169 个家庭中，同一位照护者分别与两个或更多孩子一对一交谈。</span></span></button>
       </div>
-      <figcaption><span class="en">Rows are families, and one family has a row for each of two children. Columns are weekly news items. <span class="nb">Schematic, not data.</span></span><span class="zh">行是家庭，其中一个家庭的两个孩子各占一行；列是每周的新闻条目。<span class="nb">示意图，不是数据。</span></span></figcaption>
+      <figcaption><span class="en">Rows are families, and one family has a row for each of two children. Columns are weekly news items. A filled square is one conversation. <span class="nb">Schematic, not data.</span></span><span class="zh">行是家庭，其中一个家庭的两个孩子各占一行；列是每周的新闻条目。一个实心方块是一段对话。<span class="nb">示意图，不是数据。</span></span></figcaption>
     </div>
   </figure>
 </section>
@@ -495,8 +520,8 @@ html:not(.js) .plot:empty { display: none; }
   <div class="wrap">
     <div class="say">
       <h2 id="about-h" class="statement"><span class="en">DoTC holds <b>23,024 conversations</b> from <b class="nb">679 families</b>, about <b><span class="nb">9.3 million</span> Chinese characters</b> in all.</span><span class="zh">DoTC 收录 <b class="nb">679 个家庭</b>的 <b class="nb">23,024 段对话</b>，<span class="nb">约 <b>930 万个汉字</b>。</span></span></h2>
-      <p><span class="en">Between 2022 and 2026, caregivers in the program recorded their talk about the week's news. The program asked them to transcribe it with speech recognition and to check the text.</span><span class="zh">2022 年至 2026 年间，参加项目的照护者录下围绕每周新闻的交谈。项目请照护者用语音识别转写，并校对文本。</span></p>
-      <p class="defs"><span class="en">A conversation is a unique upload with at least two speakers. The count of Chinese characters leaves out speaker labels and punctuation.</span><span class="zh">一段对话指去重后至少有两位说话人的<span class="nb">一次上传</span>；汉字数不含说话人标签与标点。</span></p>
+      <p><span class="en">Between 2022 and 2026, caregivers in the program recorded their talk about the week's news. The program asked them to transcribe it with speech recognition and to check the text. Most families (597) contributed more than once, over a median of 7.9 months.</span><span class="zh">2022 年至 2026 年间，参加项目的照护者录下围绕每周新闻的交谈。项目请照护者用语音识别转写，并校对文本。多数家庭（597 个）不止一次参与，首末两次对话相隔的中位数为 7.9 个月。</span></p>
+      <p class="defs"><span class="en">A conversation is a unique upload with at least two speakers. The count of Chinese characters leaves out speaker labels and punctuation. Conversations have a median of 13 turns. The corpus is text only, and audio is not included.</span><span class="zh">一段对话指去重后至少有两位说话人的<span class="nb">一次上传</span>；汉字数不含说话人标签与标点。每段对话的话轮数中位数为 13。语料库只有文本，不含录音。</span></p>
     </div>
     <div class="specs">
       <div class="spec">
@@ -510,7 +535,7 @@ html:not(.js) .plot:empty { display: none; }
       </div>
       <div class="spec">
         <div class="plot" data-chart="levels"></div>
-        <h3><span class="en">Annotated by trained coders</span><span class="zh">由受训编码员标注</span></h3><p><span class="en">The transcripts of four program periods, 6,815 in all, were given to coders to mark utterance boundaries, levels of abstraction and analogies; not all were coded.</span><span class="zh">四个项目周期的全部转写文本共 6,815 份，交由编码员标注话语边界、抽象层级与类比，其中部分未编码。</span></p>
+        <h3><span class="en">Annotated by trained coders</span><span class="zh">由受训编码员标注</span></h3><p><span class="en">The transcripts of four program periods, 6,815 in all, were given to coders to mark utterance boundaries, levels of abstraction and analogies. Of these, 6,219 are conversations in DoTC, and not all were coded.</span><span class="zh">四个项目周期的全部转写文本共 6,815 份，交由编码员标注话语边界、抽象层级与类比；其中 6,219 份是 DoTC 收录的对话，部分未编码。</span></p>
       </div>
     </div>
   </div>
@@ -520,7 +545,7 @@ html:not(.js) .plot:empty { display: none; }
   <div class="wrap">
     <div class="sechead">
       <h2 id="str-h"><span class="en">What sets DoTC apart</span><span class="zh">DoTC 的独特之处</span></h2>
-      <p><span class="en">Home recordings seldom allow families to be compared on the same content. In DoTC, many families talked about the same news.</span><span class="zh">家庭录音很少能让人在相同内容上比较不同的家庭。在 DoTC 中，许多家庭谈的是同样的新闻。</span></p>
+      <p><span class="en">Home recordings seldom allow families to be compared on the same content. In DoTC, many families talked about the same news.</span><span class="zh">家庭录音很少能在相同内容上比较不同的家庭。在 DoTC 中，许多家庭谈的是同样的新闻。</span></p>
     </div>
 
     <article class="strength" id="shared" aria-labelledby="s1">
@@ -539,7 +564,7 @@ html:not(.js) .plot:empty { display: none; }
       <figure class="viz" id="v-items">
         <figcaption><h4><span class="en">How many families discussed each item</span><span class="zh">每条新闻有多少家庭讨论</span></h4><p><span class="en">The 575 items, ordered by number of families</span><span class="zh">575 条新闻，按讨论家庭数排列</span></p></figcaption>
         <div class="plot" data-chart="items"></div>
-        <p class="src"><span class="en">Same data as Fig. 4A of the corpus paper</span><span class="zh">数据同语料库论文图 4A</span></p>
+        <p class="src"><span class="en">Same data as Fig. 4A of the corpus paper.</span><span class="zh">数据同语料库论文图 4A。</span></p>
         <div class="sr"><table><caption><span class="en">Percentage of the 575 news items discussed by at least a given number of families</span><span class="zh">至少由给定数量的家庭讨论的新闻所占百分比（共 575 条）</span></caption><thead><tr><th><span class="en">Families, at least</span><span class="zh">家庭数（至少）</span></th><th><span class="en">Share of news items</span><span class="zh">新闻占比</span></th></tr></thead><tbody><tr><th scope="row">1</th><td>100.0%</td></tr><tr><th scope="row">5</th><td>85.4%</td></tr><tr><th scope="row">10</th><td>78.8%</td></tr><tr><th scope="row">20</th><td>65.7%</td></tr><tr><th scope="row">34</th><td>50.4%</td></tr><tr><th scope="row">50</th><td>30.8%</td></tr><tr><th scope="row">75</th><td>9.9%</td></tr><tr><th scope="row">100</th><td>1.2%</td></tr></tbody></table></div>
       </figure>
     </article>
@@ -548,13 +573,13 @@ html:not(.js) .plot:empty { display: none; }
       <div class="tell">
         <svg class="glyph" viewBox="0 0 68 68" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="31.48" y="3.48" width="5.04" height="5.04" rx="2" fill="#660874"/><rect x="42" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="30.64" y="16.64" width="6.72" height="6.72" rx="2" fill="#660874"/><rect x="42" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="29.8" y="29.8" width="8.4" height="8.4" rx="2" fill="#660874"/><rect x="42" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28.9" y="42.9" width="10.2" height="10.2" rx="2" fill="#660874"/><rect x="42" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="42" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="56" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="56" width="12" height="12" rx="2" fill="#ddd8f0"/></svg>
         <h3 id="s2"><span class="kick"><span class="en">The same starting point</span><span class="zh">相同的对话起点</span></span><span class="en">Different families and ages, the same content</span><span class="zh"><span class="nb">不同家庭、不同年龄，</span><span class="nb">同样的内容</span></span></h3>
-        <p><span class="en">In conversations with one child, 286 items were discussed at least five times in each of three age bands: 4 to 6, 7 to 9 and 10 to 13 years.</span><span class="zh">只计仅有一个孩子参与的对话，有 286 条新闻在 4 至 6 岁、7 至 9 岁和 10 至 13 岁三个年龄段各被讨论至少五次。</span></p>
-        <p><span class="en">The news item can usually be identified from a transcript. Each conversation was compared with other families' talk about the items of the same period, a median of 44 candidate items. Its own item ranked first in 91.5% of cases, against 2.3% expected by chance.</span><span class="zh">从转写文本通常可以辨认出所谈的新闻。将每段对话与其他家庭谈论同期各条新闻的对话相比（候选新闻的中位数为 44 条），91.5% 的对话与自己所谈的那条新闻最为接近，随机水平为 2.3%。</span></p>
+        <p><span class="en">In conversations with one child, 286 items were discussed at least five times in each of three age bands: 4 to 6, 7 to 9, and 10 to 13 years.</span><span class="zh">在仅有一个孩子参与的对话中，有 286 条新闻在 4 至 6 岁、7 至 9 岁和 10 至 13 岁三个年龄段各被讨论至少五次。</span></p>
+        <p><span class="en">The news item can usually be recognized from a transcript. Each conversation was compared with other families' talk about the items of the same period, a median of 44 candidate items. Its own item ranked first in 91.5% of cases, against 2.3% expected by chance.</span><span class="zh">从转写文本通常可以辨认出所谈的新闻。将每段对话与其他家庭谈论同期各条新闻的对话相比（候选新闻的中位数为 44 条），91.5% 的对话与自己所谈的那条新闻最为接近，随机水平为 2.3%。</span></p>
       </div>
       <figure class="viz" id="v-ages">
         <figcaption><h4><span class="en">Children's ages per news item</span><span class="zh">每条新闻涉及的儿童年龄数</span></h4><p><span class="en">News items by number of different ages</span><span class="zh">按不同年龄的个数统计新闻条数</span></p></figcaption>
         <div class="plot" data-chart="ages"></div>
-        <p class="src"><span class="en">Fig. 4B of the corpus paper; 573 items</span><span class="zh">语料库论文图 4B；573 条新闻</span></p>
+        <p class="src"><span class="en">Fig. 4B of the corpus paper; 573 items.</span><span class="zh">语料库论文图 4B；573 条新闻。</span></p>
         <div class="sr"><table><caption><span class="en">News items by number of different child ages</span><span class="zh">按不同儿童年龄的个数统计新闻条数</span></caption><thead><tr><th><span class="en">Different ages</span><span class="zh">不同年龄的个数</span></th><th><span class="en">News items</span><span class="zh">新闻条数</span></th></tr></thead><tbody id="d-ages"><tr data-v="1,30"><th scope="row">1</th><td>30</td></tr><tr data-v="2,28"><th scope="row">2</th><td>28</td></tr><tr data-v="3,18"><th scope="row">3</th><td>18</td></tr><tr data-v="4,17"><th scope="row">4</th><td>17</td></tr><tr data-v="5,13"><th scope="row">5</th><td>13</td></tr><tr data-v="6,27"><th scope="row">6</th><td>27</td></tr><tr data-v="7,19"><th scope="row">7</th><td>19</td></tr><tr data-v="8,29"><th scope="row">8</th><td>29</td></tr><tr data-v="9,38"><th scope="row">9</th><td>38</td></tr><tr data-v="10,62"><th scope="row">10</th><td>62</td></tr><tr data-v="11,77"><th scope="row">11</th><td>77</td></tr><tr data-v="12,85"><th scope="row">12</th><td>85</td></tr><tr data-v="13,88"><th scope="row">13</th><td>88</td></tr><tr data-v="14,34"><th scope="row">14</th><td>34</td></tr><tr data-v="15,8"><th scope="row">15</th><td>8</td></tr></tbody></table></div>
       </figure>
       <figure class="viz" id="v-sim">
@@ -564,7 +589,7 @@ html:not(.js) .plot:empty { display: none; }
           <div class="hrow"><svg class="mini" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="0" y="12" width="10" height="10" rx="1.8" fill="#660874"/><rect x="12" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="12" width="10" height="10" rx="1.8" fill="#660874"/><rect x="0" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/></svg><div><div class="hl"><span><span class="en">Same family, different items</span><span class="zh">同一个家庭，不同新闻</span></span><b>0.074</b></div><div class="hbar two"><i style="width:46.4%"></i><u style="left:33.4%;width:22.8%"></u></div></div></div>
           <div class="hrow"><svg class="mini" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.8" fill="#660874"/><rect x="12" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="0" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="0" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="12" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="0" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="12" y="24" width="10" height="10" rx="1.8" fill="#ddd8f0"/><rect x="24" y="24" width="10" height="10" rx="1.8" fill="#660874"/></svg><div><div class="hl"><span><span class="en">Different families, different items</span><span class="zh">不同家庭，不同新闻</span></span><b>0.056</b></div><div class="hbar three"><i style="width:34.8%"></i><u style="left:30.3%;width:9.4%"></u></div></div></div>
         </div>
-        <p class="src"><span class="en">TF-IDF weights; items of the same program period; lines span the middle half of 467 families. Fig. 5A of the corpus paper</span><span class="zh">TF-IDF 加权；同一项目周期内的新闻；细线为 467 个家庭中间一半的范围。语料库论文图 5A</span></p>
+        <p class="src"><span class="en">TF-IDF weights; items of the same program period; lines show the interquartile range across 467 families. Fig. 5A of the corpus paper.</span><span class="zh">TF-IDF 加权；同一项目周期内的新闻；细线为 467 个家庭的四分位距。语料库论文图 5A。</span></p>
       </figure>
     </article>
 
@@ -572,32 +597,33 @@ html:not(.js) .plot:empty { display: none; }
       <div class="tell">
         <svg class="glyph" viewBox="0 0 68 68" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="42" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="0" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="42" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="14" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="14" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="28" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="42" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="56" y="28" width="12" height="12" rx="2" fill="#ddd8f0"/><rect x="0" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="14" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="28" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="42" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="56" y="42" width="12" height="12" rx="2" fill="#660874"/><rect x="1.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/><rect x="15.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/><rect x="29.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/><rect x="43.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/><rect x="57.56" y="57.56" width="8.88" height="8.88" rx="2" fill="#896cc9"/></svg>
         <h3 id="s3"><span class="kick"><span class="en">Several children in one family</span><span class="zh">一家多孩</span></span><span class="en">One caregiver, older and younger children</span><span class="zh"><span class="nb">同一位照护者，</span><span class="nb">年长与年幼的孩子</span></span></h3>
-        <p><span class="en">In 169 families, the same caregiver talked one-to-one with two or more children, in 7,544 conversations. One person's speech can be compared across children of different ages.</span><span class="zh">在 169 个家庭中，同一位照护者分别与两个或更多孩子一对一交谈，共 7,544 段对话。由此可以比较同一个人对不同年龄孩子说的话。</span></p>
-        <p class="small muted"><span class="en">The older child was always the elder sibling, so these comparisons cannot separate age from birth order.</span><span class="zh">年长的孩子总是兄姐，因此这些比较无法区分年龄与出生顺序。</span></p>
+        <p><span class="en">In 169 families, the same caregiver talked one-to-one with two or more children, in 7,544 conversations. One caregiver's speech can be compared across children of different ages.</span><span class="zh">在 169 个家庭中，同一位照护者分别与两个或更多孩子一对一交谈，共 7,544 段对话。由此可以比较同一位照护者对不同年龄孩子说的话。</span></p>
+        <p class="small muted"><span class="en">The older child of a pair is also the earlier-born, so these comparisons cannot separate age from birth order. Caregivers are identified by family and role, such as mother, not by name.</span><span class="zh">年长的孩子总是兄姐，因此这些比较无法区分年龄与出生顺序。照护者按家庭与角色（如母亲）识别，不按姓名。</span></p>
       </div>
       <figure class="viz" id="v-gaps">
-        <figcaption><h4><span class="en">One comparison: one caregiver, two children</span><span class="zh">一次比较：同一位照护者，两个孩子</span></h4><p><span class="en">The two children each talked one-to-one with the same caregiver in the same program period</span><span class="zh">两个孩子在同一项目周期内，各自与同一位照护者一对一交谈</span></p></figcaption>
+        <figcaption><h4><span class="en">One comparison: one caregiver, two children</span><span class="zh">一次比较：同一位照护者，两个孩子</span></h4><p><span class="en">Two children aged 4 to 13 each talked one-to-one with the same caregiver in the same program period</span><span class="zh">两个 4 至 13 岁的孩子在同一项目周期内，各自与同一位照护者一对一交谈</span></p></figcaption>
         <div class="plot gaps">
           <div class="trio" aria-hidden="true">
             <span class="cg"><span class="en">One caregiver</span><span class="zh">同一位照护者</span></span>
             <i class="who"></i>
-            <div class="fork"><span><span class="en">one-to-one with each</span><span class="zh">分别一对一交谈</span></span></div>
+            <div class="fork"><span><span class="en"><span class="nb">one-to-one</span> with each</span><span class="zh">分别一对一交谈</span></span></div>
             <div class="kids"><div><i class="o"></i><span><span class="en">Older child</span><span class="zh">年长的孩子</span></span></div><div><i class="y"></i><span><span class="en">Younger child</span><span class="zh">年幼的孩子</span></span></div></div>
           </div>
-          <p class="gh"><span class="en">442 comparisons, by the age difference between the two children</span><span class="zh">442 次比较，按两个孩子的年龄差分组</span></p>
-          <ul class="grows"><li><span class="pg" style="--g:1" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">1 year</span><span class="zh">1 岁</span></span><span class="gb"><s style="width:9.8%"></s></span><b class="gv">12<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:2" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">2 years</span><span class="zh">2 岁</span></span><span class="gb"><s style="width:28.5%"></s></span><b class="gv">35<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:3" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">3 years</span><span class="zh">3 岁</span></span><span class="gb"><s style="width:89.4%"></s></span><b class="gv">110<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li class="med"><span class="pg" style="--g:4" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">4 years</span><span class="zh">4 岁</span></span><span class="gb"><s style="width:70.7%"><span class="en">median</span><span class="zh">中位数</span></s></span><b class="gv">87<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:5" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">5 years</span><span class="zh">5 岁</span></span><span class="gb"><s style="width:61.0%"></s></span><b class="gv">75<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:6" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">6 or more</span><span class="zh">6 岁及以上</span></span><span class="gb"><s style="width:100.0%"></s></span><b class="gv">123<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li></ul>
+          <p class="gh"><span class="en">442 comparisons (a sibling pair counts once in each program period), by the age difference between the two children</span><span class="zh">442 次比较（同一对兄弟姐妹在每个项目周期计一次），按两个孩子的年龄差分组</span></p>
+          <ul class="grows"><li><span class="pg" style="--g:1" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">1 year</span><span class="zh">相差 1 岁</span></span><span class="gb"><s style="width:9.8%"></s></span><b class="gv">12<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:2" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">2 years</span><span class="zh">相差 2 岁</span></span><span class="gb"><s style="width:28.5%"></s></span><b class="gv">35<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:3" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">3 years</span><span class="zh">相差 3 岁</span></span><span class="gb"><s style="width:89.4%"></s></span><b class="gv">110<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li class="med"><span class="pg" style="--g:4" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">4 years</span><span class="zh">相差 4 岁</span></span><span class="gb"><s style="width:70.7%"><span class="en">median</span><span class="zh">中位数</span></s></span><b class="gv">87<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:5" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">5 years</span><span class="zh">相差 5 岁</span></span><span class="gb"><s style="width:61.0%"></s></span><b class="gv">75<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li><li><span class="pg" style="--g:6" aria-hidden="true"><i></i><u></u><b></b></span><span class="gt"><span class="en">6 or more</span><span class="zh">相差 6 岁及以上</span></span><span class="gb"><s style="width:100.0%"></s></span><b class="gv">123<span class="sr"> <span class="en">comparisons</span><span class="zh">次比较</span></span></b></li></ul>
         </div>
-        <p class="src"><span class="en">One tick is one year. Differences use registered ages, rounded to whole years; the median is 4 years (Fig. 5C of the corpus paper). Counts are from the source data of that figure</span><span class="zh">每一格是一岁。年龄差按登记年龄计算，取整到岁；中位数为 4 岁（语料库论文图 5C）。各组次数取自该图的汇总数据</span></p>
+        <p class="src"><span class="en">One tick is one year. Differences use registered ages, rounded to whole years; the median is 4 years (Fig. 5C of the corpus paper). Counts are from the source data of that figure.</span><span class="zh">每一格是一岁。年龄差按登记年龄计算，取整到岁；中位数为 4 岁（语料库论文图 5C）。各组次数取自该图的源数据。</span></p>
       </figure>
       <figure class="viz" id="v-sibs">
         <figcaption><h4><span class="en">Older compared with younger child</span><span class="zh">年长孩子与年幼孩子的比较</span></h4><p><span class="en">Share of 442 comparisons with a higher value for the older child</span><span class="zh">442 次比较中，年长孩子一方数值更高的比例</span></p></figcaption>
         <div class="plot rows">
-          <div class="hrow one"><div><div class="hl"><span><span class="en">Length of the caregiver's turns</span><span class="zh">照护者话轮的长度</span></span><b>68.3%</b></div><div class="htrack"><s style="left:50%;width:18.3%"></s><u style="left:63.1%;width:9.8%"></u><i style="left:68.3%"></i></div></div></div>
-          <div class="hrow one"><div><div class="hl"><span><span class="en">Length of the child's turns</span><span class="zh">孩子话轮的长度</span></span><b>76.5%</b></div><div class="htrack"><s style="left:50%;width:26.5%"></s><u style="left:70.4%;width:11.4%"></u><i style="left:76.5%"></i></div></div></div>
-          <div class="hrow one"><div><div class="hl"><span><span class="en">Caregiver's turns ending in a question mark</span><span class="zh">照护者以问号结尾的话轮比例</span></span><b>40.2%</b></div><div class="htrack"><s style="left:40.2%;width:9.8%"></s><u style="left:35%;width:10.2%"></u><i style="left:40.2%"></i></div></div></div>
+          <div class="hhead"><span><span class="en">older child higher</span><span class="zh">年长一方更高的比较占比</span></span></div>
+          <div class="hrow one"><div><div class="hl"><span><span class="en">Caregiver's turn length</span><span class="zh">照护者话轮长度</span></span><b>68.3%</b></div><div class="htrack"><s style="left:50%;width:18.3%"></s><u style="left:63.1%;width:9.8%"></u><i style="left:68.3%"></i></div></div></div>
+          <div class="hrow one"><div><div class="hl"><span><span class="en">Child's turn length</span><span class="zh">孩子话轮长度</span></span><b>76.5%</b></div><div class="htrack"><s style="left:50%;width:26.5%"></s><u style="left:70.4%;width:11.4%"></u><i style="left:76.5%"></i></div></div></div>
+          <div class="hrow one"><div><div class="hl"><span><span class="en">Share of the caregiver's turns ending in a question mark</span><span class="zh">照护者以问号结尾的话轮占比</span></span><b>40.2%</b></div><div class="htrack"><s style="left:40.2%;width:9.8%"></s><u style="left:35%;width:10.2%"></u><i style="left:40.2%"></i></div></div></div>
           <div class="daxis" aria-hidden="true"><span><span class="en">younger higher</span><span class="zh">年幼一方更高</span></span><span><span class="en">no difference</span><span class="zh">无差异</span></span><span><span class="en">older higher</span><span class="zh">年长一方更高</span></span></div>
         </div>
-        <p class="src"><span class="en">Lines show 95% intervals, and ties count as one half; 123 sibling pairs in 118 families. Fig. 5C of the corpus paper</span><span class="zh">细线为 95% 区间，数值相等计为一半；118 个家庭的 123 对兄弟姐妹。语料库论文图 5C</span></p>
+        <p class="src"><span class="en">Lines show 95% intervals, and ties count as one half; 123 sibling pairs in 118 families. Fig. 5C of the corpus paper.</span><span class="zh">细线为 95% 区间，数值相等计为一半；118 个家庭的 123 对兄弟姐妹。语料库论文图 5C。</span></p>
       </figure>
     </article>
 
@@ -619,7 +645,7 @@ html:not(.js) .plot:empty { display: none; }
         </div>
         <div class="layer" data-layer="turns">
           <h3><button type="button" aria-expanded="false" aria-controls="lp-turns" id="lb-turns"><span><span class="en">Turns and speakers</span><span class="zh">话轮与说话人</span></span><small><span class="en">every conversation</span><span class="zh">全部对话</span></small></button></h3>
-          <div class="lp" id="lp-turns" role="region" aria-labelledby="lb-turns"><p><span class="en">A turn is a line of the transcript introduced by a speaker label, together with any unlabeled lines that follow it. Turns are as segmented by the speech recognizer and checked by the caregiver. In the delivered files, speakers are identified by role. Audio is not part of the corpus.</span><span class="zh">一个话轮是转写文本中以说话人标签开头的一行，连同其后没有标签的各行。话轮由语音识别切分，并经照护者校对。交付文件中的说话人以角色标识。语料库不含录音。</span></p></div>
+          <div class="lp" id="lp-turns" role="region" aria-labelledby="lb-turns"><p><span class="en">A turn is a line of the transcript introduced by a speaker label, together with any unlabeled lines that follow it. Turn boundaries are those set by the speech recognizer, and the program asked caregivers to check each line. In the delivered files, speakers are identified by role. Audio is not part of the corpus.</span><span class="zh">一个话轮是转写文本中以说话人标签开头的一行，连同其后没有标签的各行。话轮边界由语音识别给出，项目请照护者逐行校对。交付文件中的说话人以角色标识。语料库不含录音。</span></p></div>
         </div>
         <div class="layer" data-layer="utts">
           <h3><button type="button" aria-expanded="false" aria-controls="lp-utts" id="lb-utts"><span><span class="en">Utterances</span><span class="zh">话语</span></span><small><span class="en">6,815 transcripts given to coders</span><span class="zh">交给编码员的 6,815 份转写文本</span></small></button></h3>
@@ -654,13 +680,13 @@ html:not(.js) .plot:empty { display: none; }
       <div class="panes">
       <figure class="sheet" id="sheet" data-layer="abs">
         <div class="shead">
-          <div class="sitem"><span class="slab"><span class="en">News item</span><span class="zh">新闻条目</span></span><strong><span class="en">An astronaut completes a spacewalk</span><span class="zh">航天员完成出舱活动</span></strong><span class="badge"><span class="en">Written example</span><span class="zh">编写的示例</span></span></div>
+          <div class="sitem"><span class="slab"><span class="en">News item</span><span class="zh">新闻条目</span></span><strong><span class="en">An astronaut completes a spacewalk</span><span class="zh">航天员完成出舱活动</span></strong><span class="badge"><span class="en">Written example</span><span class="zh">自拟示例</span></span></div>
           <dl class="quest"><div><dt><span class="en">Setting</span><span class="zh">场景</span></dt><dd><span class="en">before bed</span><span class="zh">睡前</span></dd></div><div><dt><span class="en">Duration</span><span class="zh">时长</span></dt><dd><span class="en">8 minutes</span><span class="zh">8 分钟</span></dd></div><div><dt><span class="en">Members</span><span class="zh">成员</span></dt><dd><span class="en">mother; children aged 9 and 6</span><span class="zh">妈妈，孩子 9 岁、6 岁</span></dd></div><div><dt><span class="en">Caregiver's mood</span><span class="zh">照护者心情</span></dt><dd><span class="en">fairly calm</span><span class="zh">比较平静</span></dd></div><div><dt><span class="en">Child's mood</span><span class="zh">孩子心情</span></dt><dd><span class="en">very much looking forward to it</span><span class="zh">特别期待</span></dd></div><div><dt><span class="en">Followed the child's interest</span><span class="zh">顺着孩子的兴趣</span></dt><dd><span class="en">yes</span><span class="zh">是</span></dd></div><div><dt><span class="en">Rating</span><span class="zh">评分</span></dt><dd><span class="en">4 of 5</span><span class="zh">4（满分 5）</span></dd></div></dl>
         </div>
         <ol class="sturns"><li class="turn"><span class="spk cg"><span class="en">Caregiver</span><span class="zh">照护者</span></span><p class="says"><span class="utt" data-lv="1"><b class="tag nr" aria-hidden="true">1</b><span><span class="z" lang="zh-CN">视频里的航天员在哪儿呀？</span><span class="en g">Where is the astronaut in the video?</span></span><b class="tag lv"><span class="en">level 1</span><span class="zh">层级 1</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 9</span><span class="zh">孩子，9 岁</span></span><p class="says"><span class="utt" data-lv="1"><b class="tag nr" aria-hidden="true">2</b><span><span class="z" lang="zh-CN">他在空间站外面。</span><span class="en g">He&#x27;s outside the space station.</span></span><b class="tag lv"><span class="en">level 1</span><span class="zh">层级 1</span></b></span><span class="utt" data-lv="2"><b class="tag nr" aria-hidden="true">3</b><span><span class="z" lang="zh-CN">他的衣服又白又厚。</span><span class="en g">His clothes are white and thick.</span></span><b class="tag lv"><span class="en">level 2</span><span class="zh">层级 2</span></b></span></p></li><li class="turn"><span class="spk cg"><span class="en">Caregiver</span><span class="zh">照护者</span></span><p class="says"><span class="utt" data-lv="4"><b class="tag nr" aria-hidden="true">4</b><span><span class="z" lang="zh-CN">他为什么要穿这么厚的衣服？</span><span class="en g">Why does he have to wear such thick clothes?</span></span><b class="tag lv"><span class="en">level 4</span><span class="zh">层级 4</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 9</span><span class="zh">孩子，9 岁</span></span><p class="says"><span class="utt" data-lv="4"><b class="tag nr" aria-hidden="true">5</b><span><span class="z" lang="zh-CN">因为外面没有空气，而且有时候特别冷，有时候特别热。</span><span class="en g">Because there&#x27;s no air outside, and it&#x27;s sometimes really cold and sometimes really hot.</span></span><b class="tag lv"><span class="en">level 4</span><span class="zh">层级 4</span></b></span></p></li><li class="turn"><span class="spk cg"><span class="en">Caregiver</span><span class="zh">照护者</span></span><p class="says"><span class="utt an" data-lv="4"><b class="tag nr" aria-hidden="true">6</b><span><span class="z" lang="zh-CN">航天服就像一间穿在身上的小房子，里面能呼吸，还能把冷和热都挡在外面。</span><span class="en g">A spacesuit is like a little house that you wear: you can breathe inside it, and it keeps the cold and the heat out.</span></span><b class="tag lv"><span class="en">level 4</span><span class="zh">层级 4</span></b><b class="tag at"><span class="en">analogy</span><span class="zh">类比</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 9</span><span class="zh">孩子，9 岁</span></span><p class="says"><span class="utt" data-lv="4"><b class="tag nr" aria-hidden="true">7</b><span><span class="z" lang="zh-CN">那要是航天服破了个小洞，里面的氧气就会跑掉。</span><span class="en g">Then if the spacesuit got a small hole, the oxygen inside would escape.</span></span><b class="tag lv"><span class="en">level 4</span><span class="zh">层级 4</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 6</span><span class="zh">孩子，6 岁</span></span><p class="says"><span class="utt" data-lv="3"><b class="tag nr" aria-hidden="true">8</b><span><span class="z" lang="zh-CN">他会害怕吗？</span><span class="en g">Would he be scared?</span></span><b class="tag lv"><span class="en">level 3</span><span class="zh">层级 3</span></b></span></p></li><li class="turn"><span class="spk cg"><span class="en">Caregiver</span><span class="zh">照护者</span></span><p class="says"><span class="utt" data-lv="3"><b class="tag nr" aria-hidden="true">9</b><span><span class="z" lang="zh-CN">可能会有点紧张。</span><span class="en g">Maybe a little nervous.</span></span><b class="tag lv"><span class="en">level 3</span><span class="zh">层级 3</span></b></span><span class="utt" data-lv="3"><b class="tag nr" aria-hidden="true">10</b><span><span class="z" lang="zh-CN">如果你是他，你会想什么？</span><span class="en g">If you were him, what would you be thinking about?</span></span><b class="tag lv"><span class="en">level 3</span><span class="zh">层级 3</span></b></span></p></li><li class="turn"><span class="spk ch"><span class="en">Child, age 6</span><span class="zh">孩子，6 岁</span></span><p class="says"><span class="utt" data-lv="3"><b class="tag nr" aria-hidden="true">11</b><span><span class="z" lang="zh-CN">我会想妈妈。</span><span class="en g">I&#x27;d miss Mom.</span></span><b class="tag lv"><span class="en">level 3</span><span class="zh">层级 3</span></b></span></p></li></ol>
-        <figcaption><span class="en">Written to show the format and the coding. Not a conversation from the corpus.</span><span class="zh">为说明格式与编码而编写，不是语料中的对话。</span></figcaption>
+        <figcaption><span class="en">Written to show the format and the coding. Not a conversation from the corpus. English lines are glosses for this page.</span><span class="zh">为说明格式与编码而编写，不是语料中的对话。</span></figcaption>
       </figure>
-      <div class="codepane" id="codepane" tabindex="0" role="region" aria-label="JSON outline of the written example" data-al-en="JSON outline of the written example" data-al-zh="编写示例的 JSON 示意"><pre><code>{
+      <div class="codepane" id="codepane" tabindex="0" role="region" aria-label="JSON outline of the written example" data-al-en="JSON outline of the written example" data-al-zh="自拟示例的 JSON 示意"><pre><code>{
   <span class="k">"conversation_id"</span>: "…",
   <span class="k">"family_id"</span>: "…",
   <span class="k">"news_item"</span>: { <span class="k">"id"</span>: "…", <span class="k">"title"</span>: "航天员完成出舱活动" },
@@ -750,6 +776,7 @@ html:not(.js) .plot:empty { display: none; }
         <li><span class="en">Approved applicants sign a data use and confidentiality agreement with the rights holder.</span><span class="zh">获批者与权利方签署数据使用与保密协议。</span></li>
         <li><span class="en">Before any transfer, speaker names are replaced by roles such as mother or child. Names and other sensitive information in the text are removed, as the families' consent requires. Files are then sent by secure transfer.</span><span class="zh">传输之前，先把说话人的姓名换成角色（如妈妈、孩子），再按家庭同意书的要求去除文字中的姓名等敏感信息，然后通过安全方式传输文件。</span></li>
       </ol>
+      <p class="small muted gets"><span class="en">The annotations and the coding manual come with the transcripts. A data dictionary will be deposited with the analysis code.</span><span class="zh">标注与编码手册随转写文本一并提供。数据字典将随分析代码公开存放。</span></p>
       <button id="applybtn" class="btn" type="button"><span class="en">Apply by email</span><span class="zh">通过邮件申请</span></button>
       <p class="small muted"><span class="en">The address appears when you click the button. Please write from your institutional email address.</span><span class="zh">点击按钮后显示申请邮箱。请使用所在机构的邮箱发送。</span></p>
       <noscript><p class="small">The address is shown by a script. If scripts are off, please contact the <a href="https://www.tsinghuakidlab.com/en/">Child Cognition Center</a>.</p></noscript>
@@ -761,7 +788,7 @@ html:not(.js) .plot:empty { display: none; }
       </div>
       <p class="fsubj"><b><span class="en">Subject</span><span class="zh">邮件主题</span></b><span class="en">DoTC data access application</span><span class="zh">DoTC 数据访问申请</span></p>
       <ol class="fields"><li><span><span class="en">Applicant <small>name, position, institution, institutional email</small></span><span class="zh">申请人 <small>姓名、职位、机构、机构邮箱</small></span></span></li><li><span><span class="en">Supervisor (for students) <small>name, position, email</small></span><span class="zh">导师（学生申请时） <small>姓名、职位、邮箱</small></span></span></li><li><span><span class="en">Everyone who will access the data <small>names and roles</small></span><span class="zh">将接触数据的全部人员 <small>姓名与角色</small></span></span></li><li><span><span class="en">Project title</span><span class="zh">项目名称</span></span></li><li><span><span class="en">Research questions and planned analyses <small>up to 300 words</small></span><span class="zh">研究问题与拟做的分析 <small>500 字以内</small></span></span></li><li><span><span class="en">Parts of the corpus needed <small>transcripts, news items and questionnaires, annotations</small></span><span class="zh">所需的语料部分 <small>转写文本、新闻条目与问卷、标注</small></span></span></li><li><span><span class="en">Ethics approval or exemption <small>committee, number, date</small></span><span class="zh">伦理批准或豁免 <small>委员会、批件号、日期</small></span></span></li><li><span><span class="en">Data security <small>where the data will be stored and how they are protected</small></span><span class="zh">数据安全 <small>数据存放在哪里、如何保护</small></span></span></li><li><span><span class="en">Planned outputs <small>papers, theses, talks</small></span><span class="zh">预期成果 <small>论文、学位论文、报告</small></span></span></li><li><span><span class="en">Confirmation <small>I have read the DoTC data use policy and agree to it, including that the data will not be used for AI training.</small></span><span class="zh">确认 <small>我已阅读并同意 DoTC 数据使用政策，包括数据不用于人工智能训练。</small></span></span></li></ol>
-      <div id="copied" class="live" aria-live="polite"></div>
+      <div id="copied" class="live sr" aria-live="polite"></div>
     </div>
     </div>
   </div>
@@ -806,7 +833,7 @@ html:not(.js) .plot:empty { display: none; }
     </nav>
     <div class="legal">
       <span><span class="en">The data were collected in a collaboration between the research team and the program provider.</span><span class="zh">数据由研究团队与项目方合作收集。</span></span>
-      <span><span class="en">Last updated 23 December 2026.</span><span class="zh">最近更新：2026 年 12 月 23 日</span></span>
+      <span><span class="en">Last updated 24 December 2026.</span><span class="zh">最近更新：2026 年 12 月 24 日</span></span>
     </div>
   </div>
 </footer>
@@ -841,7 +868,8 @@ html:not(.js) .plot:empty { display: none; }
   };
   const filled = (r, c) => {
     const spell = hash(r + 40, Math.floor((c + r * 3) / 7));   // families come and go over months
-    return hash(r, c) < (spell > (r > 6 ? 0.25 : 0.42) ? 0.74 : 0.1);
+    if (r > 6) return hash(r, c) < 0.66;                       // the two children of one family both take part throughout
+    return hash(r, c) < (spell > 0.42 ? 0.74 : 0.1);
   };
   let W = {};
   const drawWeave = first => {
@@ -887,7 +915,7 @@ html:not(.js) .plot:empty { display: none; }
     W.cells.forEach(k => {
       let hi = false, off = false;
       if (hover) hi = k.on && (k.r === hover.r || k.c === hover.c);
-      else if (m === 'sibs') { const x = W.x0 + k.c * W.p; hi = k.on && k.r >= 7; off = k.r >= 7 && x > W.from && x < W.to; }
+      else if (m === 'sibs') { const x = W.x0 + k.c * W.p; hi = k.on && k.r >= 7; off = k.r >= 7 && x < W.to; }
       else { hi = k.on && k.c === W.hc; off = m === 'ages' && k.c > W.hc && k.c <= W.hc + W.maskAge && AGES[k.r] != null; }
       k.e.classList.toggle('hi', hi); k.e.classList.toggle('off', off);
     });
@@ -919,17 +947,20 @@ html:not(.js) .plot:empty { display: none; }
   });
 
   /* ---------- charts: drawn from the tables in the page ---------- */
-  const tipFor = box => {
+  const tipFor = (box, onHide) => {
     let n = $('.tip', box);
     if (!n) { n = document.createElement('div'); n.className = 'tip'; n.setAttribute('aria-hidden', 'true'); box.append(n); }
-    return {
+    const api = {
       show(x, y, txt) {
         n.textContent = txt; n.classList.add('on');
         const half = n.offsetWidth / 2, w = box.clientWidth;
         n.style.left = Math.max(half - 6, Math.min(w - half + 6, x)) + 'px'; n.style.top = y - 8 + 'px';
       },
-      hide() { n.classList.remove('on'); }
+      hide() { n.classList.remove('on'); if (onHide) onHide(); }
     };
+    box._tip = api;
+    if (!box._tipDoc) { box._tipDoc = true; document.addEventListener('pointerdown', e => { if (!box.contains(e.target) && box._tip) box._tip.hide(); }); }
+    return api;
   };
   const nums = id => $$('#' + id + ' tr').map(r => r.dataset.v.split(',').map(Number));
   const put = (box, svg) => { $('svg', box)?.remove(); box.prepend(svg); };
@@ -951,7 +982,7 @@ html:not(.js) .plot:empty { display: none; }
         hit.addEventListener('pointerenter', () => tip.show(x + bw / 2, base - bh, t(`age ${age}: ${nf(n)} records`, `${age} 岁：${nf(n)} 条记录`)));
         svg.append(hit);
       });
-      svg.addEventListener('pointerleave', tip.hide);
+      svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') tip.hide(); });
       put(box, svg);
     },
 
@@ -1043,6 +1074,16 @@ html:not(.js) .plot:empty { display: none; }
       d.forEach((k, i) => {
         [k.el, k.lab].forEach(n => { if (!n) return; n.addEventListener('pointerenter', () => show(i)); n.addEventListener('click', () => show(i)); });
       });
+      const showRest = () => {
+        cur = -1; svg.classList.add('dim');
+        d.forEach((k, j) => { k.el.classList.toggle('on', j >= LABELED); k.lab?.classList.remove('on'); });
+        rest.lab.classList.add('on');
+        big.textContent = d.length - LABELED; sub.textContent = t('more topics', '个其他主题');
+        const b = document.createElement('b'); b.textContent = t('Nine more topics', '另外九个主题');
+        out.replaceChildren(b, t(': ', '：') + d.slice(LABELED).map(k => t(k.en, k.zh) + ' ' + k.n).join(t(', ', '、')) + t('.', '。'));
+      };
+      rest.lab.addEventListener('click', showRest);
+      rest.lab.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showRest(); });
       svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(-1); });
       box.onkeydown = e => {
         const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
@@ -1078,7 +1119,7 @@ html:not(.js) .plot:empty { display: none; }
       svg.append(T(mx - 4, my - 63, t('The middle item:', '排在正中的一条：'), 'strong'), T(mx - 4, my - 46, t('34 families', '34 个家庭'), 'strong'));
       svg.append(T(0, 12, t('families', '家庭数')), T(L, h - 8, t('most discussed', '讨论最多')), T(w - 2, h - 8, t('least discussed', '讨论最少'), '', 'end'));
       const line = S('path', { stroke: '#6f5fb8', 'stroke-width': 1.6, opacity: 0 }), knob = S('rect', { width: 8, height: 8, rx: 2, fill: '#201a29', opacity: 0 });
-      const hit = S('rect', { x: L, y: 0, width: pw, height: top + ph, fill: 'transparent' }), tip = tipFor(box);
+      const hit = S('rect', { x: L, y: 0, width: pw, height: top + ph, fill: 'transparent' }), tip = tipFor(box, () => { line.setAttribute('opacity', 0); knob.setAttribute('opacity', 0); });
       svg.append(line, knob, hit);
       const move = e => {
         const bx = svg.getBoundingClientRect(), rank = Math.max(1, Math.min(N, Math.ceil((e.clientX - bx.left - L) / pw * N))), f = fam(rank), x = X(rank - 0.5);
@@ -1087,7 +1128,7 @@ html:not(.js) .plot:empty { display: none; }
         tip.show(x, Y(f), t(`item ${rank} of 575: ${f} ${f === 1 ? 'family' : 'families'}`, `第 ${rank} 条（共 575 条）：${f} 个家庭`));
       };
       hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
-      hit.addEventListener('pointerleave', () => { line.setAttribute('opacity', 0); knob.setAttribute('opacity', 0); tip.hide(); });
+      hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') tip.hide(); });
       put(box, svg);
     },
 
@@ -1109,7 +1150,7 @@ html:not(.js) .plot:empty { display: none; }
         svg.append(hit);
       });
       svg.append(T(0, 12, t('news items', '新闻条数')), T(L + pw / 2, h - 6, t('number of different ages', '不同年龄的个数'), '', 'middle'));
-      svg.addEventListener('pointerleave', tip.hide);
+      svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') tip.hide(); });
       put(box, svg);
     }
   };
@@ -1155,6 +1196,7 @@ html:not(.js) .plot:empty { display: none; }
     root.style.overflowAnchor = 'none';             // otherwise the browser moves the page a second time
     setLang(b.dataset.l);
     try { localStorage.setItem('dotc-lang', b.dataset.l); } catch (e) {}
+    try { history.replaceState(null, '', '?lang=' + b.dataset.l + location.hash); } catch (e) {}
     drawWeave(); boxes.forEach(x => draw(x, true));
     if (here && window.scrollY > 0) { const r = here.getBoundingClientRect(); window.scrollBy({ top: r.top + at * r.height - 120, behavior: 'instant' }); }
     requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
@@ -1187,13 +1229,17 @@ html:not(.js) .plot:empty { display: none; }
   }
 
   /* ---------- apply, copy ---------- */
-  const copy = (text, out) => {
+  const copy = (text, out, btn) => {
     const m = $('#' + out), ok = t('Copied.', '已复制。'), no = t('Could not copy. Select the text by hand.', '无法复制，请手动选择文字。');
-    if (!navigator.clipboard) { m.textContent = no; return; }
-    navigator.clipboard.writeText(text).then(() => { m.textContent = ok; setTimeout(() => { m.textContent = ''; }, 4000); }, () => { m.textContent = no; });
+    const fail = () => { m.textContent = no; if (btn) m.classList.remove('sr'); };
+    if (!navigator.clipboard) { fail(); return; }
+    navigator.clipboard.writeText(text).then(() => {
+      m.textContent = ok; setTimeout(() => { m.textContent = ''; }, 4000);
+      if (btn && !btn.dataset.label) { btn.dataset.label = btn.innerHTML; btn.textContent = t('Copied', '已复制'); setTimeout(() => { btn.innerHTML = btn.dataset.label; delete btn.dataset.label; }, 2000); }
+    }, fail);
   };
   const TPL = {"en": {"subject": "DoTC data access application", "text": "Subject: DoTC data access application\n\n1. Applicant: name, position, institution, institutional email\n2. Supervisor (for students): name, position, email\n3. Everyone who will access the data: names and roles\n4. Project title\n5. Research questions and planned analyses: up to 300 words\n6. Parts of the corpus needed: transcripts, news items and questionnaires, annotations\n7. Ethics approval or exemption: committee, number, date\n8. Data security: where the data will be stored and how they are protected\n9. Planned outputs: papers, theses, talks\n10. Confirmation: I have read the DoTC data use policy and agree to it, including that the data will not be used for AI training.", "draft": "1. Applicant (name, position, institution, institutional email):\n\n2. Supervisor (for students; name, position, email):\n\n3. Everyone who will access the data (names and roles):\n\n4. Project title:\n\n5. Research questions and planned analyses (up to 300 words):\n\n6. Parts of the corpus needed (transcripts, news items and questionnaires, annotations):\n\n7. Ethics approval or exemption (committee, number, date):\n\n8. Data security (where the data will be stored and how they are protected):\n\n9. Planned outputs (papers, theses, talks):\n\n10. Confirmation: I have read the DoTC data use policy and agree to it, including that the data will not be used for AI training."}, "zh": {"subject": "DoTC 数据访问申请", "text": "邮件主题：DoTC 数据访问申请\n\n1. 申请人：姓名、职位、机构、机构邮箱\n2. 导师（学生申请时）：姓名、职位、邮箱\n3. 将接触数据的全部人员：姓名与角色\n4. 项目名称\n5. 研究问题与拟做的分析：500 字以内\n6. 所需的语料部分：转写文本、新闻条目与问卷、标注\n7. 伦理批准或豁免：委员会、批件号、日期\n8. 数据安全：数据存放在哪里、如何保护\n9. 预期成果：论文、学位论文、报告\n10. 确认：我已阅读并同意 DoTC 数据使用政策，包括数据不用于人工智能训练。", "draft": "1. 申请人：\n\n2. 导师（学生申请时）：\n\n3. 将接触数据的全部人员：\n\n4. 项目名称：\n\n5. 研究问题与拟做的分析：\n\n6. 所需的语料部分：\n\n7. 伦理批准或豁免：\n\n8. 数据安全：\n\n9. 预期成果：\n\n10. 确认：我已阅读并同意 DoTC 数据使用政策，包括数据不用于人工智能训练。"}};
-  $('#copytpl').addEventListener('click', () => copy(TPL[zh() ? 'zh' : 'en'].text, 'copied'));
+  $('#copytpl').addEventListener('click', e => copy(TPL[zh() ? 'zh' : 'en'].text, 'copied', e.currentTarget));
   $('#copycite').addEventListener('click', () => copy($('#citetext').textContent.trim(), 'citecopied'));
   const dlg = $('#applydlg');
   const addr = String.fromCharCode(...[112,104,113,106,111,116,53,55,67,112,100,108,111,118,49,119,118,108,113,106,107,120,100,49,104,103,120,49,102,113].map(c => c - 3));
