@@ -47,7 +47,7 @@
   --wrap: 1640px;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(102, 8, 116, .12); scroll-padding-top: 84px; }
+html { color-scheme: only light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(102, 8, 116, .12); scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--white); overflow-x: clip; }
 html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none !important; }
@@ -225,7 +225,7 @@ html[data-lang="zh"] .tell h3 { font-size: clamp(25px, 1.6vw, 30px); line-height
 .gb { display: block; height: 16px; background: #f1eff7; border-radius: 2px; }
 .gb s { display: block; height: 100%; min-width: 3px; border-radius: 2px; background: #c3bbe7; text-decoration: none; }
 .med .gt { font-weight: 600; }
-.med .gb s { background: var(--tsinghua); color: #fff; font: 600 12px/16px var(--sans); padding-left: 7px; white-space: nowrap; overflow: hidden; box-sizing: border-box; }
+.med .gb s { display: flex; align-items: center; background: var(--tsinghua); color: #fff; font: 600 12px/1 var(--sans); padding-left: 7px; white-space: nowrap; overflow: hidden; box-sizing: border-box; }
 @media (max-width: 340px) { .med .gb s { font-size: 0; } }
 .gb { container-type: inline-size; }
 @container (max-width: 78px) { html:not([data-lang="zh"]) .med .gb s { font-size: 0; } }
@@ -341,11 +341,16 @@ html[data-lang="zh"] .term li { line-height: 1.7; }
 .live { min-height: 0; font-size: 14.5px; color: var(--tsinghua); }
 .live:not(:empty) { margin-top: 10px; }
 .form .live:not(:empty) { margin: 0; padding: 0 32px 18px; }
+/* browsers without the dialog element (Safari before 15.4): keep it hidden until opened, then show it in place */
+dialog:not([open]) { display: none; }
+dialog.plain[open] { display: block; position: relative; margin: 18px 0 0; }
 dialog { border: 0; border-radius: 6px; padding: 32px 34px 30px; max-width: 480px; width: calc(100% - 32px); box-shadow: 0 24px 70px rgba(44, 38, 54, .4); color: var(--ink); }
 dialog::backdrop { background: rgba(44, 38, 54, .55); }
 dialog h3 { font-size: 23px; margin: 0 30px 14px 0; }
 dialog p { margin: 0; }
 dialog .mail { font: 600 21px/1.3 var(--serif); font-size: min(21px, 4.5vw); color: var(--tsinghua); word-break: normal; overflow-wrap: anywhere; margin: 6px 0 18px; }
+dialog .mail span { display: block; }
+dialog .mail span + span { margin-top: 4px; }
 dialog .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .x { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: 3px; }
 .x:hover { background: var(--band); color: var(--tsinghua); }
@@ -647,7 +652,7 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
         </div>
         <div class="layer" data-layer="utts">
           <h3><button type="button" aria-expanded="false" aria-controls="lp-utts" id="lb-utts"><span><span class="en">Utterances</span><span class="zh">话语</span></span><small><span class="en">6,815 transcripts given to coders</span><span class="zh">交给编码员的 6,815 份转写文本</span></small></button></h3>
-          <div class="lp" id="lp-utts" role="region" aria-labelledby="lb-utts"><p><span class="en">Coders divided each turn into utterances, following the conventions of the Language Development Project.</span><span class="zh">编码员按 Language Development Project 的规范，把每个话轮切分为话语。</span></p>
+          <div class="lp" id="lp-utts" role="region" aria-labelledby="lb-utts"><p><span class="en">Coders divided each turn into utterances, following the conventions of the University of Chicago's <a href="https://ldp-uchicago.github.io/docs/guides/transcription/sect_4.html?highlight=utterance">Language Development Project</a>.</span><span class="zh">编码员按芝加哥大学 <a href="https://ldp-uchicago.github.io/docs/guides/transcription/sect_4.html?highlight=utterance">Language Development Project</a> 的规范，把每个话轮切分为话语。</span></p>
             <ul class="rules">
               <li><span class="en">An utterance carries one main function, such as a statement or a question.</span><span class="zh">一个话语只承载一个主要功能，如陈述或提问。</span></li>
               <li><span class="en">A new utterance starts when the speaker changes, or when a sentence or its function is complete.</span><span class="zh">换人说话，或一句话、一项功能完成时，另起一个话语。</span></li>
@@ -666,7 +671,7 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
         </div>
         <div class="layer" data-layer="ana">
           <h3><button type="button" aria-expanded="false" aria-controls="lp-ana" id="lb-ana"><span><span class="en">Analogy tags</span><span class="zh">类比标注</span></span><small><span class="en">6,815 transcripts given to coders</span><span class="zh">交给编码员的 6,815 份转写文本</span></small></button></h3>
-          <div class="lp" id="lp-ana" role="region" aria-labelledby="lb-ana"><p><span class="en">Coders tag comparisons of objects, situations or concepts. Auditors re-check every tag and keep it only if relations in a source are mapped onto a target. Tagged analogies receive level 4.</span><span class="zh">编码员标出对事物、情境或概念的比较。审核员逐条复核，只有当话语把源域中的关系映射到目标域时，才保留该标注。标为类比的话语，抽象层级记为 4。</span></p>
+          <div class="lp" id="lp-ana" role="region" aria-labelledby="lb-ana"><p><span class="en">Coders tag comparisons of objects, situations or concepts. Auditors re-check every tag and keep it only if relations in a source are mapped onto a target. This criterion follows Dedre Gentner's structure-mapping theory of analogy (<a href="https://doi.org/10.1207/s15516709cog0702_3">Gentner, 1983</a>). Tagged analogies receive level 4.</span><span class="zh">编码员标出对事物、情境或概念的比较。审核员逐条复核，只有当话语把源域中的关系映射到目标域时，才保留该标注。这一标准参考 Dedre Gentner 关于类比的结构映射理论（<a href="https://doi.org/10.1207/s15516709cog0702_3">Gentner, 1983</a>）。标为类比的话语，抽象层级记为 4。</span></p>
             <div class="map"><span><i><span class="en">Source</span><span class="zh">源域</span></i><span class="en">a house</span><span class="zh">房子</span></span><span class="rel"><span class="en">you can breathe inside, cold and heat stay out</span><span class="zh">里面能呼吸，冷和热挡在外面</span></span><span><i><span class="en">Target</span><span class="zh">目标域</span></i><span class="en">a spacesuit</span><span class="zh">航天服</span></span></div></div>
         </div>
         <div class="layer" data-layer="json">
@@ -776,8 +781,8 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
       </ol>
       <p class="small muted gets"><span class="en">The annotations and the coding manual come with the transcripts. A data dictionary will be deposited with the analysis code.</span><span class="zh">标注与编码手册随转写文本一并提供。数据字典将随分析代码公开存放。</span></p>
       <button id="applybtn" class="btn" type="button"><span class="en">Apply by email</span><span class="zh">通过邮件申请</span></button>
-      <p class="small muted"><span class="en">The address appears when you click the button. Please write from your institutional email address.</span><span class="zh">点击按钮后显示申请邮箱。请使用所在机构的邮箱发送。</span></p>
-      <noscript><p class="small">The address is shown by a script. If scripts are off, please contact the <a href="https://www.tsinghuakidlab.com/en/">Child Cognition Center</a>.</p></noscript>
+      <p class="small muted"><span class="en">The two addresses appear when you click the button. Please write from your institutional email address.</span><span class="zh">点击按钮后显示两个申请邮箱。请使用所在机构的邮箱发送。</span></p>
+      <noscript><p class="small">The addresses are shown by a script. If scripts are off, please contact the <a href="https://www.tsinghuakidlab.com/en/">Child Cognition Center</a>.</p></noscript>
     </div>
     <div class="form" role="group" aria-labelledby="tpl-h">
       <div class="fhead">
@@ -797,9 +802,9 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
     <p class="mail" id="addr"></p>
     <div class="row">
       <a id="mailto" class="btn sm" href="#"><span class="en">Open a draft in your email app</span><span class="zh">在邮件程序中打开草稿</span></a>
-      <button id="copyaddr" class="btn line sm" type="button"><span class="en">Copy address</span><span class="zh">复制邮箱</span></button>
+      <button id="copyaddr" class="btn line sm" type="button"><span class="en">Copy both addresses</span><span class="zh">复制两个邮箱</span></button>
     </div>
-    <p class="small muted"><span class="en">The draft lists the ten fields, ready to fill in.</span><span class="zh">草稿中已列出十项内容，可直接填写。</span></p>
+    <p class="small muted"><span class="en">The draft is addressed to both and lists the ten fields, ready to fill in. If no email app opens, copy the addresses and paste the application template into a new message.</span><span class="zh">草稿已填好两个邮箱，并列出十项内容，可直接填写。如果没有弹出邮件程序，请复制邮箱，再把申请模板粘贴到新邮件中。</span></p>
     <div id="addrcopied" class="live" aria-live="polite"></div>
   </dialog>
 </section>
@@ -984,15 +989,27 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
       put(box, svg);
     },
 
-    linked(box) {                                   // 23,024 conversations, 21,221 of them linked; one square is 100
-      const w = box.clientWidth, h = 104, cols = 46, rows = 5, p = w / cols, s = p * 0.78, H = rows * p, y0 = h - 20 - H + (p - s);
+    linked(box) {                                   // what a linked conversation carries: its news item on one side, the caregiver questionnaire on the other
+      const w = box.clientWidth, h = 104, base = h - 20, y0 = base - 54, mid = w / 2, d = Math.min(mid - 23, 132), L = mid - d, R = mid + d;
       const svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
-      let a = '', b = '';
-      for (let i = 0; i < 230; i++) {
-        const d = `M${(Math.floor(i / rows) * p).toFixed(1)} ${(y0 + (i % rows) * p).toFixed(1)}h${s.toFixed(1)}v${s.toFixed(1)}h-${s.toFixed(1)}z`;
-        if (i < 212) a += d; else b += d;
-      }
-      svg.append(S('path', { d: a, fill: '#8a7bcb' }), S('path', { d: b, fill: '#ddd8f0' }), T(w / 2, h - 2, t('one square: 100 conversations', '一个方块：100 段对话'), '', 'middle'));
+      const bar = (x, y, bw, fill, bh = 3) => S('rect', { x, y, width: bw, height: bh, rx: 1.5, fill });
+      const link = (a, b) => b - a > 12 ? [S('path', { d: `M${a} ${y0 + 27}H${b}`, stroke: '#8a7bcb', 'stroke-width': 1.5, fill: 'none' }), S('circle', { cx: a, cy: y0 + 27, r: 2.6, fill: '#8a7bcb' }), S('circle', { cx: b, cy: y0 + 27, r: 2.6, fill: '#8a7bcb' })] : [];
+      svg.append(...link(L + 29, mid - 35), ...link(mid + 35, R - 29));
+      // the news item: a headline, a picture and a few lines
+      svg.append(S('rect', { x: L - 23, y: y0, width: 46, height: 54, rx: 3, fill: '#e3e0f4' }), bar(L - 16, y0 + 8, 32, '#7f63be', 6), S('rect', { x: L - 16, y: y0 + 20, width: 14, height: 12, rx: 2, fill: '#8a7bcb' }),
+        bar(L + 2, y0 + 21, 14, '#bcb3e6'), bar(L + 2, y0 + 28, 10, '#bcb3e6'), bar(L - 16, y0 + 38, 32, '#bcb3e6'), bar(L - 16, y0 + 45, 22, '#bcb3e6'));
+      // the conversation: a caregiver turn and a child turn
+      svg.append(S('path', { d: `M${mid - 21} ${y0 + 22}v9l9 -9z`, fill: '#660874' }), S('rect', { x: mid - 29, y: y0, width: 40, height: 24, rx: 6, fill: '#660874' }), bar(mid - 22, y0 + 8, 26, '#fff'), bar(mid - 22, y0 + 14, 17, '#fff'),
+        S('path', { d: `M${mid + 21} ${y0 + 46}v8l-9 -8z`, fill: '#8a7bcb' }), S('rect', { x: mid - 11, y: y0 + 27, width: 40, height: 21, rx: 6, fill: '#8a7bcb' }), bar(mid - 4, y0 + 33.5, 26, '#fff'), bar(mid - 4, y0 + 39.5, 15, '#fff'));
+      // the questionnaire: two ticked answers and a rating from 1 to 5
+      svg.append(S('rect', { x: R - 22.25, y: y0 + .75, width: 44.5, height: 52.5, rx: 3, fill: '#fff', stroke: '#8a7bcb', 'stroke-width': 1.5 }));
+      for (const dy of [11, 25]) svg.append(S('rect', { x: R - 15, y: y0 + dy - 4, width: 8, height: 8, rx: 2, fill: '#7f63be' }), S('path', { d: `M${R - 13.2} ${y0 + dy + .2}l1.8 1.8l3 -3.5`, stroke: '#fff', 'stroke-width': 1.5, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), bar(R - 2, y0 + dy - 1.5, dy > 11 ? 12 : 17, '#bcb3e6'));
+      for (let k = 0; k < 5; k++) svg.append(S('circle', { cx: R - 12.5 + k * 6.3, cy: y0 + 41, r: 2.3, fill: k < 4 ? '#7f63be' : '#ddd8f0' }));
+      // one word under each part; the middle one is dropped where the three do not fit side by side
+      const word = (x, s, cls) => { const half = inkWidth(s, cls ? 600 : 400) * 13.5 / 13 / 2 + 1; return { x: Math.max(half, Math.min(w - half, x)), s, cls, half }; };
+      const a = word(L, t('news item', '新闻条目'), ''), b = word(mid, t('conversation', '对话'), 'strong'), c = word(R, t('questionnaire', '照护者问卷'), '');
+      const fits = b.x - b.half - a.x - a.half >= 8 && c.x - c.half - b.x - b.half >= 8;
+      for (const l of fits ? [a, b, c] : [a, c]) svg.append(T(l.x, h - 2, l.s, l.cls, 'middle'));
       put(box, svg);
     },
 
@@ -1229,29 +1246,44 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
   /* ---------- apply, copy ---------- */
   const copy = (text, out, btn) => {
     const m = $('#' + out), ok = t('Copied.', '已复制。'), no = t('Could not copy. Select the text by hand.', '无法复制，请手动选择文字。');
-    const fail = () => { m.textContent = no; if (btn) m.classList.remove('sr'); };
-    if (!navigator.clipboard) { fail(); return; }
-    navigator.clipboard.writeText(text).then(() => {
+    const done = () => {
       m.textContent = ok; setTimeout(() => { m.textContent = ''; }, 4000);
       if (btn && !btn.dataset.label) { btn.dataset.label = btn.innerHTML; btn.textContent = t('Copied', '已复制'); setTimeout(() => { btn.innerHTML = btn.dataset.label; delete btn.dataset.label; }, 2000); }
-    }, fail);
+    };
+    const fail = () => { m.textContent = no; if (btn) m.classList.remove('sr'); };
+    // Older browsers and some in-app browsers refuse the clipboard interface. Copy from a hidden field instead.
+    const legacy = () => {
+      const host = dlg.open ? dlg : document.body, back = document.activeElement, ta = document.createElement('textarea');
+      ta.value = text; ta.readOnly = true; ta.tabIndex = -1; ta.setAttribute('aria-hidden', 'true');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px';
+      host.appendChild(ta);
+      let good = false;
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); good = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); if (back && back.focus) back.focus();
+      return good;
+    };
+    const second = () => { (legacy() ? done : fail)(); };
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { second(); return; }
+    navigator.clipboard.writeText(text).then(done, second);
   };
   const TPL = {"en": {"subject": "DoTC data access application", "text": "Subject: DoTC data access application\n\n1. Applicant: name, position, institution, institutional email\n2. Supervisor (for students): name, position, email\n3. Everyone who will access the data: names and roles\n4. Project title\n5. Research questions and planned analyses: up to 300 words\n6. Parts of the corpus needed: transcripts, news items and questionnaires, annotations\n7. Ethics approval or exemption: committee, number, date\n8. Data security: where the data will be stored and how they are protected\n9. Planned outputs: papers, theses, talks\n10. Confirmation: I have read the DoTC data use policy and agree to it, including that the data will not be used for AI training.", "draft": "1. Applicant (name, position, institution, institutional email):\n\n2. Supervisor (for students; name, position, email):\n\n3. Everyone who will access the data (names and roles):\n\n4. Project title:\n\n5. Research questions and planned analyses (up to 300 words):\n\n6. Parts of the corpus needed (transcripts, news items and questionnaires, annotations):\n\n7. Ethics approval or exemption (committee, number, date):\n\n8. Data security (where the data will be stored and how they are protected):\n\n9. Planned outputs (papers, theses, talks):\n\n10. Confirmation: I have read the DoTC data use policy and agree to it, including that the data will not be used for AI training."}, "zh": {"subject": "DoTC 数据访问申请", "text": "邮件主题：DoTC 数据访问申请\n\n1. 申请人：姓名、职位、机构、机构邮箱\n2. 导师（学生申请时）：姓名、职位、邮箱\n3. 将接触数据的全部人员：姓名与角色\n4. 项目名称\n5. 研究问题与拟做的分析：500 字以内\n6. 所需的语料部分：转写文本、新闻条目与问卷、标注\n7. 伦理批准或豁免：委员会、批件号、日期\n8. 数据安全：数据存放在哪里、如何保护\n9. 预期成果：论文、学位论文、报告\n10. 确认：我已阅读并同意 DoTC 数据使用政策，包括数据不用于人工智能训练。", "draft": "1. 申请人：\n\n2. 导师（学生申请时）：\n\n3. 将接触数据的全部人员：\n\n4. 项目名称：\n\n5. 研究问题与拟做的分析：\n\n6. 所需的语料部分：\n\n7. 伦理批准或豁免：\n\n8. 数据安全：\n\n9. 预期成果：\n\n10. 确认：我已阅读并同意 DoTC 数据使用政策，包括数据不用于人工智能训练。"}};
   $('#copytpl').addEventListener('click', e => copy(TPL[zh() ? 'zh' : 'en'].text, 'copied', e.currentTarget));
   $('#copycite').addEventListener('click', () => copy($('#citetext').textContent.trim(), 'citecopied'));
   const dlg = $('#applydlg');
-  const addr = String.fromCharCode(...[112,104,113,106,111,116,53,55,67,112,100,108,111,118,49,119,118,108,113,106,107,120,100,49,104,103,120,49,102,113].map(c => c - 3));
+  const addrs = [[112,104,113,106,111,116,53,55,67,112,100,108,111,118,49,119,118,108,113,106,107,120,100,49,104,103,120,49,102,113], [106,100,114,124,59,58,67,119,118,108,113,106,107,120,100,49,104,103,120,49,102,113]].map(a => String.fromCharCode(...a.map(c => c - 3)));
   $('#applybtn').addEventListener('click', () => {
     const k = TPL[zh() ? 'zh' : 'en'];
-    $('#addr').textContent = addr;
-    $('#mailto').href = 'mailto:' + addr + '?subject=' + encodeURIComponent(k.subject) + '&body=' + encodeURIComponent(k.draft);
+    const box = $('#addr'); box.textContent = '';
+    box.append(...addrs.map(a => { const s = document.createElement('span'); s.textContent = a; return s; }));
+    // the second address goes in cc: every mail program reads that field, and they disagree on how to separate two recipients
+    $('#mailto').href = 'mailto:' + addrs[0] + '?cc=' + addrs[1] + '&subject=' + encodeURIComponent(k.subject) + '&body=' + encodeURIComponent(k.draft);
     $('#addrcopied').textContent = '';
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    if (dlg.showModal) dlg.showModal(); else { dlg.classList.add('plain'); dlg.setAttribute('open', ''); dlg.scrollIntoView(); }
   });
   const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
   $('#closedlg').addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-  $('#copyaddr').addEventListener('click', () => copy(addr, 'addrcopied'));
+  $('#copyaddr').addEventListener('click', () => copy(addrs.join(', '), 'addrcopied'));
 })();
 
 </script>
