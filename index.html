@@ -97,6 +97,8 @@ html.js .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflo
 .seg button { font: 500 13px/1 var(--sans); padding: 9px 11px; border: 0; background: var(--white); color: var(--muted); cursor: pointer; }
 .seg button:hover { color: var(--tsinghua); }
 .seg button[aria-pressed="true"] { background: var(--mist); color: var(--tsinghua); font-weight: 600; }
+.clogo { flex: none; display: block; line-height: 0; border-radius: 50%; }
+.clogo img { display: block; width: 46px; height: 46px; }
 .menubtn { display: none; font: 600 14px/1 var(--sans); padding: 10px 13px; border: 1px solid var(--line); border-radius: 3px; background: var(--white); color: var(--ink); cursor: pointer; }
 
 /* hero: everything on one axis, the highlighted column in the middle of the screen */
@@ -399,6 +401,8 @@ a.partner:hover .pv { text-decoration: underline; text-underline-offset: 4px; }
 }
 @media (max-width: 980px) {
   .bar { gap: 12px; height: 60px; }
+  .clogo img { width: 38px; height: 38px; }
+  .seg, .menubtn { flex: none; white-space: nowrap; }
   .seg { margin-left: auto; }
   .topcta { display: none; }
   .menubtn { display: inline-flex; }
@@ -453,6 +457,8 @@ html:not(.js) .plot:empty { display: none; }
 .viz h4, .modes b { text-wrap: balance; }
 .steps li, .term li, .levels dd, .rules li, .sheet figcaption, .fields li > span, .tell p { text-wrap: pretty; }
 .flinks a, .legal span { text-align: center; }
+.legal a { color: inherit; text-decoration-color: rgba(201, 194, 214, .55); }
+.legal a:hover { color: #fff; }
 .codepane pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .hbar u, .hbar u::before, .hbar u::after { box-shadow: 0 0 0 1px rgba(255, 255, 255, .9); }
 .rows, .gaps { forced-color-adjust: none; }
@@ -466,6 +472,8 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
   .map .rel::after { left: 50%; right: auto; bottom: 5px; width: 1.5px; height: 15px; margin-left: -.75px; }
   .map .rel::before { right: auto; left: 50%; bottom: 3px; margin-left: -4px; transform: rotate(135deg); }
 }
+/* the narrowest phones: the header holds the mark, the name, the language switch, the menu button and the centre's logo */
+@media (max-width: 371px) { .bar { gap: 8px; } .brand { gap: 8px; } .seg button { padding: 9px 7px; } .menubtn { padding: 10px 9px; } .clogo img { width: 32px; height: 32px; } }
 
 </style>
 </head>
@@ -491,6 +499,7 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
     </div>
     <a class="btn sm topcta" href="#apply"><span class="en">Apply for access</span><span class="zh">申请使用</span></a>
     <button class="menubtn" type="button" aria-expanded="false" aria-controls="nav"><span class="en">Menu</span><span class="zh">目录</span></button>
+    <a class="clogo" href="https://www.tsinghuakidlab.com/en/" data-href-en="https://www.tsinghuakidlab.com/en/" data-href-zh="https://www.tsinghuakidlab.com/cn/"><img src="assets/logo_ccc.svg" width="46" height="46" alt="Child Cognition Center, Tsinghua University" data-alt-en="Child Cognition Center, Tsinghua University" data-alt-zh="清华大学儿童认知研究中心"></a>
   </div>
 </header>
 
@@ -825,8 +834,7 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
 <footer class="dark">
   <div class="wrap">
     <div class="partners">
-      <a class="partner" href="https://www.tsinghuakidlab.com/en/"><span class="logo"><img src="assets/logo_ccc_198.png" width="64" height="64" alt="Logo of the Child Cognition Center, Tsinghua University" data-alt-en="Logo of the Child Cognition Center, Tsinghua University" data-alt-zh="清华大学儿童认知研究中心标志"></span><span><span class="pk"><span class="en">Maintained by</span><span class="zh">维护单位</span></span><span class="pv"><span class="en">Child Cognition Center, Tsinghua University</span><span class="zh">清华大学儿童认知研究中心</span></span></span></a>
-      <div class="partner"><span class="logo"><img src="assets/logo_dodobird_198.png" width="64" height="64" alt="Logo of DoDoBird" data-alt-en="Logo of DoDoBird" data-alt-zh="渡渡鸟标志"></span><span><span class="pk"><span class="en">Program provider and rights holder</span><span class="zh">项目方与权利方</span></span><span class="pv"><span class="en">Beijing DoDoBird Culture Media Co., Ltd.</span><span class="zh">Beijing DoDoBird Culture Media Co., Ltd.<span class="nb">（渡渡鸟）</span></span></span></span></div>
+      <div class="partner"><span class="logo"><img src="assets/logo_dodobird_198.png" width="64" height="64" alt="Logo of DoDoBird" data-alt-en="Logo of DoDoBird" data-alt-zh="渡渡鸟标志"></span><span><span class="pk"><span class="en">With thanks to our partner</span><span class="zh">致谢合作方</span></span><span class="pv"><span class="en">Beijing DoDoBird Culture Media Co., Ltd.</span><span class="zh">Beijing DoDoBird Culture Media Co., Ltd.<span class="nb">（渡渡鸟）</span></span></span></span></div>
     </div>
     <nav class="flinks" aria-label="Footer" data-al-en="Footer" data-al-zh="页脚链接">
       <a href="#policy"><span class="en">Data use policy</span><span class="zh">数据使用政策</span></a>
@@ -835,8 +843,9 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
       <a href="https://www.pcs.tsinghua.edu.cn/"><span class="en">Department of Psychological and Cognitive Sciences, Tsinghua University</span><span class="zh">清华大学心理与认知科学系</span></a>
     </nav>
     <div class="legal">
+      <span><span class="en">Maintained by the <a href="https://www.tsinghuakidlab.com/en/">Child Cognition Center, Tsinghua University</a>.</span><span class="zh">本页由<a href="https://www.tsinghuakidlab.com/cn/">清华大学儿童认知研究中心</a>维护。</span></span>
       <span><span class="en">The data were collected in a collaboration between the research team and the program provider.</span><span class="zh">数据由研究团队与项目方合作收集。</span></span>
-      <span><span class="en">Last updated 24 December 2026.</span><span class="zh">最近更新：2026 年 12 月 24 日</span></span>
+      <span><span class="en">Last updated 25 December 2026.</span><span class="zh">最近更新：2026 年 12 月 25 日</span></span>
     </div>
   </div>
 </footer>
@@ -1202,6 +1211,7 @@ html:not(.js) .weave, html:not(.js) .weavefig figcaption { display: none; }
     $$('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
     $$('[data-al-en]').forEach(e => e.setAttribute('aria-label', e.dataset[l === 'zh' ? 'alZh' : 'alEn']));
     $$('[data-alt-en]').forEach(e => e.setAttribute('alt', e.dataset[l === 'zh' ? 'altZh' : 'altEn']));
+    $$('[data-href-en]').forEach(e => e.setAttribute('href', e.dataset[l === 'zh' ? 'hrefZh' : 'hrefEn']));   // a link that has a page in each language follows the language of this page
   };
   $$('.seg button').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.l === root.dataset.lang) return;
